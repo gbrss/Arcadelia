@@ -22,7 +22,7 @@ La pantalla es la que tengas a mano. El control es tu teléfono o tu joystick.
 
 > **Proyecto en diseño.** Este documento resume lo que será Arcadelia. Todavía no hay una versión para descargar.
 
-## Descargar
+## 📥 Descargar
 
 **[⬇ Arcadelia para Android](https://github.com/gbrss/Arcadelia/releases/latest/download/Arcadelia-Android.apk)** · Android 8 o superior
 
@@ -119,7 +119,7 @@ Copyright © 2026 [Kadmiel Software](https://kadmiel.cl). Arcadelia es software 
 
 La portada usa la tipografía [Saira](https://github.com/Omnibus-Type/Saira) ([OFL](docs/portada/LICENCIA-Saira.txt)). Sus gráficos son propios.
 
-## Compilar
+## 🔧 Compilar
 
 ```sh
 git clone --recurse-submodules https://github.com/gbrss/Arcadelia
