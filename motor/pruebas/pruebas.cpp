@@ -1,0 +1,138 @@
+// Pruebas del motor con los juegos incluidos: arranque, botones, dos jugadores,
+// estados (la base del juego a distancia), guardado en disco y sesión en vivo.
+#include <chrono>
+#include <cstdio>
+#include <cstdlib>
+#include <set>
+#include <thread>
+
+#include "arcadelia/nucleo.h"
+#include "arcadelia/sesion.h"
+#include "libretro.h"
+
+using namespace arcadelia;
+static int fallos = 0;
+#define COMPROBAR(c) do { if (!(c)) { std::printf("  FALLA línea %d: %s\n", __LINE__, #c); ++fallos; } } while (0)
+
+static const uint16_t NADA[PUERTOS] = {};
+static void avanzar(Nucleo& n, int cuadros, uint16_t j1 = 0, uint16_t j2 = 0) {
+    const uint16_t b[PUERTOS] = {j1, j2, 0, 0};
+    for (int i = 0; i < cuadros; ++i) n.cuadro(b);
+}
+static constexpr uint16_t bit(int id) { return static_cast<uint16_t>(1u << id); }
+static size_t colores(const Imagen& i) {
+    std::set<uint32_t> s;
+    for (size_t p = 0; p + 3 < i.rgba.size(); p += 4)
+        s.insert(i.rgba[p] | i.rgba[p + 1] << 8 | i.rgba[p + 2] << 16);
+    return s.size();
+}
+static void foto(const Imagen& i, const std::string& ruta) {
+    FILE* f = std::fopen(ruta.c_str(), "wb");
+    std::fprintf(f, "P6\n%d %d\n255\n", i.ancho, i.alto);
+    for (size_t p = 0; p < i.rgba.size(); p += 4) std::fwrite(&i.rgba[p], 1, 3, f);
+    std::fclose(f);
+}
+
+int main(int argc, char** argv) {
+    if (argc < 3) { std::puts("uso: pruebas <nucleo> <carpeta de juegos> [carpeta de fotos]"); return 2; }
+    const std::string lib = argv[1], roms = argv[2], fotos = argc > 3 ? argv[3] : "";
+    char plantilla[] = "/tmp/arcadelia-XXXXXX";
+    const std::string tmp = mkdtemp(plantilla);
+
+    for (const char* juego : {"thwaite", "croom"}) {
+        std::printf("%s\n", juego);
+        Nucleo n;
+        COMPROBAR(n.abrir(lib, roms + "/" + juego + ".nes", tmp));
+        if (!n.abierto()) { std::printf("  %s\n", n.error().c_str()); continue; }
+        avanzar(n, 120);
+        COMPROBAR(n.imagen().ancho == 256 && n.imagen().alto >= 224);
+        COMPROBAR(colores(n.imagen()) > 1);
+        COMPROBAR(!n.audio().empty());
+        COMPROBAR(n.cuadrosPorSegundo() > 59 && n.cuadrosPorSegundo() < 61);
+
+        // Start cambia la pantalla.
+        const auto antes = n.estado();
+        COMPROBAR(!antes.empty());
+        for (int i = 0; i < 3; ++i) { avanzar(n, 5, bit(RETRO_DEVICE_ID_JOYPAD_START)); avanzar(n, 60); }
+        const auto conStart = n.imagen().rgba;
+        COMPROBAR(n.restaurar(antes));
+        avanzar(n, 3 * 65);
+        COMPROBAR(n.imagen().rgba != conStart);
+
+        // Determinismo: mismo estado y mismos botones, mismo resultado.
+        const auto punto = n.estado();
+        auto jugar = [&] {
+            for (int i = 0; i < 300; ++i)
+                avanzar(n, 1, (i / 20) % 2 ? bit(RETRO_DEVICE_ID_JOYPAD_RIGHT) : bit(RETRO_DEVICE_ID_JOYPAD_A),
+                        (i / 30) % 2 ? bit(RETRO_DEVICE_ID_JOYPAD_START) : bit(RETRO_DEVICE_ID_JOYPAD_DOWN));
+            return n.estado();
+        };
+        const auto uno = jugar();
+        const auto imagenUno = n.imagen().rgba;
+        COMPROBAR(n.restaurar(punto));
+        COMPROBAR(jugar() == uno);
+        COMPROBAR(n.imagen().rgba == imagenUno);
+        COMPROBAR(!n.restaurar(std::vector<uint8_t>(10, 1)));
+
+        // Coste de guardar y restaurar (el rollback lo hará varias veces por cuadro).
+        const auto t0 = std::chrono::steady_clock::now();
+        for (int i = 0; i < 1000; ++i) n.restaurar(n.estado());
+        const double us = std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now() - t0).count() / 1000;
+        std::printf("  estado: %zu bytes, guardar+restaurar %.1f us\n", n.estado().size(), us);
+        COMPROBAR(us < 2000);
+    }
+
+    // Dos mandos: en Thwaite el menú elige 2 jugadores con abajo + Start.
+    std::puts("dos jugadores");
+    {
+        Nucleo n;
+        COMPROBAR(n.abrir(lib, roms + "/thwaite.nes", tmp));
+        auto pulsar = [&](int id) { avanzar(n, 6, bit(id)); avanzar(n, 40); };
+        avanzar(n, 90);
+        pulsar(RETRO_DEVICE_ID_JOYPAD_START);
+        if (!fotos.empty()) foto(n.imagen(), fotos + "/menu.ppm");
+        pulsar(RETRO_DEVICE_ID_JOYPAD_DOWN);
+        if (!fotos.empty()) foto(n.imagen(), fotos + "/menu2.ppm");
+        pulsar(RETRO_DEVICE_ID_JOYPAD_START);
+        for (int i = 0; i < 12; ++i) pulsar(RETRO_DEVICE_ID_JOYPAD_A);  // saltar el diálogo inicial
+        avanzar(n, 200);
+        if (!fotos.empty()) foto(n.imagen(), fotos + "/partida.ppm");
+        const auto punto = n.estado();
+        avanzar(n, 60);
+        const auto quieto = n.imagen().rgba;
+        n.restaurar(punto);
+        avanzar(n, 60, 0, bit(RETRO_DEVICE_ID_JOYPAD_LEFT));
+        COMPROBAR(n.imagen().rgba != quieto);  // el mando 2 mueve su mira
+        if (!fotos.empty()) foto(n.imagen(), fotos + "/jugador2.ppm");
+    }
+
+    std::puts("sesión en vivo");
+    {
+        Sesion s;
+        COMPROBAR(s.abrir(lib, roms + "/thwaite.nes", tmp, false));
+        Imagen img;
+        uint64_t serie = 0;
+        std::this_thread::sleep_for(std::chrono::seconds(1));
+        COMPROBAR(s.imagen(img, serie));
+        std::printf("  %llu cuadros en 1 s\n", static_cast<unsigned long long>(serie));
+        COMPROBAR(serie > 50 && serie < 70);
+        s.pausar(true);
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        s.imagen(img, serie);
+        std::this_thread::sleep_for(std::chrono::milliseconds(200));
+        COMPROBAR(!s.imagen(img, serie));
+        COMPROBAR(s.guardar(tmp + "/a.estado"));
+        COMPROBAR(s.cargar(tmp + "/a.estado"));
+        COMPROBAR(!s.cargar(tmp + "/no-existe"));
+        s.pausar(false);
+    }
+    {
+        Sesion s;
+        COMPROBAR(!s.abrir(lib, tmp + "/nada.nes", tmp, false));
+        COMPROBAR(!s.error().empty());
+        COMPROBAR(s.abrir(lib, roms + "/croom.nes", tmp, false));
+    }
+
+    std::printf(fallos ? "%d FALLOS\n" : "TODO BIEN\n", fallos);
+    return fallos != 0;
+}

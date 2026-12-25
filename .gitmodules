@@ -1,0 +1,9 @@
+[submodule "terceros/fceumm"]
+	path = terceros/fceumm
+	url = https://github.com/libretro/libretro-fceumm
+[submodule "terceros/thwaite"]
+	path = terceros/thwaite
+	url = https://github.com/pinobatch/thwaite-nes
+[submodule "terceros/croom"]
+	path = terceros/croom
+	url = https://github.com/pinobatch/croom-nes
