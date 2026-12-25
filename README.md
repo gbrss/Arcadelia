@@ -22,6 +22,14 @@ La pantalla es la que tengas a mano. El control es tu teléfono o tu joystick.
 
 > **Proyecto en diseño.** Este documento resume lo que será Arcadelia. Todavía no hay una versión para descargar.
 
+## Descargar
+
+**[⬇ Arcadelia para Android](https://github.com/gbrss/Arcadelia/releases/latest/download/Arcadelia-Android.apk)** · Android 8 o superior
+
+Primera versión: el teléfono como consola, con botones táctiles en vertical u horizontal, joystick Bluetooth, partidas guardadas y dos juegos libres de NES. Abre el archivo en el teléfono y acepta instalar desde esa fuente.
+
+<div align="center"><img src="docs/capturas.png" width="860" alt="Arcadelia en un teléfono: inicio, juego y menú de pausa"></div>
+
 ## 🎮 Formas de jugar
 
 | | Pantalla | Control |
@@ -110,3 +118,15 @@ Arcadelia no incluye, enlaza ni descarga juegos comerciales ni BIOS. El catálog
 Copyright © 2026 [Kadmiel Software](https://kadmiel.cl). Arcadelia es software libre bajo la [GPL-3.0](LICENSE): puedes usarlo, estudiarlo, modificarlo y compartirlo, manteniendo la misma licencia. Cada núcleo de emulación conserva la suya.
 
 La portada usa la tipografía [Saira](https://github.com/Omnibus-Type/Saira) ([OFL](docs/portada/LICENCIA-Saira.txt)). Sus gráficos son propios.
+
+## Compilar
+
+```sh
+git clone --recurse-submodules https://github.com/gbrss/Arcadelia
+./gradlew :app:assemblePrueba                 # APK (necesita el SDK y el NDK de Android)
+cmake -S motor -B build/motor && cmake --build build/motor && ctest --test-dir build/motor   # motor y sus pruebas
+```
+
+Los juegos incluidos se compilan desde su código fuente con `herramientas/juegos.sh` (necesita cc65).
+
+Incluye [FCEUmm](https://github.com/libretro/libretro-fceumm) (GPL-2.0 o posterior), [miniaudio](https://miniaud.io) y los juegos [Thwaite](https://github.com/pinobatch/thwaite-nes) y [Concentration Room](https://github.com/pinobatch/croom-nes) de Damian Yerrick (GPL-3.0).
