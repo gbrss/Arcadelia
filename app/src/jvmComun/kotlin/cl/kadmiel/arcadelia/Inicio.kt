@@ -77,12 +77,15 @@ private fun Lista(c: Consola, p: Plataforma, ancha: Boolean, modifier: Modifier)
             )
         }
         Column(
-            Modifier.widthIn(max = 560.dp).navigationBarsPadding().padding(horizontal = 18.dp),
+            Modifier.widthIn(max = if (ancha) 780.dp else 560.dp).navigationBarsPadding().padding(horizontal = 18.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp),
         ) {
             if (!ancha && c.sala != null) SalaPanel(c)
             Texto("Juegos incluidos", 20.sp, titulo = true)
-            JUEGOS.forEach { Ficha(it, c.hayPartida(it), elegido, c::jugar) }
+            // En una pantalla ancha los juegos van lado a lado.
+            if (ancha) Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                JUEGOS.forEach { Box(Modifier.weight(1f)) { Ficha(it, c.hayPartida(it), elegido, c::jugar) } }
+            } else JUEGOS.forEach { Ficha(it, c.hayPartida(it), elegido, c::jugar) }
             if (!p.esPantalla) Tarjeta {
                 Texto("Jugar en grupo", 18.sp, titulo = true)
                 Texto("Abre una sala en este equipo y que otros teléfonos sean los controles.", 14.sp, Crema.copy(alpha = .7f))
