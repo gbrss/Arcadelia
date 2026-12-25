@@ -12,6 +12,7 @@ public:
     static std::unique_ptr<Sonido> abrir(double frecuencia);
     ~Sonido();
     void escribir(const int16_t* estereo, size_t cuadros);
+    void pausar(bool pausa);
 
 private:
     Sonido() = default;

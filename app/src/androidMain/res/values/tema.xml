@@ -1,0 +1,8 @@
+<resources>
+    <color name="noche">#0D1B3A</color>
+    <style name="Arcadelia" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/noche</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

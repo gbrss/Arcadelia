@@ -14,7 +14,7 @@ target_link_libraries(motor PUBLIC Threads::Threads ${CMAKE_DL_LIBS})
 
 if(ANDROID)
     add_library(arcadelia SHARED src/jni.cpp)
-    target_link_libraries(arcadelia motor log)
+    target_link_libraries(arcadelia motor jnigraphics log)
 else()
     enable_testing()
     add_executable(pruebas pruebas/pruebas.cpp)

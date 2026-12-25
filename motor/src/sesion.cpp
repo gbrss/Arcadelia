@@ -3,6 +3,11 @@
 #include <chrono>
 #include <cstdio>
 
+#ifdef __ANDROID__
+#include <sys/resource.h>
+#include <unistd.h>
+#endif
+
 #include "sonido.h"
 
 namespace arcadelia {
@@ -66,6 +71,11 @@ std::string Sesion::error() {
     return nucleo_.error();
 }
 
+void Sesion::pausar(bool pausa) {
+    pausa_.store(pausa);
+    if (sonido_) sonido_->pausar(pausa);  // en segundo plano no se gasta batería
+}
+
 void Sesion::reiniciar() {
     std::lock_guard<std::mutex> g(nucleoMutex_);
     nucleo_.reiniciar();
@@ -99,6 +109,9 @@ void Sesion::bucle() {
     const auto periodo = std::chrono::duration_cast<reloj::duration>(
         std::chrono::duration<double>(1.0 / nucleo_.cuadrosPorSegundo()));
     auto siguiente = reloj::now();
+#ifdef __ANDROID__
+    setpriority(PRIO_PROCESS, gettid(), -10);  // que la emulación no se atrase
+#endif
     while (activo_.load()) {
         if (!pausa_.load()) {
             std::lock_guard<std::mutex> g(nucleoMutex_);

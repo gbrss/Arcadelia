@@ -69,6 +69,10 @@ Sonido::~Sonido() {
     delete i_;
 }
 
+void Sonido::pausar(bool pausa) {
+    if (pausa) ma_device_stop(&i_->equipo); else ma_device_start(&i_->equipo);
+}
+
 void Sonido::escribir(const int16_t* a, size_t n) {
     Interno& s = *i_;
     size_t e = s.escrito.load(std::memory_order_relaxed);

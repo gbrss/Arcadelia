@@ -4,6 +4,7 @@
 
 #include <cstdarg>
 #include <cstring>
+#include <type_traits>
 
 #include "libretro.h"
 

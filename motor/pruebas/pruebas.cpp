@@ -47,6 +47,7 @@ int main(int argc, char** argv) {
         avanzar(n, 120);
         COMPROBAR(n.imagen().ancho == 256 && n.imagen().alto >= 224);
         COMPROBAR(colores(n.imagen()) > 1);
+        if (!fotos.empty()) foto(n.imagen(), fotos + "/" + juego + ".ppm");
         COMPROBAR(!n.audio().empty());
         COMPROBAR(n.cuadrosPorSegundo() > 59 && n.cuadrosPorSegundo() < 61);
 

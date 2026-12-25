@@ -25,7 +25,7 @@ public:
     void botones(int puerto, uint16_t mascara) {
         if (puerto >= 0 && puerto < PUERTOS) botones_[puerto].store(mascara, std::memory_order_relaxed);
     }
-    void pausar(bool pausa) { pausa_.store(pausa); }
+    void pausar(bool pausa);
     void reiniciar();
 
     bool guardar(const std::string& archivo);
