@@ -38,9 +38,8 @@ import java.io.File
 
 class MainActivity : ComponentActivity(), Plataforma {
     private lateinit var consola: Consola
-    private val mandos = MandosFisicos { consola.mandos(mascara(0), mascara(1), enUso()) }
-    private fun mascara(puerto: Int) = mandos.mascara(puerto)
-    private fun enUso() = mandos.enUso()
+    private val mandos: MandosFisicos = MandosFisicos { avisarMandos() }
+    private fun avisarMandos() { consola.mandos(mandos.mascara(0), mandos.mascara(1), mandos.enUso()) }
 
     // La NES dibuja 256 x 240; las 8 líneas de arriba y de abajo quedaban fuera de la pantalla.
     private val mapa = Bitmap.createBitmap(256, 240, Bitmap.Config.ARGB_8888)
