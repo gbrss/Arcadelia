@@ -1,0 +1,64 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:SA;src:url(saira_ancha_bold.ttf)}@font-face{font-family:S;src:url(saira_semibold.ttf)}
+*{box-sizing:border-box;margin:0}body{width:1280px;height:640px;overflow:hidden;position:relative;background:#0d1b3a;font-family:S;color:#fff7e6}
+canvas{image-rendering:pixelated;display:block}
+#bg{position:absolute;inset:0;width:1280px;height:640px}
+.sombra{position:absolute;inset:0;background:linear-gradient(90deg,#0a1430e6 0,#0a1430b0 34%,#0a143000 58%)}
+h1{position:absolute;left:72px;top:104px;font:84px/1 SA;letter-spacing:-1px}
+.sub{position:absolute;left:76px;top:212px;width:420px;font-size:29px;line-height:1.28;color:#ffe3b8}
+.tv{position:absolute;left:560px;top:62px;width:656px;height:380px;background:#070b18;border-radius:16px;padding:11px;box-shadow:0 0 0 2px #33456f,0 30px 70px #050a1ccc}
+.tv canvas{width:634px;height:358px;border-radius:7px}
+.pie{position:absolute;left:820px;top:442px;width:136px;height:26px;background:#070b18;clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}
+.tel{position:absolute;background:#070b18;box-shadow:0 0 0 2px #4a5f92,0 24px 46px #050a1ce0;border-radius:26px}
+.ctrl{width:330px;height:158px;padding:9px}
+.ctrl>div{height:100%;border-radius:18px;position:relative;overflow:hidden}
+.solo{left:322px;top:330px;width:176px;height:350px;padding:8px}
+.solo>div{height:100%;border-radius:19px;background:#16264d;overflow:hidden;position:relative}
+.solo canvas{width:160px;height:144px}
+svg{position:absolute;left:0;top:0}
+</style>
+<canvas id=bg width=320 height=160></canvas><div class=sombra></div>
+<h1>Arcadelia</h1><div class=sub>Consola retro libre: juega en tu TV, tu PC o tu teléfono</div>
+<div class=tv><canvas id=tv width=317 height=179></canvas></div><div class=pie></div>
+<div class="tel ctrl" style="left:548px;top:462px;transform:rotate(-4deg)"><div id=c1></div></div>
+<div class="tel ctrl" style="left:908px;top:468px;transform:rotate(4deg)"><div id=c2></div></div>
+<div class="tel solo"><div><canvas id=so width=107 height=96></canvas><svg id=s3 width=160 height=334></svg></div></div>
+<script>
+function rnd(s){return()=>(s=(s*16807)%2147483647)/2147483647}
+const SKY=['#1b2559','#33306f','#5d3a7d','#97497d','#cf5f70','#f08561','#fbb06a','#ffd68f'];
+function mundo(id,o){const c=document.getElementById(id),w=c.width,h=c.height,x=c.getContext('2d'),R=rnd(o.s||7);
+ const px=(a,b,l,m,k)=>{x.fillStyle=k;x.fillRect(a|0,b|0,l|0||1,m|0||1)};
+ const hz=h*(o.hz||.72),B=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){let v=Math.min(6.99,j/hz*7),k=Math.floor(v),f=v-k;if(f>(B[j&3][i&3]+.5)/16)k++;px(i,j,1,1,SKY[Math.min(7,k)])}
+ for(let i=0;i<w*h/700;i++)px(R()*w,R()*h*.3,1,1,'#ffeecb');
+ const sx=w*o.sx,sy=hz*.86,sr=h*.15;for(let j=-sr;j<=sr;j++){let a=Math.sqrt(sr*sr-j*j)|0;if(!(j>0&&(j|0)%5==4))px(sx-a,sy+j,2*a,1,j<-sr*.2?'#fff0b8':'#ffdf8f')}
+ const nube=(a,b,l)=>{px(a,b,l,2,'#ffc79a');px(a+l*.15,b-2,l*.6,2,'#ffdcb2');px(a+l*.3,b-4,l*.25,2,'#ffdcb2');px(a-l*.1,b+2,l*1.1,1,'#e98a72')};
+ if(o.juego)for(let i=0;i<w/55;i++)nube(R()*w,h*(.14+R()*.3),14+R()*18);
+ const loma=(base,amp,f,p,k,k2)=>{for(let i=0;i<w;i++){let y=hz+base-(Math.sin(i*f+p)*.6+Math.sin(i*f*2.3+p*2)*.4)*amp;px(i,y,1,h,k);px(i,y,1,1,k2)}};
+ loma(-h*.06,h*.07,.035,1+o.sx,'#8c4a80','#c9667c');loma(0,h*.05,.05,3,'#4c3d79','#7a4f86');
+ // templo lejano
+ let tx=w*(o.tx||.22),ty=hz-h*.13;px(tx-1,ty,24,2,'#d9788a');px(tx+3,ty-2,16,2,'#d9788a');px(tx+7,ty-4,8,2,'#d9788a');for(let k=0;k<5;k++)px(tx+1+k*5,ty+2,2,h*.12,'#c4637f');
+ loma(h*.07,h*.035,.06,5,'#23456b','#3c6f7f');
+ const arbol=(a,b,r)=>{px(a-1,b,2,r*1.4,'#3a2a45');for(let j=-r;j<=r;j++){let q=Math.sqrt(r*r-j*j)|0;px(a-q,b-r*.6+j,2*q+1,1,'#17595f');px(a-q,b-r*.6+j,Math.max(1,q),1,j<0?'#2f9a80':'#1f7a70')}};
+ for(let i=0;i<w/24;i++)arbol(R()*w,hz+h*.1,4+R()*4);
+ const gy=(h*(o.g||.86))|0;for(let i=0;i<w;i++){px(i,gy,1,h,'#5a3147');px(i,gy,1,3+((i*7)%5==0),'#3fbf7f');px(i,gy,1,1,'#a4ec8c')}
+ for(let i=0;i<w/5;i++)px(R()*w,gy+6+R()*h*.2,3,1,'#7a4654');
+ if(!o.juego)return;
+ const plat=(a,b,l)=>{px(a,b,l,5,'#5a3147');px(a,b,l,2,'#3fbf7f');px(a,b,l,1,'#a4ec8c');px(a+2,b+5,l-4,2,'#43243b');px(a+5,b+7,l-10,2,'#331b31')};
+ const SP=['..AAA...','.AAAAA..','.ABBBBA.','.ABOBOA.','.ABBBBA.','CCAAAA..','CCAAAAD.','.CAAAA..','..E..E..','.EE.EE..'];
+ const heroe=(a,b,A,C)=>SP.forEach((r,j)=>[...r].forEach((q,i)=>{const k={A:A,B:'#ffe2c0',O:'#2a1b33',C:C,D:'#ffe2c0',E:'#2a1b33'}[q];if(k)px(a+i,b+j,1,1,k)}));
+ const gema=(a,b)=>{px(a+1,b,3,1,'#fff6c8');px(a,b+1,5,2,'#ffcf4a');px(a+1,b+3,3,1,'#f29a3a');px(a+2,b+4,1,1,'#f29a3a')};
+ const bicho=(a,b)=>{px(a+1,b,7,1,'#b98cff');px(a,b+1,9,4,'#8a5be0');px(a+2,b+2,1,2,'#fff');px(a+6,b+2,1,2,'#fff');px(a+1,b+5,2,1,'#4a2a8c');px(a+6,b+5,2,1,'#4a2a8c')};
+ o.juego({plat,heroe,gema,bicho,px,w,h,gy})}
+mundo('bg',{sx:.3,s:11,hz:.8,g:.93,tx:.06});
+mundo('tv',{sx:.63,s:23,tx:.14,juego:({plat,heroe,gema,bicho,px,w,gy})=>{plat(66,112,48);plat(138,88,58);plat(226,108,44);
+ heroe(86,102,'#ff5d5d','#ffd166');heroe(160,68,'#27c4d9','#ff8fb1');for(let i=0;i<4;i++)gema(150+i*11,58-Math.sin(i/3*3.14)*8);for(let i=0;i<3;i++)gema(234+i*11,96);bicho(248,gy-6);bicho(40,gy-6);
+ [['#ff5d5d',10],['#27c4d9',w-52]].forEach(([k,a])=>{px(a-3,6,48,13,'#101a3acc');px(a,9,7,7,k);for(let i=0;i<4;i++){px(a+11+i*8,10,5,4,i<3?'#ff7a8a':'#46507a');px(a+12+i*8,14,3,1,i<3?'#ff7a8a':'#46507a')}})}});
+mundo('so',{sx:.7,s:5,tx:.1,juego:({plat,heroe,gema,bicho,px,gy})=>{plat(40,58,36);heroe(52,48,'#ff5d5d','#ffd166');gema(46,36);gema(57,33);gema(68,36);bicho(84,gy-6);px(5,5,34,9,'#101a3acc');for(let i=0;i<3;i++)px(8+i*9,7,6,4,'#ff7a8a')}});
+const cruz=(x,y,r,k)=>`<path d="M${x-r/3} ${y-r}h${r*2/3}v${r*2/3}h${r*2/3}v${r*2/3}h${-r*2/3}v${r*2/3}h${-r*2/3}v${-r*2/3}h${-r*2/3}v${-r*2/3}h${r*2/3}z" fill="${k}" stroke="#ffffff30" stroke-width="1.5" stroke-linejoin=round />`;
+const bot=(x,y,r,k,t)=>`<circle cx=${x} cy=${y+3} r=${r} fill="#0005"/><circle cx=${x} cy=${y} r=${r} fill="${k}"/><text x=${x} y=${y+r*.36} font-family=SA font-size=${r} fill="#101a3a" text-anchor=middle>${t}</text>`;
+const pil=(x,y,k)=>`<rect x=${x} y=${y} width=30 height=10 rx=5 fill="${k}"/>`;
+function ctrl(id,a,b,cl){const e=document.getElementById(id);e.style.background=`linear-gradient(135deg,${a},${b})`;e.innerHTML=`<svg width=312 height=140>${cruz(66,72,40,'#101a3a')}${bot(214,88,25,cl,'B')}${bot(266,56,25,cl,'A')}${pil(122,112,'#101a3a')}${pil(158,112,'#101a3a')}</svg>`}
+ctrl('c1','#ff6b61','#c43a5c','#ffe0a3');ctrl('c2','#2cc7d6','#1c7fa8','#ffe0a3');
+s3.innerHTML=cruz(48,212,31,'#070b18')+bot(103,234,16,'#ffb35c','B')+bot(135,204,16,'#ff6b61','A')+pil(47,284,'#070b18')+pil(83,284,'#070b18');
+</script>
