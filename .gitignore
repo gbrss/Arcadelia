@@ -8,3 +8,4 @@ local.properties
 .kotlin/
 app/nativo/
 red/build/
+__pycache__/

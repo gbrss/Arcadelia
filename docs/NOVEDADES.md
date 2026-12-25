@@ -1,8 +1,19 @@
-## Primera versión: el teléfono como consola
+## Arcadelia 0.2: la sala
 
-- Juega en el teléfono, en vertical u horizontal, con botones táctiles.
-- Conecta un joystick Bluetooth o USB: los botones de la pantalla se esconden solos. Un segundo joystick es el jugador 2.
-- Guarda y continúa tu partida.
-- Incluye dos juegos libres de NES: **Thwaite** y **Concentration Room**.
+Ahora una TV, un PC o un teléfono muestra el juego y los teléfonos son los controles.
 
-**Para instalar:** descarga `Arcadelia-Android.apk` en el teléfono, ábrelo y acepta instalar desde esa fuente. Requiere Android 8 o superior.
+- **Sala con código QR:** hasta dos jugadores en el mismo Wi-Fi.
+- **Desde la app** (responde más rápido) o **desde el navegador**, sin instalar nada.
+- **Pantalla en Android TV, Windows y Linux**, con la demora de cada control a la vista.
+- En el PC también puedes jugar con el teclado: flechas, X, Z, Enter y Mayúscula.
+- Sigue disponible todo lo anterior: jugar solo en el teléfono, joystick Bluetooth y partidas guardadas.
+
+**Instalar**
+
+| Equipo | Archivo | Cómo abrirlo |
+| --- | --- | --- |
+| Android y Android TV | `Arcadelia-Android.apk` | Ábrelo y acepta instalar desde esa fuente. Android 8 o superior |
+| Windows 10 u 11 | `Arcadelia-Windows.zip` | Descomprime y abre `Arcadelia.exe`. Si Windows avisa, elige «Más información» y «Ejecutar de todas formas», y permite el acceso en redes privadas |
+| Linux | `Arcadelia-Linux.tar.gz` | Descomprime y ejecuta `Arcadelia/bin/Arcadelia` |
+
+Es una versión de prueba.

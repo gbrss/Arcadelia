@@ -7,7 +7,7 @@
 **Una consola retro libre para Android TV, Windows, Linux y teléfonos Android.**<br>
 La pantalla es la que tengas a mano. El control es tu teléfono o tu joystick.
 
-![Estado](https://img.shields.io/badge/estado-etapa_1_lista-ffb35c?style=for-the-badge)
+![Estado](https://img.shields.io/badge/estado-etapa_2_para_probar-ffb35c?style=for-the-badge)
 [![Licencia GPL-3.0](https://img.shields.io/badge/licencia-GPL--3.0-2cc7d6?style=for-the-badge)](LICENSE)
 
 ![Android](https://img.shields.io/badge/Android-teléfono_y_TV-ff6b61?logo=android&logoColor=white)
@@ -20,13 +20,17 @@ La pantalla es la que tengas a mano. El control es tu teléfono o tu joystick.
 
 ---
 
-> **Proyecto en diseño.** Este documento resume lo que será Arcadelia. Todavía no hay una versión para descargar.
+> **En desarrollo.** Hoy puedes jugar en el teléfono o abrir una sala en una TV o un PC. El catálogo, el juego a distancia y la comunidad llegan en las próximas etapas.
 
 ## 📥 Descargar
 
-**[⬇ Arcadelia para Android](https://github.com/gbrss/Arcadelia/releases/latest/download/Arcadelia-Android.apk)** · Android 8 o superior
+| Equipo | Descarga |
+| --- | --- |
+| 📱 Android y Android TV | **[⬇ Arcadelia-Android.apk](https://github.com/gbrss/Arcadelia/releases/latest/download/Arcadelia-Android.apk)** · Android 8 o superior |
+| 🪟 Windows 10 u 11 | **[⬇ Arcadelia-Windows.zip](https://github.com/gbrss/Arcadelia/releases/latest/download/Arcadelia-Windows.zip)** · descomprime y abre `Arcadelia.exe` |
+| 🐧 Linux | **[⬇ Arcadelia-Linux.tar.gz](https://github.com/gbrss/Arcadelia/releases/latest/download/Arcadelia-Linux.tar.gz)** · ejecuta `Arcadelia/bin/Arcadelia` |
 
-Primera versión: el teléfono como consola, con botones táctiles en vertical u horizontal, joystick Bluetooth, partidas guardadas y dos juegos libres de NES. Abre el archivo en el teléfono y acepta instalar desde esa fuente.
+En Windows puede aparecer un aviso porque la app aún no está firmada: **Más información** → **Ejecutar de todas formas**. Cuando pregunte por la red, permite las redes privadas para que entren los teléfonos.
 
 <div align="center"><img src="docs/capturas.png" width="860" alt="Arcadelia en un teléfono: inicio, juego y menú de pausa"></div>
 
@@ -49,9 +53,9 @@ Es la misma app en todas partes. En un TV o PC se abre como pantalla. En un tel�
 | 🔗 **Conexión simple** | La app encuentra la pantalla en tu Wi-Fi, o escaneas un código QR |
 | 🌍 **Control web** | Para invitados y iPhone, sin instalar nada |
 | ⚡ **Baja latencia** | La app envía los botones por UDP y muestra el retraso medido |
-| 🔎 **Catálogo libre** | Busca juegos de distribución libre y descárgalos con un toque |
-| 📂 **Tus juegos** | Cárgalos desde el teléfono, un USB o una carpeta. La app reconoce la consola |
-| 👥 **Comunidad** | Perfil, amigos conectados, salas públicas o privadas y chat |
+| 🔎 **Catálogo libre** (pronto) | Busca juegos de distribución libre y descárgalos con un toque |
+| 📂 **Tus juegos** (pronto) | Cárgalos desde el teléfono, un USB o una carpeta. La app reconoce la consola |
+| 👥 **Comunidad** (pronto) | Perfil, amigos conectados, salas públicas o privadas y chat |
 | 🔒 **Sin cuenta en casa** | La cuenta de Google solo se pide para la comunidad y las salas en línea |
 
 Las primeras consolas serán NES, SNES, Mega Drive, Game Boy y Game Boy Advance.
@@ -61,21 +65,19 @@ Las primeras consolas serán NES, SNES, Mega Drive, Game Boy y Game Boy Advance.
 **Solo con el teléfono**
 
 1. Abre Arcadelia y toca **Jugar aquí**.
-2. Busca un juego o elige uno tuyo.
-3. Juega con los botones táctiles, o enciende tu joystick.
+2. Juega con los botones táctiles, o enciende tu joystick Bluetooth.
 
-**En un TV o PC**
+**En una TV o un PC**
 
 1. Abre Arcadelia en la pantalla: aparece un código QR.
-2. Escanéalo con cada teléfono, que pasa a ser un control.
-3. Busca el juego escribiendo en el teléfono y toca **Jugar**.
+2. En cada teléfono, conectado al mismo Wi-Fi, escanéalo con la cámara. O abre la app y toca **Conectar a una sala**.
+3. Elige el juego con la cruz y **A**. El botón **Pausa** abre el menú.
 
-**Con un amigo a distancia**
-
-1. Toca **Invitar** y envía el enlace por WhatsApp.
-2. Tu amigo lo abre en su Arcadelia y entra a la sala.
+¿No hay TV? En un teléfono o tableta toca **Crear sala** y los demás se conectan a él.
 
 ## 🌐 En línea
+
+*Llega en las etapas 4 y 5.*
 
 - **Solo viajan los botones, no el video.** Cada pantalla ejecuta el mismo juego.
 - **Conexión directa y cifrada** entre los jugadores por WebRTC. Si no es posible, pasa por un servidor intermedio.
