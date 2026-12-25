@@ -7,7 +7,7 @@
 **Una consola retro libre para Android TV, Windows, Linux y teléfonos Android.**<br>
 La pantalla es la que tengas a mano. El control es tu teléfono o tu joystick.
 
-![Estado](https://img.shields.io/badge/estado-etapa_1_para_probar-ffb35c?style=for-the-badge)
+![Estado](https://img.shields.io/badge/estado-etapa_1_lista-ffb35c?style=for-the-badge)
 [![Licencia GPL-3.0](https://img.shields.io/badge/licencia-GPL--3.0-2cc7d6?style=for-the-badge)](LICENSE)
 
 ![Android](https://img.shields.io/badge/Android-teléfono_y_TV-ff6b61?logo=android&logoColor=white)
@@ -85,7 +85,7 @@ Las primeras consolas serán NES, SNES, Mega Drive, Game Boy y Game Boy Advance.
 
 ## 🗺️ Hoja de ruta
 
-- [ ] **1. El teléfono como consola:** un juego libre de NES, botones táctiles y joystick Bluetooth
+- [x] **1. El teléfono como consola:** un juego libre de NES, botones táctiles y joystick Bluetooth
 - [ ] **2. La sala:** pantalla en Windows, Linux y Android TV, teléfonos como control, QR, control web y medición de latencia
 - [ ] **3. Los juegos:** catálogo libre, juegos propios y más consolas
 - [ ] **4. A distancia:** salas privadas por enlace, con rollback
