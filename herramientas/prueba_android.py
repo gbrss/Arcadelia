@@ -27,7 +27,12 @@ def comprobar(bien, que):
 
 def foto(nombre):
     anotar(f"foto {nombre}")
-    im = Image.open(io.BytesIO(adb("exec-out", "screencap", "-p"))).convert("RGB")
+    # Algunos Android escriben un aviso antes de la imagen.
+    datos = adb("exec-out", "screencap", "-p")
+    inicio = datos.find(b"\x89PNG")
+    if inicio < 0:
+        raise RuntimeError(f"la captura no devolvió una imagen: {datos[:300]!r}")
+    im = Image.open(io.BytesIO(datos[inicio:])).convert("RGB")
     im.save(f"{fotos}/{nombre}.png")
     return im
 

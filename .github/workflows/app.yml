@@ -49,7 +49,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [30, 35]
+        include:
+          - { api: 30, gpu: swiftshader_indirect }
+          - { api: 35, gpu: swangle_indirect }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -68,7 +70,7 @@ jobs:
           ram-size: 4096M
           cores: 4
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -skin 720x1600 -dpi-device 280 -no-snapshot -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -skin 720x1600 -dpi-device 280 -no-snapshot -no-boot-anim -camera-back none
           script: python3 herramientas/prueba_android.py apk/*.apk fotos
       - name: Dejar las fotos en la rama "fotos-android-N"
         if: always() && github.event_name == 'push'
