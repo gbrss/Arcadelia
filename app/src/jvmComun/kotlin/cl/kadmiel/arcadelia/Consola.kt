@@ -152,8 +152,11 @@ class Consola(private val p: Plataforma) {
             if (hayPartida(j)) add("continuar:${j.id}" to { jugar(j, true) })
             add("jugar:${j.id}" to { jugar(j, false) })
         }
-        if (!p.esPantalla) add("sala" to { alternarSala() })
-        if (p.puedeSerControl) add("control" to { entrarComoControl() })
+        // Con jugadores dentro, desde un control no se puede cerrar la sala por accidente.
+        if (jugadores.isEmpty()) {
+            if (!p.esPantalla) add("sala" to { alternarSala() })
+            if (p.puedeSerControl) add("control" to { entrarComoControl() })
+        }
     }
 
     // ---- Botones ----

@@ -186,13 +186,13 @@ def sala_con_control():
     comprobar(c.respuesta[:2] == ["OK", "1"], f"un control entra a la sala ({c.respuesta})")
     time.sleep(2)
     antes = foto("12-jugador-dentro")
-    c.pulsar(16)  # arriba: marca lo elegido sin salir del primer elemento
-    c.pulsar(32)
+    c.pulsar(32)  # abajo y arriba: queda marcado el primer juego
     c.pulsar(16)
     c.pulsar(256)
     time.sleep(4)
     juego = foto("13-juego-con-control")
-    comprobar(distinta(antes, juego), "el control de la sala abre un juego")
+    comprobar(distinta(antes, juego), "la pantalla cambia al pulsar A")
+    comprobar(buscar("Thwaite", 3) is not None, "el control de la sala abre el primer juego")
     c.enviar("M")
     time.sleep(1.5)
     foto("14-menu-desde-el-control")
