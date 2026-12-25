@@ -17,6 +17,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.lerp
 import kotlin.math.PI
 import kotlin.math.floor
 import kotlin.random.Random
@@ -81,12 +82,21 @@ fun Cielo(modifier: Modifier = Modifier) {
             val brillo = .2f + .7f * (sin(fase * (1 + i % 3) + i) + 1) / 2
             drawRect(Crema.copy(alpha = brillo), Offset(e.x * size.width, e.y * size.height * .5f), Size(px * .8f, px * .8f))
         }
-        // Sol poniente en franjas, bajo el título.
-        val radio = size.height * .24f
-        for (k in 0 until 8) {
-            val dy = -radio + k * radio / 7.5f
-            val medio = kotlin.math.sqrt((radio * radio - dy * dy).coerceAtLeast(0f))
-            drawRect(Color(0xFFFFD68F), Offset(size.width * .5f - medio, size.height * .8f + dy), Size(medio * 2, radio / 11))
+        // Sol poniente: un disco de píxeles que se abre en franjas hacia abajo.
+        val radio = floor(size.height * .2f / px) * px
+        val centro = Offset(size.width * .5f, size.height * .72f)
+        var dy = -radio
+        var fila = 0
+        while (dy < radio * .8f) {
+            val hueco = dy > 0 && fila % (if (dy > radio * .4f) 2 else 4) == 0
+            if (!hueco) {
+                val y = dy + px / 2
+                val medio = floor(kotlin.math.sqrt((radio * radio - y * y).coerceAtLeast(0f)) / px) * px
+                val color = lerp(Color(0xFFFFE9B0), Color(0xFFFF9A5C), (dy + radio) / (radio * 1.8f))
+                drawRect(color, Offset(centro.x - medio, centro.y + dy), Size(medio * 2, px + .6f))
+            }
+            dy += px
+            fila++
         }
         // Nubes que cruzan.
         for (n in 0 until 3) {
@@ -102,7 +112,7 @@ fun Cielo(modifier: Modifier = Modifier) {
         figura(HEROE, size.width * .13f, baja + flota - px * 12, px)
         isla(size.width * .62f, size.height * .63f + otra, 8, px)
         figura(BICHO, size.width * .70f, size.height * .63f + otra - px * 8 - kotlin.math.abs(sin(fase * 2)) * px * 4, px)
-        figura(GEMA, size.width * .46f, size.height * .66f + sin(fase * 2 + 1) * px * 2, px)
+        figura(GEMA, size.width * .36f, size.height * .56f + sin(fase * 2 + 1) * px * 2, px)
         figura(GEMA, size.width * .88f, size.height * .36f + sin(fase * 2 + 3) * px * 2, px * .8f)
     }
 }

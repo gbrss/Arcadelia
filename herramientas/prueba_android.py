@@ -1,5 +1,5 @@
 """Usa la app en un Android emulado como lo haría una persona y saca fotos de cada paso."""
-import io, os, re, subprocess, sys, time
+import io, os, re, subprocess, sys, time, traceback
 from PIL import Image, ImageChops
 
 APP = "cl.kadmiel.arcadelia.prueba"
@@ -10,7 +10,7 @@ fallos = []
 
 
 def adb(*a):
-    return subprocess.run(["adb", *a], capture_output=True, timeout=120).stdout
+    return subprocess.run(["adb", *a], capture_output=True, timeout=300).stdout
 
 
 def anotar(t):
@@ -26,6 +26,7 @@ def comprobar(bien, que):
 
 
 def foto(nombre):
+    anotar(f"foto {nombre}")
     im = Image.open(io.BytesIO(adb("exec-out", "screencap", "-p"))).convert("RGB")
     im.save(f"{fotos}/{nombre}.png")
     return im
@@ -71,77 +72,86 @@ def distinta(a, b, caja=None):
     return a.size != b.size or ImageChops.difference(a, b).getbbox() is not None
 
 
-adb("logcat", "-c")
-comprobar(b"Success" in adb("install", "-r", apk), "se instala")
-adb("shell", "wm", "density", "280")  # como un teléfono de verdad
-adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
-# Los emuladores recién encendidos muestran avisos de apps del sistema que tardan.
-adb("shell", "settings", "put", "global", "hide_error_dialogs", "1")
-adb("shell", "am", "broadcast", "-a", "android.intent.action.CLOSE_SYSTEM_DIALOGS")
-time.sleep(20)
-p = buscar("Wait", 1)
-if p:
-    tocar(*p)
-adb("shell", "am", "start", "-W", "-n", f"{APP}/cl.kadmiel.arcadelia.MainActivity")
-time.sleep(6)
-foto("01-inicio")
-viva("inicio")
-
-if pulsar("Jugar aquí", deslizar=True):
-    time.sleep(4)
-    antes = foto("02-vertical")
-    viva("juego en vertical")
-    juego = (0, 110, 720, 600)
-    time.sleep(1)
-    comprobar(antes.getbbox() is not None, "se ve el juego")
-    # Botón START táctil, calculado igual que en Disposicion.
-    alto_imagen = 98 + min(720 / 1.219, 1600 * .58)
-    libre = 1600 - alto_imagen
-    for _ in range(2):
-        tocar(int(720 * .61), int(alto_imagen + libre * .82), 200)
-        time.sleep(1.5)
-    despues = foto("03-tras-start")
-    comprobar(distinta(antes, despues, juego), "el botón táctil cambia el juego")
-
-    adb("shell", "input", "gamepad", "keyevent", "20")  # abajo en un joystick
-    time.sleep(1)
-    foto("04-joystick")
-
-    tocar(51, 51)
-    time.sleep(1.5)
-    foto("05-menu")
-    pulsar("Guardar partida")
-    foto("06-guardada")
-    tocar(51, 51)
-    time.sleep(1.5)
-    pulsar("Cargar partida")
-    viva("guardar y cargar")
-
-    adb("shell", "settings", "put", "system", "accelerometer_rotation", "0")
-    adb("shell", "settings", "put", "system", "user_rotation", "1")
-    time.sleep(4)
-    tocar(800, 360)  # vuelve a mostrar los botones táctiles
-    time.sleep(1)
-    foto("07-horizontal")
-    viva("al girar")
-
-    adb("shell", "input", "keyevent", "KEYCODE_HOME")
-    time.sleep(2)
+def recorrido():
+    adb("logcat", "-c")
+    comprobar(b"Success" in adb("install", "-r", apk), "se instala")
+    adb("shell", "wm", "density", "280")  # como un teléfono de verdad
+    adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
+    # Los emuladores recién encendidos muestran avisos de apps del sistema que tardan.
+    adb("shell", "settings", "put", "global", "hide_error_dialogs", "1")
+    adb("shell", "am", "broadcast", "-a", "android.intent.action.CLOSE_SYSTEM_DIALOGS")
+    time.sleep(20)
+    p = buscar("Wait", 1)
+    if p:
+        tocar(*p)
     adb("shell", "am", "start", "-W", "-n", f"{APP}/cl.kadmiel.arcadelia.MainActivity")
-    time.sleep(3)
-    foto("08-al-volver")
-    viva("al volver de otra app")
-    comprobar(buscar("En pausa") is not None, "al volver queda en pausa")
+    time.sleep(6)
+    foto("01-inicio")
+    viva("inicio")
 
-    adb("shell", "settings", "put", "system", "user_rotation", "0")
-    time.sleep(3)
-    pulsar("Salir al inicio")
-    comprobar(buscar("Continuar") is not None, "ofrece continuar")
-    foto("09-inicio-con-partida")
-    if pulsar("Continuar"):
+    if pulsar("Jugar aquí", deslizar=True):
+        time.sleep(4)
+        antes = foto("02-vertical")
+        viva("juego en vertical")
+        juego = (0, 110, 720, 600)
+        time.sleep(1)
+        comprobar(antes.getbbox() is not None, "se ve el juego")
+        # Botón START táctil, calculado igual que en Disposicion.
+        alto_imagen = 98 + min(720 / 1.219, 1600 * .58)
+        libre = 1600 - alto_imagen
+        for _ in range(2):
+            tocar(int(720 * .61), int(alto_imagen + libre * .82), 200)
+            time.sleep(1.5)
+        despues = foto("03-tras-start")
+        comprobar(distinta(antes, despues, juego), "el botón táctil cambia el juego")
+
+        adb("shell", "input", "gamepad", "keyevent", "20")  # abajo en un joystick
+        time.sleep(1)
+        foto("04-joystick")
+
+        tocar(51, 51)
+        time.sleep(1.5)
+        foto("05-menu")
+        pulsar("Guardar partida")
+        foto("06-guardada")
+        tocar(51, 51)
+        time.sleep(1.5)
+        pulsar("Cargar partida")
+        viva("guardar y cargar")
+
+        adb("shell", "settings", "put", "system", "accelerometer_rotation", "0")
+        adb("shell", "settings", "put", "system", "user_rotation", "1")
+        time.sleep(4)
+        tocar(800, 360)  # vuelve a mostrar los botones táctiles
+        time.sleep(1)
+        foto("07-horizontal")
+        viva("al girar")
+
+        adb("shell", "input", "keyevent", "KEYCODE_HOME")
+        time.sleep(2)
+        adb("shell", "am", "start", "-W", "-n", f"{APP}/cl.kadmiel.arcadelia.MainActivity")
         time.sleep(3)
-        foto("10-continuada")
-        viva("al continuar")
+        foto("08-al-volver")
+        viva("al volver de otra app")
+        comprobar(buscar("En pausa") is not None, "al volver queda en pausa")
+
+        adb("shell", "settings", "put", "system", "user_rotation", "0")
+        time.sleep(3)
+        pulsar("Salir al inicio")
+        comprobar(buscar("Continuar") is not None, "ofrece continuar")
+        foto("09-inicio-con-partida")
+        if pulsar("Continuar"):
+            time.sleep(3)
+            foto("10-continuada")
+            viva("al continuar")
+
+
+try:
+    recorrido()
+except Exception:
+    # Que quede escrito en qué paso se cortó.
+    anotar(traceback.format_exc())
+    fallos.append("la prueba se interrumpió")
 
 registro = adb("logcat", "-d").decode("utf8", "replace")
 graves = [l for l in registro.splitlines() if re.search(r"FATAL|Fatal signal|AndroidRuntime|Abort message|UnsatisfiedLink", l)]

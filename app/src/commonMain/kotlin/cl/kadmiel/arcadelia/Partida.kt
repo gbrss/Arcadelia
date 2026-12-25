@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
@@ -104,17 +105,23 @@ fun Partida(
                 contentAlignment = Alignment.Center,
             ) {
                 val forma = RoundedCornerShape(24.dp)
+                // En horizontal hay poco alto: las opciones van en dos columnas.
+                val columnas = if (vertical) 1 else 2
                 Column(
-                    Modifier.padding(20.dp).widthIn(max = 360.dp).clip(forma).background(Noche)
+                    Modifier.padding(16.dp).widthIn(max = if (vertical) 360.dp else 560.dp).clip(forma).background(Noche)
                         .border(1.dp, Crema.copy(alpha = .15f), forma).verticalScroll(rememberScrollState()).padding(18.dp),
                     verticalArrangement = Arrangement.spacedBy(9.dp),
                 ) {
                     Texto("En pausa", 24.sp, titulo = true, modifier = Modifier.fillMaxWidth(), centrado = true)
-                    opciones.forEachIndexed { i, o ->
-                        BotonArcade(
-                            o.texto, Modifier.fillMaxWidth(), principal = i == 0,
-                            elegido = conMandoFisico && i == elegida, activo = o.activa, alPulsar = o.accion,
-                        )
+                    opciones.withIndex().chunked(columnas).forEach { grupo ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                            grupo.forEach { (i, o) ->
+                                BotonArcade(
+                                    o.texto, Modifier.weight(1f), principal = i == 0,
+                                    elegido = conMandoFisico && i == elegida, activo = o.activa, alPulsar = o.accion,
+                                )
+                            }
+                        }
                     }
                 }
             }
