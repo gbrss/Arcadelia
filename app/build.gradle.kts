@@ -7,6 +7,11 @@ plugins {
     id("com.android.application")
 }
 
+// La versión se cambia solo en gradle.properties. Las pruebas usan otra y otra fuente.
+val versionApp = providers.gradleProperty("arcadelia.version").get()
+val fuenteApp = providers.gradleProperty("arcadelia.fuente").get()
+val numeros = versionApp.split(".").map { it.toInt() }
+
 kotlin {
     androidTarget { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } }
     jvm("desktop") { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } }
@@ -47,10 +52,11 @@ compose.resources { packageOfResClass = "cl.kadmiel.arcadelia.recursos" }
 compose.desktop {
     application {
         mainClass = "cl.kadmiel.arcadelia.EscritorioKt"
+        jvmArgs("-Darcadelia.version=$versionApp", "-Darcadelia.fuente=$fuenteApp")
         nativeDistributions {
             packageName = "Arcadelia"
-            packageVersion = "1.2.0"
-            modules("jdk.unsupported")
+            packageVersion = "${numeros[0] + 1}.${numeros[1]}.${numeros[2]}"
+            modules("jdk.unsupported", "jdk.crypto.ec")
             // Las bibliotecas del motor, compiladas antes con CMake.
             appResourcesRootDir.set(layout.projectDirectory.dir("nativo"))
         }
@@ -64,8 +70,10 @@ android {
         applicationId = "cl.kadmiel.arcadelia"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = numeros[0] * 10000 + numeros[1] * 100 + numeros[2]
+        versionName = versionApp
+        manifestPlaceholders["fuente"] = fuenteApp
+        manifestPlaceholders["sinCifrar"] = fuenteApp.startsWith("http://").toString()  // solo en las pruebas
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
         externalNativeBuild {
             cmake { arguments += listOf("-DANDROID_STL=c++_static", "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON") }

@@ -38,6 +38,21 @@ interface Plataforma {
     fun redVisible(activa: Boolean) {}
     fun pantallaCompleta(): Unit = Unit
 
+    // ---- Versión nueva ----
+    /** La versión instalada; vacía si no viene de un paquete publicado. */
+    val version: String
+    /** De dónde se descargan las versiones nuevas. */
+    val fuente: String
+    /** "Android", "Windows" o "Linux": cuál de los archivos publicados le toca. */
+    val sistema: String
+    val carpetaVersion: File
+    /** Se llama al abrir: si la última actualización falló, devuelve el motivo. */
+    fun resultadoAnterior(): String? = null
+    /** Falla con un mensaje claro si aquí no se puede actualizar. Se llama antes de descargar. */
+    fun comprobarQueSePuede() {}
+    /** Pone la versión ya descargada y comprobada. No se llama en el hilo principal. */
+    fun instalar(paquete: File)
+
     @Composable
     fun Imagen(modifier: Modifier)
 }

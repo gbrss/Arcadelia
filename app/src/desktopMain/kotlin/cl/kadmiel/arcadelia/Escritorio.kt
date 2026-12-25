@@ -27,10 +27,13 @@ import org.jetbrains.skia.Bitmap
 import org.jetbrains.skia.ColorAlphaType
 import org.jetbrains.skia.ColorType
 import org.jetbrains.skia.ImageInfo
+import cl.kadmiel.arcadelia.red.FalloVersion
+import cl.kadmiel.arcadelia.red.Relevo
 import java.io.File
 import java.net.InetAddress
 import java.util.Properties
 import javax.swing.SwingUtilities
+import kotlin.system.exitProcess
 
 /** El motor en C++ compilado para Windows o Linux. */
 object MotorNativo : Motor {
@@ -52,13 +55,15 @@ object MotorNativo : Motor {
     external fun imagen(destino: ByteArray): Boolean
 }
 
+/** Las partidas y preferencias, fuera de la carpeta del programa. */
+internal val base = File(
+    System.getenv("APPDATA")?.let { File(it, "Arcadelia").path }
+        ?: File(System.getProperty("user.home"), ".arcadelia").path,
+).apply { mkdirs() }
+
 class Computador : Plataforma {
     var completa by mutableStateOf(false)
 
-    private val base = File(
-        System.getenv("APPDATA")?.let { File(it, "Arcadelia").path }
-            ?: File(System.getProperty("user.home"), ".arcadelia").path,
-    ).apply { mkdirs() }
     private val archivo = File(base, "preferencias")
     private val preferencias = Properties().apply { if (archivo.exists()) archivo.inputStream().use(::load) }
 
@@ -84,6 +89,44 @@ class Computador : Plataforma {
     override fun vibrar() {}
     override fun inmersivo(activo: Boolean) {}
     override fun pantallaCompleta() { completa = !completa }
+
+    // ---- Versión nueva ----
+
+    override val version: String = System.getProperty("arcadelia.version").orEmpty()
+    override val fuente: String = System.getProperty("arcadelia.fuente").orEmpty()
+    override val sistema = if (System.getProperty("os.name").startsWith("Windows")) "Windows" else "Linux"
+    override val carpetaVersion = File(base, "version")
+    private val raiz: File? = System.getProperty("compose.application.resources.dir")?.let { Relevo.raiz(File(it)) }
+
+    override fun resultadoAnterior(): String? {
+        raiz?.let(Relevo::limpiar)
+        return File(carpetaVersion, Relevo.FALLO).takeIf { it.exists() }?.readText()
+    }
+
+    override fun comprobarQueSePuede() {
+        if (raiz == null || !Relevo.sePuedeEscribir(raiz)) {
+            throw FalloVersion("Arcadelia no puede escribir en su carpeta. Muévela a otra, como Documentos, e inténtalo otra vez")
+        }
+    }
+
+    /** Abre la versión nueva para que tome el lugar de esta. Ver [Relevo]. */
+    override fun instalar(paquete: File) {
+        val aqui = raiz ?: throw FalloVersion("No se encontró la carpeta de Arcadelia")
+        val nueva = Relevo.desempacar(paquete, File(carpetaVersion, "nueva"))
+        val listo = File(carpetaVersion, Relevo.LISTO).apply { delete() }
+        Properties().apply {
+            setProperty("raiz", aqui.path)
+            setProperty("proceso", ProcessHandle.current().pid().toString())
+        }.let { e -> File(carpetaVersion, Relevo.ENCARGO).writer().use { e.store(it, null) } }
+        if (!Relevo.esperarListo(Relevo.abrir(Relevo.lanzador(nueva), "--relevo"), listo, 90)) {
+            throw FalloVersion("La versión nueva no se pudo abrir en este equipo. Sigues con la actual")
+        }
+        enPrincipal { alCerrar(); exitProcess(0) }
+        Thread.sleep(10_000)  // la app se está cerrando
+    }
+
+    /** Lo que hay que hacer antes de cerrarse. */
+    var alCerrar: () -> Unit = {}
 
     @Composable
     override fun Imagen(modifier: Modifier) {
@@ -121,9 +164,11 @@ private fun boton(k: Key) = when (k) {
     else -> 0
 }
 
-fun main() {
+fun main(argumentos: Array<String>) {
+    if (argumentos.firstOrNull() == "--relevo") return relevo()
     val computador = Computador()
     val consola = Consola(computador)
+    computador.alCerrar = consola::terminar
     var teclado = 0
     application {
         val estado = rememberWindowState(width = 1180.dp, height = 760.dp)

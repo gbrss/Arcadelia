@@ -1,12 +1,15 @@
-## Arcadelia 0.2: la sala
+## Arcadelia 0.2.1: se actualiza sola
 
-Ahora una TV, un PC o un teléfono muestra el juego y los teléfonos son los controles.
+Las versiones nuevas ahora llegan dentro de la app, sin volver a la página de descarga.
 
-- **Sala con código QR:** hasta dos jugadores en el mismo Wi-Fi.
-- **Desde la app** (responde más rápido) o **desde el navegador**, sin instalar nada.
-- **Pantalla en Android TV, Windows y Linux**, con la demora de cada control a la vista.
-- En el PC también puedes jugar con el teclado: flechas, X, Z, Enter y Mayúscula.
-- Sigue disponible todo lo anterior: jugar solo en el teléfono, joystick Bluetooth y partidas guardadas.
+- **Aviso en el inicio** cuando hay una versión nueva, con la descarga a la vista.
+- **Android y Android TV:** la app descarga la versión nueva y abre el instalador. La primera vez, Android pide permiso para instalar desde Arcadelia.
+- **Windows y Linux:** se descarga, se reinicia y queda en la misma carpeta. Si la versión nueva no funciona en tu equipo, sigues con la que tenías.
+- Cada descarga se comprueba antes de instalarla, y si se corta sigue donde quedó.
+- Tus partidas se conservan.
+- Al pie del inicio puedes ver tu versión y buscar otra.
+
+Esta versión hay que instalarla a mano. Las siguientes llegan por la app.
 
 **Instalar**
 

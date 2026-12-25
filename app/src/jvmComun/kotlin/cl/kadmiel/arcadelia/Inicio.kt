@@ -45,6 +45,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.imageResource
 
 @Composable
@@ -63,6 +64,8 @@ fun Inicio(c: Consola, p: Plataforma) {
 
 @Composable
 private fun Lista(c: Consola, p: Plataforma, ancha: Boolean, modifier: Modifier) {
+    // Mientras el inicio está a la vista, se fija de vez en cuando si hay una versión nueva.
+    LaunchedEffect(Unit) { while (true) { c.novedad.revisar(); delay(30 * 60_000L) } }
     val elegido = if (c.navegando) c.elementos().getOrNull(c.foco)?.first else null
     Column(modifier.verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.fillMaxWidth().height(if (ancha) 220.dp else 300.dp)) {
@@ -80,6 +83,7 @@ private fun Lista(c: Consola, p: Plataforma, ancha: Boolean, modifier: Modifier)
             Modifier.widthIn(max = if (ancha) 780.dp else 560.dp).navigationBarsPadding().padding(horizontal = 18.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp),
         ) {
+            NovedadTarjeta(c.novedad, p, elegido == "actualizar")
             if (!ancha && c.sala != null) SalaPanel(c)
             Texto("Juegos incluidos", 20.sp, titulo = true)
             // En una pantalla ancha los juegos van lado a lado.
@@ -99,6 +103,7 @@ private fun Lista(c: Consola, p: Plataforma, ancha: Boolean, modifier: Modifier)
                 Texto("Conecta este teléfono a una TV o un PC y úsalo como joystick.", 14.sp, Crema.copy(alpha = .7f))
                 BotonArcade("Conectar a una sala", Modifier.fillMaxWidth(), elegido = elegido == "control", alPulsar = c::entrarComoControl)
             }
+            PieVersion(c.novedad, p.version, elegido == "buscar")
             Texto(
                 "Juegos libres de Damian Yerrick · Núcleo FCEUmm · Arcadelia es software libre (GPL-3.0)\nKadmiel Software",
                 12.sp, Crema.copy(alpha = .45f), centrado = true, modifier = Modifier.fillMaxWidth(),

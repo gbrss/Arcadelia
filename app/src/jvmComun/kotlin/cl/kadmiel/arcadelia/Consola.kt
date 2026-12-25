@@ -48,6 +48,9 @@ class Consola(private val p: Plataforma) {
     var control by mutableStateOf<ModoControl?>(null)
         private set
 
+    /** Las versiones nuevas de la app. */
+    val novedad = Novedad(p, alAparecer = { foco++ }, avisar = { aviso = it }, libre = { juego == null && control == null })
+
     private var tactil = 0
     private val fisicos = IntArray(2)
     private var anterior = 0
@@ -55,7 +58,10 @@ class Consola(private val p: Plataforma) {
     /** Sin botones táctiles: hay joystick, o el juego lo manejan los teléfonos de la sala. */
     val sinTactil get() = p.esPantalla || conMando || jugadores.isNotEmpty()
 
-    init { if (p.esPantalla) abrirSala() }
+    init {
+        if (p.esPantalla) abrirSala()
+        novedad.iniciar()
+    }
 
     private fun automatica(j: Juego) = File(p.carpeta, "${j.id}.auto")
     private fun manual(j: Juego) = File(p.carpeta, "${j.id}.estado")
@@ -148,6 +154,7 @@ class Consola(private val p: Plataforma) {
 
     /** Lo que se puede elegir en el inicio, en el orden en que se recorre con el joystick. */
     fun elementos(): List<Pair<String, () -> Unit>> = buildList {
+        if (novedad.nueva != null) add("actualizar" to { novedad.seguir() })
         JUEGOS.forEach { j ->
             if (hayPartida(j)) add("continuar:${j.id}" to { jugar(j, true) })
             add("jugar:${j.id}" to { jugar(j, false) })
@@ -157,6 +164,7 @@ class Consola(private val p: Plataforma) {
             if (!p.esPantalla) add("sala" to { alternarSala() })
             if (p.puedeSerControl) add("control" to { entrarComoControl() })
         }
+        if (novedad.disponible) add("buscar" to { novedad.buscar(pedido = true) })
     }
 
     // ---- Botones ----

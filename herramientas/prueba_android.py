@@ -1,10 +1,12 @@
 """Usa la app en un Android emulado como lo haría una persona y saca fotos de cada paso."""
-import io, os, re, subprocess, sys, time, traceback
+import io, os, re, shutil, subprocess, sys, tempfile, time, traceback
 from PIL import Image, ImageChops
 from control import Control, SalaFalsa
+from ficha_version import escribir, version_actual
+from publicaciones import Publicaciones
 
 APP = "cl.kadmiel.arcadelia.prueba"
-apk, fotos = sys.argv[1], sys.argv[2]
+apk, viejo, fotos = sys.argv[1:4]  # la app, la misma como si fuera antigua, y dónde dejar las fotos
 os.makedirs(fotos, exist_ok=True)
 informe = open(f"{fotos}/informe.txt", "w")
 fallos = []
@@ -156,6 +158,7 @@ def recorrido():
 
     sala_con_control()
     como_control()
+    actualizacion()
 
 
 def leer_pantalla(patron, intentos=8):
@@ -215,6 +218,79 @@ def como_control():
     comprobar(256 in falsa.botones, "el botón A llega a la sala")
     comprobar(falsa.botones[-1:] == [0], "al soltar llega el cero")
     viva("como control")
+
+
+def textos():
+    adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
+    xml = adb("shell", "cat", "/sdcard/ui.xml").decode("utf8", "replace")
+    r = {}
+    for t, *b in re.findall(r'text="([^"]+)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml):
+        x1, y1, x2, y2 = map(int, b)
+        r.setdefault(t.lower(), ((x1 + x2) // 2, (y1 + y2) // 2))
+    return r
+
+
+def actualizacion():
+    """Una versión antigua encuentra la nueva, la descarga y se actualiza sin perder las partidas."""
+    version = version_actual()
+    carpeta = tempfile.mkdtemp()
+    shutil.copy(apk, f"{carpeta}/Arcadelia-Android.apk")
+    escribir(version, "docs/NOVEDADES.md", carpeta)
+    fuente = Publicaciones(carpeta, 8765)
+
+    adb("uninstall", APP)
+    comprobar(b"Success" in adb("install", viejo), "se instala la versión antigua")
+    adb("shell", "am", "start", "-W", "-n", f"{APP}/cl.kadmiel.arcadelia.MainActivity")
+    time.sleep(6)
+    comprobar(buscar(f"Nueva versión {version}", 15) is not None, "avisa que hay una versión nueva")
+    foto("16-hay-version-nueva")
+    pulsar("Jugar aquí", deslizar=True)  # deja una partida guardada
+    time.sleep(3)
+    adb("shell", "input", "keyevent", "KEYCODE_BACK")
+    time.sleep(1.5)
+    pulsar("Salir al inicio")
+    for _ in range(4):
+        adb("shell", "input", "swipe", "360", "500", "360", "1400", "150")
+    time.sleep(1)
+    boton = next((p for t, p in textos().items() if t.startswith("actualizar (")), None)
+    comprobar(boton is not None, "ofrece actualizar")
+    if not boton:
+        return
+    tocar(*boton)
+
+    # Desde aquí manda Android: pide el permiso la primera vez y confirma la instalación.
+    pasos, listo = [], False
+    for _ in range(40):
+        t = textos()
+        def elegir(*opciones):
+            return next((o for o in opciones if o in t), None)
+        if elegir("open"):
+            foto("20-instalada")
+            tocar(*t["open"])
+            listo = True
+            break
+        paso = elegir("update", "install") or elegir("allow from this source") or elegir("settings")
+        if paso and (not pasos or pasos[-1] != paso):
+            pasos.append(paso)
+            foto(f"{16 + len(pasos)}-{paso.split()[0]}")
+            tocar(*t[paso])
+            if paso.startswith("allow"):
+                time.sleep(1.5)
+                adb("shell", "input", "keyevent", "KEYCODE_BACK")
+        time.sleep(1.5)
+    anotar(f"pasos en Android: {pasos}; pedidos: {fuente.pedidos}")
+    comprobar(listo, "Android instala la actualización")
+    if not listo:
+        foto("21-atascada")
+    time.sleep(6)
+    puesta = re.search(r"versionName=(\S+)", adb("shell", "dumpsys", "package", APP).decode())
+    comprobar(puesta is not None and puesta.group(1) == version, f"queda la versión {version}")
+    viva("ya actualizada")
+    foto("22-actualizada")
+    comprobar(buscar("Continuar", 3) is not None or leer_pantalla(r'text="(Continuar)"', 3) is not None, "la partida sigue ahí")
+    comprobar(buscar(f"Nueva versión {version}", 1) is None, "ya no ofrece actualizar")
+    dijo = re.findall(r"Versión \S+: .*", adb("logcat", "-d", "-s", "System.out").decode("utf8", "replace"))
+    anotar("la app dijo: " + " | ".join(dijo[-3:]))
 
 
 try:

@@ -48,6 +48,9 @@ private fun DrawScope.figura(filas: List<String>, x: Float, y: Float, px: Float)
     }
 }
 
+/** El personaje de Arcadelia: 12 x 12 píxeles de lado `px`. */
+fun DrawScope.heroe(x: Float, y: Float, px: Float) = figura(HEROE, x, y, px)
+
 private fun DrawScope.isla(x: Float, y: Float, bloques: Int, px: Float) {
     val ancho = bloques * 4
     for (i in 0 until ancho) {

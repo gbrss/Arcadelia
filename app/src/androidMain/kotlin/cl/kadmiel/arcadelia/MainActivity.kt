@@ -1,6 +1,7 @@
 package cl.kadmiel.arcadelia
 
 import android.app.UiModeManager
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
@@ -31,9 +32,11 @@ import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import androidx.core.content.FileProvider
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import cl.kadmiel.arcadelia.red.FalloVersion
 import java.io.File
 
 class MainActivity : ComponentActivity(), Plataforma {
@@ -138,6 +141,24 @@ class MainActivity : ComponentActivity(), Plataforma {
     }
     override fun enPrincipal(accion: () -> Unit) = runOnUiThread(accion)
     override fun vibrar() { window.decorView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP) }
+
+    // ---- Versión nueva ----
+
+    override val version: String by lazy { packageManager.getPackageInfo(packageName, 0).versionName.orEmpty() }
+    override val fuente: String by lazy {
+        packageManager.getApplicationInfo(packageName, PackageManager.GET_META_DATA).metaData?.getString("fuente").orEmpty()
+    }
+    override val sistema get() = "Android"
+    override val carpetaVersion by lazy { File(cacheDir, "version") }
+
+    /** Abre el instalador de Android, que comprueba la firma y pide confirmar. */
+    override fun instalar(paquete: File) {
+        val uri = FileProvider.getUriForFile(this, "$packageName.archivos", paquete)
+        val i = Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.android.package-archive")
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+        try { startActivity(i) }
+        catch (e: ActivityNotFoundException) { throw FalloVersion("Este equipo no permite instalar apps desde Arcadelia", e) }
+    }
 
     override fun redVisible(activa: Boolean) {
         if (activa && candado == null) {
