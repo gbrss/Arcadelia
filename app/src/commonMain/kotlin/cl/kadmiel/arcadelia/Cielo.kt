@@ -9,7 +9,9 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -17,6 +19,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import kotlin.math.PI
 import kotlin.math.floor
+import kotlin.random.Random
 import kotlin.math.sin
 
 private val COLORES = mapOf(
@@ -65,7 +68,8 @@ fun Cielo(modifier: Modifier = Modifier) {
     val t = rememberInfiniteTransition()
     val fase by t.animateFloat(0f, (2 * PI).toFloat(), infiniteRepeatable(tween(4200, easing = LinearEasing)))
     val deriva by t.animateFloat(0f, 1f, infiniteRepeatable(tween(26000, easing = LinearEasing), RepeatMode.Restart))
-    Canvas(modifier) {
+    val estrellas = remember { Random(7).let { r -> List(70) { Offset(r.nextFloat(), r.nextFloat()) } } }
+    Canvas(modifier.clipToBounds()) {
         val px = floor(size.width / 130f).coerceAtLeast(2f)
         drawRect(
             Brush.verticalGradient(
@@ -73,18 +77,16 @@ fun Cielo(modifier: Modifier = Modifier) {
                     .map { Color(it) },
             ),
         )
-        for (i in 0 until 70) {
-            val x = (i * 73 % 101) / 101f * size.width
-            val y = (i * 37 % 89) / 89f * size.height * .55f
-            val brillo = .25f + .75f * (sin(fase * (1 + i % 3) + i) + 1) / 2
-            drawRect(Crema.copy(alpha = brillo), Offset(x, y), Size(px * .8f, px * .8f))
+        estrellas.forEachIndexed { i, e ->
+            val brillo = .2f + .7f * (sin(fase * (1 + i % 3) + i) + 1) / 2
+            drawRect(Crema.copy(alpha = brillo), Offset(e.x * size.width, e.y * size.height * .5f), Size(px * .8f, px * .8f))
         }
-        // Sol en franjas, detrás de todo.
-        val radio = size.width * .2f
-        for (k in 0 until 14) {
-            val dy = -radio + k * radio / 7
+        // Sol poniente en franjas, bajo el título.
+        val radio = size.height * .24f
+        for (k in 0 until 8) {
+            val dy = -radio + k * radio / 7.5f
             val medio = kotlin.math.sqrt((radio * radio - dy * dy).coerceAtLeast(0f))
-            drawRect(Color(0xFFFFD68F), Offset(size.width * .68f - medio, size.height * .72f + dy), Size(medio * 2, radio / 9))
+            drawRect(Color(0xFFFFD68F), Offset(size.width * .5f - medio, size.height * .8f + dy), Size(medio * 2, radio / 11))
         }
         // Nubes que cruzan.
         for (n in 0 until 3) {

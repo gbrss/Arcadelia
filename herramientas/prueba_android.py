@@ -73,7 +73,15 @@ def distinta(a, b, caja=None):
 
 adb("logcat", "-c")
 comprobar(b"Success" in adb("install", "-r", apk), "se instala")
+adb("shell", "wm", "density", "280")  # como un teléfono de verdad
 adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
+# Los emuladores recién encendidos muestran avisos de apps del sistema que tardan.
+adb("shell", "settings", "put", "global", "hide_error_dialogs", "1")
+adb("shell", "am", "broadcast", "-a", "android.intent.action.CLOSE_SYSTEM_DIALOGS")
+time.sleep(20)
+p = buscar("Wait", 1)
+if p:
+    tocar(*p)
 adb("shell", "am", "start", "-W", "-n", f"{APP}/cl.kadmiel.arcadelia.MainActivity")
 time.sleep(6)
 foto("01-inicio")

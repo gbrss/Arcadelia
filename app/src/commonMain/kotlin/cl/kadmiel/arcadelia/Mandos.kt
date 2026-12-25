@@ -14,6 +14,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
@@ -135,7 +136,16 @@ private fun DrawScope.cruzDireccional(d: Disposicion, m: Int, opaco: Float, puls
             val centro = Offset(c.x + v.x * r * .67f, c.y + v.y * r * .67f)
             val on = m and bit != 0
             if (on) drawRoundRect(Cian.copy(alpha = .9f), Offset(centro.x - g / 2, centro.y - g / 2), Size(g, g), esquina)
-            drawCircle((if (on) Noche else Crema).copy(alpha = if (on) 1f else .7f * opaco), r * .075f, centro)
+            val lado = Offset(-v.y, v.x) * (r * .12f)
+            val flecha = Path().apply {
+                val punta = centro + v * (r * .12f)
+                val base = centro - v * (r * .06f)
+                moveTo(punta.x, punta.y)
+                lineTo(base.x + lado.x, base.y + lado.y)
+                lineTo(base.x - lado.x, base.y - lado.y)
+                close()
+            }
+            drawPath(flecha, (if (on) Noche else Crema).copy(alpha = if (on) 1f else .8f * opaco))
         }
 }
 
