@@ -6,3 +6,5 @@ local.properties
 *.iml
 .cxx/
 .kotlin/
+app/nativo/
+red/build/

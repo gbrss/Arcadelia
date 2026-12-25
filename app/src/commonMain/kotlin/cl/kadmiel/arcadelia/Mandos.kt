@@ -4,6 +4,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -91,12 +92,13 @@ class Disposicion(ancho: Float, alto: Float, altoImagen: Float) {
 
 /** Mando táctil: admite varios dedos a la vez y deslizarlos de un botón a otro. */
 @Composable
-fun MandoTactil(altoImagen: Float, alCambiar: (Int) -> Unit, modifier: Modifier = Modifier) {
+fun MandoTactil(altoImagen: Float, alCambiar: (Int) -> Unit, modifier: Modifier = Modifier, opacidad: Float? = null) {
     var mascara by remember { mutableIntStateOf(0) }
     val cambiar by rememberUpdatedState(alCambiar)
     val medidor = rememberTextMeasurer()
     val fuente = letras()
     val pulsada by animateFloatAsState(if (mascara != 0) 1f else 0f)
+    DisposableEffect(Unit) { onDispose { cambiar(0) } }
     Canvas(
         modifier.fillMaxSize().pointerInput(altoImagen) {
             awaitPointerEventScope {
@@ -111,7 +113,7 @@ fun MandoTactil(altoImagen: Float, alCambiar: (Int) -> Unit, modifier: Modifier 
         },
     ) {
         val d = Disposicion(size.width, size.height, altoImagen)
-        val opaco = if (d.vertical) 1f else .55f
+        val opaco = opacidad ?: if (d.vertical) 1f else .55f
         val estilo = TextStyle(fontFamily = fuente, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
         cruzDireccional(d, mascara, opaco, pulsada)
         redondo(d.a, d.radio, Coral, "A", mascara and Boton.A != 0, opaco, medidor, estilo)

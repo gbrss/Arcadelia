@@ -1,6 +1,10 @@
 #include "arcadelia/nucleo.h"
 
+#ifdef _WIN32
+#include "archivos.h"
+#else
 #include <dlfcn.h>
+#endif
 
 #include <cstdarg>
 #include <cstring>
@@ -29,6 +33,18 @@ int16_t botonGlobal(unsigned puerto, unsigned disp, unsigned, unsigned id) {
 }
 void registroGlobal(enum retro_log_level, const char*, ...) {}
 
+#ifdef _WIN32
+void* abrirBiblioteca(const std::string& ruta) { return reinterpret_cast<void*>(LoadLibraryW(ancho(ruta).c_str())); }
+void* simbolo(void* b, const char* n) { return reinterpret_cast<void*>(GetProcAddress(static_cast<HMODULE>(b), n)); }
+void cerrarBiblioteca(void* b) { FreeLibrary(static_cast<HMODULE>(b)); }
+std::string falloBiblioteca() { return "error " + std::to_string(GetLastError()) + " de Windows"; }
+#else
+void* abrirBiblioteca(const std::string& ruta) { return dlopen(ruta.c_str(), RTLD_NOW | RTLD_LOCAL); }
+void* simbolo(void* b, const char* n) { return dlsym(b, n); }
+void cerrarBiblioteca(void* b) { dlclose(b); }
+std::string falloBiblioteca() { const char* e = dlerror(); return e ? e : ""; }
+#endif
+
 }  // namespace
 
 struct Nucleo::Funciones {
@@ -56,13 +72,13 @@ struct Nucleo::Funciones {
 bool Nucleo::abrir(const std::string& biblioteca, const std::string& juego, const std::string& carpeta) {
     cerrar();
     if (actual) { error_ = "Ya hay un juego abierto"; return false; }
-    biblioteca_ = dlopen(biblioteca.c_str(), RTLD_NOW | RTLD_LOCAL);
-    if (!biblioteca_) { error_ = std::string("No se pudo cargar el núcleo: ") + dlerror(); return false; }
+    biblioteca_ = abrirBiblioteca(biblioteca);
+    if (!biblioteca_) { error_ = "No se pudo cargar el núcleo: " + falloBiblioteca(); return false; }
 
     f_ = new Funciones{};
     bool completo = true;
     auto buscar = [&](auto& destino, const char* nombre) {
-        destino = reinterpret_cast<std::remove_reference_t<decltype(destino)>>(dlsym(biblioteca_, nombre));
+        destino = reinterpret_cast<std::remove_reference_t<decltype(destino)>>(simbolo(biblioteca_, nombre));
         completo = completo && destino;
     };
 #define BUSCAR(n) buscar(f_->n, "retro_" #n)
@@ -107,7 +123,7 @@ void Nucleo::cerrar() {
     abierto_ = iniciado_ = false;
     delete f_;
     f_ = nullptr;
-    if (biblioteca_) dlclose(biblioteca_);
+    if (biblioteca_) cerrarBiblioteca(biblioteca_);
     biblioteca_ = nullptr;
     if (actual == this) actual = nullptr;
     imagen_ = Imagen{};

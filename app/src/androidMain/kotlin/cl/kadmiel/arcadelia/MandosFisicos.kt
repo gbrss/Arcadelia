@@ -25,8 +25,15 @@ class MandosFisicos(private val alCambiar: () -> Unit) {
         return (teclas[id] ?: 0) or (palancas[id] ?: 0)
     }
 
-    fun olvidar(id: Int) {
-        teclas.remove(id); palancas.remove(id); orden.remove(id); alCambiar()
+    /** Cuántos joysticks ya tienen puesto de jugador. */
+    fun enUso() = orden.size
+
+    /** Devuelve true si el que se desconectó estaba jugando. */
+    fun olvidar(id: Int): Boolean {
+        teclas.remove(id); palancas.remove(id)
+        val jugaba = orden.remove(id)
+        alCambiar()
+        return jugaba
     }
 
     fun soltarTodo() { teclas.clear(); palancas.clear(); alCambiar() }
@@ -44,8 +51,13 @@ class MandosFisicos(private val alCambiar: () -> Unit) {
         else -> 0
     }
 
-    fun tecla(e: KeyEvent): Boolean {
-        val b = bit(e.keyCode)
+    /** Fuera del juego, el botón central de un control remoto sirve para elegir. */
+    fun tecla(e: KeyEvent, enJuego: Boolean): Boolean {
+        val centro = e.keyCode == KeyEvent.KEYCODE_DPAD_CENTER || e.keyCode == KeyEvent.KEYCODE_ENTER
+        // Elegir en el inicio o en el menú: el botón de abajo (A) confirma.
+        val b = if (!enJuego && (centro || e.keyCode == KeyEvent.KEYCODE_BUTTON_A)) Boton.A
+        else if (!enJuego && e.keyCode == KeyEvent.KEYCODE_BUTTON_B) Boton.B
+        else bit(e.keyCode)
         if (b == 0 || !esDeMando(e.source)) return false
         if (e.deviceId !in orden) orden.add(e.deviceId)
         val antes = teclas[e.deviceId] ?: 0

@@ -9,6 +9,7 @@ plugins {
 
 kotlin {
     androidTarget { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } }
+    jvm("desktop") { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } }
 
     sourceSets {
         commonMain.dependencies {
@@ -18,14 +19,43 @@ kotlin {
             implementation(compose.ui)
             implementation(compose.components.resources)
         }
-        androidMain.dependencies {
-            implementation("androidx.activity:activity-compose:1.10.1")
-            implementation("androidx.core:core-ktx:1.16.0")
+        // Lo que comparten Android y computador y usa Java (red, archivos).
+        val jvmComun by creating {
+            dependsOn(commonMain.get())
+            dependencies { implementation(project(":red")) }
+        }
+        androidMain {
+            dependsOn(jvmComun)
+            dependencies {
+                implementation("androidx.activity:activity-compose:1.10.1")
+                implementation("androidx.core:core-ktx:1.16.0")
+            }
+        }
+        val desktopMain by getting {
+            dependsOn(jvmComun)
+            resources.srcDir("src/androidMain/assets")  // los mismos juegos
+            dependencies {
+                implementation(compose.desktop.currentOs)
+                implementation("org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.10.2")
+            }
         }
     }
 }
 
 compose.resources { packageOfResClass = "cl.kadmiel.arcadelia.recursos" }
+
+compose.desktop {
+    application {
+        mainClass = "cl.kadmiel.arcadelia.EscritorioKt"
+        nativeDistributions {
+            packageName = "Arcadelia"
+            packageVersion = "1.2.0"
+            modules("jdk.unsupported")
+            // Las bibliotecas del motor, compiladas antes con CMake.
+            appResourcesRootDir.set(layout.projectDirectory.dir("nativo"))
+        }
+    }
+}
 
 android {
     namespace = "cl.kadmiel.arcadelia"
@@ -34,8 +64,8 @@ android {
         applicationId = "cl.kadmiel.arcadelia"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
         externalNativeBuild {
             cmake { arguments += listOf("-DANDROID_STL=c++_static", "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON") }

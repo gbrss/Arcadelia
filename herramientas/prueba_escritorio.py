@@ -1,0 +1,70 @@
+"""Abre la app de computador, entra a su sala como un teléfono y juega. Saca fotos."""
+import os, re, subprocess, sys, threading, time, traceback
+from PIL import Image, ImageChops
+import zxingcpp
+from control import Control
+
+programa, fotos = sys.argv[1], sys.argv[2]
+os.makedirs(fotos, exist_ok=True)
+salida, fallos = [], []
+
+
+def comprobar(bien, que):
+    print(("bien  " if bien else "FALLA ") + que, flush=True)
+    if not bien:
+        fallos.append(que)
+
+
+def foto(nombre):
+    ruta = f"{fotos}/{nombre}.png"
+    subprocess.run(["import", "-window", "root", ruta], check=True)
+    return Image.open(ruta).convert("RGB")
+
+
+def distinta(a, b):
+    return ImageChops.difference(a, b).getbbox() is not None
+
+
+app = subprocess.Popen([programa], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                       env={**os.environ, "SKIKO_RENDER_API": "SOFTWARE"})
+threading.Thread(target=lambda: salida.extend(iter(app.stdout.readline, "")), daemon=True).start()
+try:
+    sala = None
+    for _ in range(60):
+        sala = re.search(r"Sala: (http://[\d.]+:(\d+)/\?c=(\d{4}))", "".join(salida))
+        if sala or app.poll() is not None:
+            break
+        time.sleep(1)
+    comprobar(sala is not None, "la app abre su sala")
+    url, puerto, codigo = sala.group(1), int(sala.group(2)), sala.group(3)
+    time.sleep(8)
+    inicio = foto("01-inicio")
+    leido = [r.text for r in zxingcpp.read_barcodes(inicio)]
+    comprobar(url in leido, f"el QR en pantalla dice la dirección de la sala ({leido})")
+
+    c = Control("127.0.0.1", puerto, codigo, "Robot")
+    comprobar(c.respuesta[:2] == ["OK", "1"], f"el control entra ({c.respuesta})")
+    time.sleep(3)
+    foto("02-jugador-dentro")
+    c.pulsar(256)  # A: abre el primer juego
+    time.sleep(4)
+    juego = foto("03-juego")
+    comprobar(distinta(inicio, juego), "el control abre un juego")
+    for _ in range(2):
+        c.pulsar(8)
+        time.sleep(1.5)
+    jugando = foto("04-tras-start")
+    comprobar(distinta(juego, jugando), "el control mueve el juego")
+    c.enviar("M")
+    time.sleep(1.5)
+    foto("05-menu")
+    c.cerrar()
+    comprobar(app.poll() is None, "la app sigue abierta")
+except Exception:
+    print(traceback.format_exc())
+    fallos.append("la prueba se interrumpió")
+finally:
+    app.kill()
+    print("".join(salida[-60:]))
+print(f"{len(fallos)} fallos")
+sys.exit(1 if fallos else 0)

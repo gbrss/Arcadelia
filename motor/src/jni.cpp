@@ -1,6 +1,8 @@
-// Puente entre la app de Android y el motor. Todas las llamadas llegan del hilo principal.
-#include <android/bitmap.h>
+// Puente entre la app (Android, Windows y Linux) y el motor. Las llamadas llegan del hilo principal.
 #include <jni.h>
+#ifdef __ANDROID__
+#include <android/bitmap.h>
+#endif
 
 #include <algorithm>
 #include <cstring>
@@ -22,7 +24,7 @@ std::string texto(JNIEnv* env, jstring s) {
 }
 }  // namespace
 
-#define JNI(tipo, nombre) extern "C" JNIEXPORT tipo JNICALL Java_cl_kadmiel_arcadelia_Motor_##nombre
+#define JNI(tipo, nombre) extern "C" JNIEXPORT tipo JNICALL Java_cl_kadmiel_arcadelia_MotorNativo_##nombre
 
 JNI(jboolean, abrir)(JNIEnv* env, jobject, jstring nucleo, jstring juego, jstring carpeta) {
     cuadro = Imagen{};
@@ -35,6 +37,7 @@ JNI(void, reiniciar)(JNIEnv*, jobject) { sesion.reiniciar(); }
 JNI(jboolean, guardar)(JNIEnv* env, jobject, jstring archivo) { return sesion.guardar(texto(env, archivo)); }
 JNI(jboolean, cargar)(JNIEnv* env, jobject, jstring archivo) { return sesion.cargar(texto(env, archivo)); }
 
+#ifdef __ANDROID__
 // Copia el último cuadro en el mapa de bits (RGBA_8888). Devuelve false si no hay uno nuevo.
 JNI(jboolean, imagen)(JNIEnv* env, jobject, jobject mapa) {
     if (!sesion.imagen(cuadro, serie)) return false;
@@ -49,3 +52,17 @@ JNI(jboolean, imagen)(JNIEnv* env, jobject, jobject mapa) {
     AndroidBitmap_unlockPixels(env, mapa);
     return true;
 }
+#else
+
+// En el computador el cuadro se copia en un arreglo de bytes RGBA de 256 x 240.
+JNI(jboolean, imagen)(JNIEnv* env, jobject, jbyteArray destino) {
+    if (!sesion.imagen(cuadro, serie)) return false;
+    const jsize cabe = env->GetArrayLength(destino);
+    const int alto = std::min<int>(cuadro.alto, 240);
+    const int fila = 4 * std::min<int>(cuadro.ancho, 256);
+    for (int y = 0; y < alto && (y + 1) * 1024 <= cabe; ++y)
+        env->SetByteArrayRegion(destino, y * 1024, fila,
+                                reinterpret_cast<const jbyte*>(cuadro.rgba.data() + size_t(y) * cuadro.ancho * 4));
+    return true;
+}
+#endif

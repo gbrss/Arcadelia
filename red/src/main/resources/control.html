@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0d1b3a">
+<title>Arcadelia · Control</title>
+<style>
+:root{--noche:#0d1b3a;--clara:#17285a;--crema:#fff7e6;--coral:#ff6b61;--cian:#2cc7d6;--ambar:#ffb35c}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{height:100%;overflow:hidden;background:var(--noche);color:var(--crema);font:600 15px system-ui,sans-serif}
+[hidden]{display:none!important}
+#entrar{height:100%;overflow-y:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;padding:24px;text-align:center;
+ background:radial-gradient(circle at 50% 110%,#ff6b6155,transparent 60%),linear-gradient(#0d1b3a,#2a1f5c)}
+h1{font-size:34px;letter-spacing:3px}
+.eco{animation:flota 3s ease-in-out infinite;image-rendering:pixelated}
+@keyframes flota{50%{transform:translateY(-10px)}}
+input{width:min(280px,100%);padding:13px 16px;border-radius:14px;border:1px solid #fff7e633;background:var(--clara);color:var(--crema);font:inherit;text-align:center;-webkit-user-select:text;user-select:text}
+button,.abrir{width:min(280px,100%);padding:14px;border-radius:14px;border:0;font:inherit;font-weight:800;color:var(--noche);
+ background:linear-gradient(90deg,var(--coral),var(--ambar));text-decoration:none;display:block}
+.abrir{background:none;border:1px solid #fff7e655;color:var(--crema)}
+#aviso{color:var(--ambar);min-height:20px}
+#entrar>*{flex:none}
+@media(max-height:520px){#entrar{gap:8px;padding:10px}.eco{display:none}h1{font-size:24px}input,button,.abrir{padding:9px}}
+#mando{position:fixed;inset:0;touch-action:none}
+canvas{width:100%;height:100%;display:block}
+#barra{position:fixed;top:max(8px,env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:center;gap:10px;pointer-events:none}
+#barra span{background:var(--clara);border-radius:30px;padding:6px 14px;font-size:13px}
+</style>
+</head>
+<body>
+<section id="entrar">
+  <canvas class="eco" id="bicho" width="12" height="12" style="width:84px;height:84px"></canvas>
+  <h1>ARCADELIA</h1>
+  <p>Usa este teléfono como control</p>
+  <input id="nombre" maxlength="18" placeholder="Tu nombre" autocomplete="off">
+  <input id="codigo" maxlength="4" placeholder="Código de la pantalla" inputmode="numeric" autocomplete="off">
+  <button id="unirse">Entrar a la sala</button>
+  <a class="abrir" id="abrir" hidden>Abrir en la app (responde más rápido)</a>
+  <p id="aviso"></p>
+</section>
+<section id="mando" hidden><canvas id="lienzo"></canvas><div id="barra"><span id="quien"></span><span id="demora">…</span></div></section>
+<script>
+'use strict';
+const $=i=>document.getElementById(i);
+const B=1,SELECT=4,START=8,ARRIBA=16,ABAJO=32,IZQ=64,DER=128,A=256,MENU=512;
+const guardar=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const leer=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+let ficha=leer('ficha');
+if(!ficha){ficha=Math.random().toString(36).slice(2,12);guardar('ficha',ficha)}
+$('codigo').value=new URLSearchParams(location.search).get('c')||'';
+$('nombre').value=leer('nombre')||'';
+if(/Android/i.test(navigator.userAgent)){
+  const enlace=()=>{$('abrir').hidden=false;$('abrir').href=`arcadelia://sala?h=${location.hostname}&p=${location.port||80}&c=${$('codigo').value}`};
+  enlace();$('codigo').addEventListener('input',enlace);
+}
+(()=>{const g=$('bicho').getContext('2d');
+['....cccc....','...cccccc...','..cwwccwwc..','..cwkccwkc..','..cccccccc..','...acccca...','..aaaaaaaa..','.cc.aaaa.cc.','.cc.aaaa.cc.','....a..a....','...rr..rr...','...rr..rr...']
+.forEach((f,y)=>[...f].forEach((l,x)=>{const c={c:'#fff7e6',w:'#2cc7d6',k:'#0d1b3a',a:'#ff6b61',r:'#ffb35c'}[l];if(c){g.fillStyle=c;g.fillRect(x,y,1,1)}}))})();
+
+let ws=null,dentro=false,mascara=0,reloj=0,intentos=0;
+const motivos={codigo:'El código no coincide con el de la pantalla.',llena:'La sala ya tiene dos jugadores.',espera:'Demasiados intentos. Espera un minuto.'};
+const enviar=t=>{if(ws&&ws.readyState===1)ws.send(t)};
+function conectar(){
+  const codigo=$('codigo').value.trim();
+  if(!/^\d{4}$/.test(codigo)){$('aviso').textContent='Escribe los 4 números que muestra la pantalla.';return}
+  guardar('nombre',$('nombre').value);
+  $('aviso').textContent='Conectando…';
+  if(ws){ws.onclose=null;ws.close()}
+  ws=new WebSocket(`ws://${location.host}/ws`);
+  ws.onopen=()=>enviar(`H ${codigo} ${ficha} ${$('nombre').value}`);
+  ws.onmessage=e=>{
+    const [tipo,dato]=e.data.split(' ');
+    if(tipo==='OK'){dentro=true;intentos=0;$('entrar').hidden=true;$('mando').hidden=false;$('quien').textContent='Jugador '+dato;medir();dibujar();enviar('P '+ahora())}
+    else if(tipo==='NO'){ws.onclose=null;ws.close();salir(motivos[dato]||'No se pudo entrar.')}
+    else if(tipo==='R'){const ms=Math.max(0,ahora()-Number(dato));$('demora').textContent=ms+' ms';enviar('L '+ms)}
+  };
+  ws.onclose=()=>{
+    // Si ya estaba dentro, intenta volver solo a su puesto.
+    if(dentro&&intentos++<5){$('demora').textContent='reconectando…';setTimeout(conectar,800)}
+    else salir('No hay conexión con la sala. Revisa que estés en el mismo Wi-Fi.');
+  };
+}
+function salir(motivo){dentro=false;$('mando').hidden=true;$('entrar').hidden=false;$('aviso').textContent=motivo}
+const ahora=()=>Math.round(performance.now())%1e9;
+setInterval(()=>{if(!dentro)return;reloj++;if(mascara)enviar('B '+mascara);if(reloj%5===0)enviar('P '+ahora())},200);
+$('unirse').onclick=()=>{intentos=0;conectar();document.documentElement.requestFullscreen?.().catch(()=>{})};
+
+const L=$('lienzo'),g=L.getContext('2d');
+let d={};
+function medir(){
+  const r=devicePixelRatio||1,w=innerWidth,h=innerHeight;
+  L.width=w*r;L.height=h*r;g.setTransform(r,0,0,r,0,0);
+  if(h>w){const c=Math.min(w*.2,h*.14),b=c*.47,y=h*.52;
+    d={cruz:[w*.27,y],rc:c,a:[w*.83,y-b*.75],b:[w*.63,y+b*.75],r:b,pw:w*.19,ph:w*.075,select:[w*.39,h*.8],start:[w*.61,h*.8],menu:[w*.5,h*.14]}}
+  else{const c=h*.23;
+    d={cruz:[h*.36,h*.56],rc:c,a:[w-h*.2,h*.48],b:[w-h*.44,h*.66],r:c*.46,pw:h*.22,ph:h*.09,select:[w*.4,h*.88],start:[w*.6,h*.88],menu:[w*.5,h*.24]}}
+}
+const lejos=(x,y,p)=>Math.hypot(x-p[0],y-p[1]);
+const enPastilla=(x,y,p)=>Math.abs(x-p[0])<d.pw*.65&&Math.abs(y-p[1])<d.ph;
+function botonesEn(x,y){
+  let m=0;const dx=x-d.cruz[0],dy=y-d.cruz[1],l=Math.hypot(dx,dy);
+  if(l>d.rc*.16&&l<d.rc*1.55){
+    if(dx>Math.abs(dy)*.41)m|=DER;if(-dx>Math.abs(dy)*.41)m|=IZQ;
+    if(dy>Math.abs(dx)*.41)m|=ABAJO;if(-dy>Math.abs(dx)*.41)m|=ARRIBA;
+  }
+  if(lejos(x,y,d.a)<d.r*1.4)m|=A;if(lejos(x,y,d.b)<d.r*1.4)m|=B;
+  if(enPastilla(x,y,d.select))m|=SELECT;if(enPastilla(x,y,d.start))m|=START;if(enPastilla(x,y,d.menu))m|=MENU;
+  return m;
+}
+let visto=0;
+function toques(e){
+  e.preventDefault();
+  let m=0;for(const t of e.touches)m|=botonesEn(t.clientX,t.clientY);
+  aplicar(m);
+}
+function aplicar(m){
+  if((m&MENU)&&!(visto&MENU))enviar('M');
+  if(m&~visto&~MENU)navigator.vibrate?.(12);
+  visto=m;
+  if((m&~MENU)!==mascara){mascara=m&~MENU;enviar('B '+mascara)}
+  dibujar();
+}
+for(const t of ['touchstart','touchmove','touchend','touchcancel'])$('mando').addEventListener(t,toques,{passive:false});
+// Con ratón, para probar desde un computador.
+let raton=false;
+$('mando').addEventListener('mousedown',e=>{raton=true;aplicar(botonesEn(e.clientX,e.clientY))});
+addEventListener('mousemove',e=>{if(raton)aplicar(botonesEn(e.clientX,e.clientY))});
+addEventListener('mouseup',()=>{if(raton){raton=false;aplicar(0)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&dentro)aplicar(0)});
+addEventListener('resize',()=>{if(dentro){medir();dibujar()}});
+addEventListener('contextmenu',e=>e.preventDefault());
+
+function circulo(x,y,r,color){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=color;g.fill()}
+function caja(x,y,w,h,r,color){g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.fillStyle=color;g.fill()}
+function texto(t,x,y,tam,color){g.fillStyle=color;g.font=`800 ${tam}px system-ui`;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y)}
+function dibujar(){
+  if(!d.cruz)return;
+  g.clearRect(0,0,innerWidth,innerHeight);
+  const [cx,cy]=d.cruz,r=d.rc,a=r*.66;
+  circulo(cx,cy,r*1.22,mascara&240?'#2cc7d62e':'#2cc7d61a');
+  caja(cx-a/2,cy-r,a,r*2,r*.14,'#17285a');caja(cx-r,cy-a/2,r*2,a,r*.14,'#17285a');
+  for(const [bit,vx,vy] of [[ARRIBA,0,-1],[ABAJO,0,1],[IZQ,-1,0],[DER,1,0]]){
+    const x=cx+vx*r*.67,y=cy+vy*r*.67,on=mascara&bit;
+    if(on)caja(x-a/2,y-a/2,a,a,r*.14,'#2cc7d6');
+    g.beginPath();g.moveTo(x+vx*r*.12,y+vy*r*.12);g.lineTo(x-vx*r*.06-vy*r*.12,y-vy*r*.06+vx*r*.12);g.lineTo(x-vx*r*.06+vy*r*.12,y-vy*r*.06-vx*r*.12);
+    g.fillStyle=on?'#0d1b3a':'#fff7e6cc';g.fill();
+  }
+  for(const [bit,p,color,letra] of [[A,d.a,'#ff6b61','A'],[B,d.b,'#ffb35c','B']]){
+    const on=mascara&bit;
+    circulo(p[0],p[1],d.r*(on?1.38:1.2),color+(on?'73':'29'));circulo(p[0],p[1]+d.r*.12,d.r,'#0004');
+    circulo(p[0],p[1]+(on?d.r*.08:0),d.r,color);texto(letra,p[0],p[1],d.r*.8,'#0d1b3a');
+  }
+  for(const [on,p,t] of [[mascara&SELECT,d.select,'SELECT'],[mascara&START,d.start,'START'],[visto&MENU,d.menu,'PAUSA']]){
+    caja(p[0]-d.pw/2,p[1]-d.ph/2,d.pw,d.ph,d.ph/2,on?'#2cc7d6':'#17285a');texto(t,p[0],p[1],d.ph*.4,on?'#0d1b3a':'#fff7e6');
+  }
+}
+</script>
+</body>
+</html>

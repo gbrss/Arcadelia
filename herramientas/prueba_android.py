@@ -1,6 +1,7 @@
 """Usa la app en un Android emulado como lo haría una persona y saca fotos de cada paso."""
 import io, os, re, subprocess, sys, time, traceback
 from PIL import Image, ImageChops
+from control import Control, SalaFalsa
 
 APP = "cl.kadmiel.arcadelia.prueba"
 apk, fotos = sys.argv[1], sys.argv[2]
@@ -149,6 +150,71 @@ def recorrido():
             time.sleep(3)
             foto("10-continuada")
             viva("al continuar")
+            tocar(51, 51)
+            time.sleep(1.5)
+            pulsar("Salir al inicio")
+
+    sala_con_control()
+    como_control()
+
+
+def leer_pantalla(patron, intentos=8):
+    for _ in range(intentos):
+        for _ in range(4):
+            adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
+            m = re.search(patron, adb("shell", "cat", "/sdcard/ui.xml").decode("utf8", "replace"))
+            if m:
+                return m.group(1)
+        adb("shell", "input", "swipe", "360", "1200", "360", "600", "300")
+    return None
+
+
+def sala_con_control():
+    """La app abre una sala y un control entra desde fuera."""
+    if not pulsar("Crear sala", deslizar=True):
+        return
+    for _ in range(6):
+        adb("shell", "input", "swipe", "360", "500", "360", "1400", "150")
+    time.sleep(2)
+    codigo = leer_pantalla(r'text="Código (\d{4})"')
+    comprobar(codigo is not None, "la sala muestra su código")
+    foto("11-sala")
+    if not codigo:
+        return
+    adb("forward", "tcp:47801", "tcp:47801")
+    c = Control("127.0.0.1", 47801, codigo)
+    comprobar(c.respuesta[:2] == ["OK", "1"], f"un control entra a la sala ({c.respuesta})")
+    time.sleep(2)
+    antes = foto("12-jugador-dentro")
+    c.pulsar(16)  # arriba: marca lo elegido sin salir del primer elemento
+    c.pulsar(32)
+    c.pulsar(16)
+    c.pulsar(256)
+    time.sleep(4)
+    juego = foto("13-juego-con-control")
+    comprobar(distinta(antes, juego), "el control de la sala abre un juego")
+    c.enviar("M")
+    time.sleep(1.5)
+    foto("14-menu-desde-el-control")
+    comprobar(buscar("En pausa") is not None, "el control abre el menú")
+    pulsar("Salir al inicio")
+    c.cerrar()
+    viva("sala")
+
+
+def como_control():
+    """La app es el control de una sala que está fuera del teléfono."""
+    falsa = SalaFalsa(47850)
+    adb("shell", "am", "start", "-W", "-a", "android.intent.action.VIEW",
+        "-d", "'arcadelia://sala?h=10.0.2.2&p=47850&c=1234'", APP)
+    time.sleep(6)
+    foto("15-como-control")
+    comprobar(falsa.saludo is not None and falsa.saludo[1] == "1234", "la app se conecta como control")
+    tocar(598, 669, 900)  # botón A, según Disposicion en vertical
+    time.sleep(1)
+    comprobar(256 in falsa.botones, "el botón A llega a la sala")
+    comprobar(falsa.botones[-1:] == [0], "al soltar llega el cero")
+    viva("como control")
 
 
 try:

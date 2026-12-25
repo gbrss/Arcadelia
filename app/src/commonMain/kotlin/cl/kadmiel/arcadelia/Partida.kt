@@ -46,7 +46,7 @@ fun Partida(
     menu: Boolean,
     opciones: List<OpcionMenu>,
     elegida: Int,
-    aviso: String?,
+    pie: String?,
     abrirMenu: () -> Unit,
     tocar: () -> Unit,
     alCambiar: (Int) -> Unit,
@@ -93,12 +93,6 @@ fun Partida(
         }
         if (vertical) Texto(juego.nombre, 15.sp, Crema.copy(alpha = .8f), titulo = true, modifier = Modifier.align(Alignment.TopCenter).padding(top = 18.dp))
 
-        AnimatedVisibility(aviso != null, Modifier.align(Alignment.TopCenter).padding(top = 64.dp), enter = fadeIn(), exit = fadeOut()) {
-            Box(Modifier.clip(RoundedCornerShape(30.dp)).background(Crema).padding(horizontal = 18.dp, vertical = 8.dp)) {
-                Texto(aviso.orEmpty(), 14.sp, Noche)
-            }
-        }
-
         AnimatedVisibility(menu, enter = fadeIn() + scaleIn(initialScale = .96f), exit = fadeOut()) {
             Box(
                 Modifier.fillMaxSize().background(Noche.copy(alpha = .86f)).clickable(interactionSource = null, indication = null) {},
@@ -123,6 +117,7 @@ fun Partida(
                             }
                         }
                     }
+                    if (pie != null) Texto(pie, 13.sp, Cian, modifier = Modifier.fillMaxWidth(), centrado = true)
                 }
             }
         }

@@ -1,0 +1,295 @@
+package cl.kadmiel.arcadelia
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import cl.kadmiel.arcadelia.red.Control
+import cl.kadmiel.arcadelia.red.Jugador
+import cl.kadmiel.arcadelia.red.Protocolo
+import cl.kadmiel.arcadelia.red.Sala
+import java.io.File
+import java.util.UUID
+
+/** La pantalla del teléfono cuando es control de otra. */
+class ModoControl {
+    var codigo by mutableStateOf("")
+    var estado by mutableStateOf<Control.Estado?>(null)
+    internal var enlace: Control? = null
+}
+
+/**
+ * Todo lo que hace la app: qué juego está abierto, el menú, la sala, los botones que
+ * llegan de cada lado y la navegación con joystick. Se usa solo desde el hilo principal.
+ */
+class Consola(private val p: Plataforma) {
+    var juego by mutableStateOf<Juego?>(null)
+        private set
+    var menu by mutableStateOf(false)
+        private set
+    var elegida by mutableIntStateOf(0)
+        private set
+    var foco by mutableIntStateOf(0)
+        private set
+    /** Se está usando joystick, control remoto o teléfono: se marca lo elegido. */
+    var navegando by mutableStateOf(p.esPantalla)
+        private set
+    var aviso by mutableStateOf<String?>(null)
+    var conMando by mutableStateOf(false)
+    private var vibracion by mutableStateOf(p.preferencia("vibrar") != "no")
+    private var cambios by mutableIntStateOf(0)
+
+    var sala by mutableStateOf<Sala?>(null)
+        private set
+    var jugadores by mutableStateOf<List<Jugador>>(emptyList())
+        private set
+    var direcciones by mutableStateOf<List<String>>(emptyList())
+        private set
+    var control by mutableStateOf<ModoControl?>(null)
+        private set
+
+    private var tactil = 0
+    private val fisicos = IntArray(2)
+    private var anterior = 0
+
+    /** Sin botones táctiles: hay joystick, o el juego lo manejan los teléfonos de la sala. */
+    val sinTactil get() = p.esPantalla || conMando || jugadores.isNotEmpty()
+
+    init { if (p.esPantalla) abrirSala() }
+
+    private fun automatica(j: Juego) = File(p.carpeta, "${j.id}.auto")
+    private fun manual(j: Juego) = File(p.carpeta, "${j.id}.estado")
+    fun hayPartida(j: Juego) = cambios >= 0 && automatica(j).exists()
+
+    // ---- Juego ----
+
+    fun jugar(j: Juego, continuar: Boolean) {
+        if (!p.motor.abrir(p.archivoDelJuego(j.id), p.carpeta.path)) {
+            aviso = "No se pudo abrir el juego"
+            return
+        }
+        if (continuar) p.motor.cargar(automatica(j).path)
+        juego = j
+        menu = false
+        tactil = 0
+        p.inmersivo(true)
+        entradas()
+    }
+
+    private fun salirDelJuego() {
+        val j = juego ?: return
+        p.motor.guardar(automatica(j).path)
+        p.motor.cerrar()
+        juego = null
+        menu = false
+        cambios++
+        p.inmersivo(false)
+    }
+
+    fun abrirMenu() {
+        if (juego == null || menu) return
+        menu = true
+        elegida = 0
+        p.motor.pausar(true)
+    }
+
+    private fun cerrarMenu() {
+        menu = false
+        p.motor.pausar(false)
+        entradas()
+    }
+
+    fun alternarMenu() { if (menu) cerrarMenu() else abrirMenu() }
+
+    /** La app deja de verse: queda en pausa y con la partida guardada. */
+    fun alOcultar() {
+        val j = juego ?: return
+        abrirMenu()
+        p.motor.guardar(automatica(j).path)
+    }
+
+    /** El botón "atrás". Devuelve false si no queda nada que cerrar. */
+    fun atras(): Boolean {
+        when {
+            control != null -> salirDeControl()
+            juego == null -> return false
+            else -> alternarMenu()
+        }
+        return true
+    }
+
+    fun terminar() {
+        control?.enlace?.cerrar()
+        sala?.cerrar()
+        if (juego != null) p.motor.cerrar()
+    }
+
+    fun opciones(): List<OpcionMenu> {
+        val j = juego ?: return emptyList()
+        return listOfNotNull(
+            OpcionMenu("Seguir jugando") { cerrarMenu() },
+            OpcionMenu("Guardar partida") {
+                aviso = if (p.motor.guardar(manual(j).path)) "Partida guardada" else "No se pudo guardar"
+                cambios++
+                cerrarMenu()
+            },
+            OpcionMenu("Cargar partida", activa = cambios >= 0 && manual(j).exists()) {
+                aviso = if (p.motor.cargar(manual(j).path)) "Partida cargada" else "No se pudo cargar"
+                cerrarMenu()
+            },
+            OpcionMenu("Reiniciar juego") { p.motor.reiniciar(); cerrarMenu() },
+            if (p.puedeSerControl) OpcionMenu(if (vibracion) "Vibración: sí" else "Vibración: no") {
+                vibracion = !vibracion
+                p.recordar("vibrar", if (vibracion) "si" else "no")
+            } else OpcionMenu("Pantalla completa") { p.pantallaCompleta() },
+            OpcionMenu("Salir al inicio") { salirDelJuego() },
+        )
+    }
+
+    /** Lo que se puede elegir en el inicio, en el orden en que se recorre con el joystick. */
+    fun elementos(): List<Pair<String, () -> Unit>> = buildList {
+        JUEGOS.forEach { j ->
+            if (hayPartida(j)) add("continuar:${j.id}" to { jugar(j, true) })
+            add("jugar:${j.id}" to { jugar(j, false) })
+        }
+        if (!p.esPantalla) add("sala" to { alternarSala() })
+        if (p.puedeSerControl) add("control" to { entrarComoControl() })
+    }
+
+    // ---- Botones ----
+
+    fun tocado(mascara: Int) {
+        if (vibracion && mascara and tactil.inv() != 0) p.vibrar()
+        tactil = mascara
+        entradas()
+    }
+
+    fun mandos(jugador1: Int, jugador2: Int, enUso: Int) {
+        fisicos[0] = jugador1
+        fisicos[1] = jugador2
+        sala?.reservados = enUso
+        entradas()
+    }
+
+    private fun entradas() {
+        control?.let { it.enlace?.botones(tactil or fisicos[0]); return }
+        val s = sala
+        val uno = tactil or fisicos[0] or (s?.botones(0) ?: 0)
+        val dos = fisicos[1] or (s?.botones(1) ?: 0)
+        val todos = uno or dos
+        val nuevos = todos and anterior.inv()
+        anterior = todos
+        if (juego != null && !menu) {
+            p.motor.botones(0, uno)
+            p.motor.botones(1, dos)
+            // Start y Select juntos abren el menú en joysticks sin botón propio.
+            val ambos = Boton.START or Boton.SELECT
+            if (todos and ambos == ambos && nuevos and ambos != 0) abrirMenu()
+        } else if (nuevos != 0) navegar(nuevos)
+    }
+
+    private fun navegar(nuevos: Int) {
+        navegando = true
+        val paso = when {
+            nuevos and (Boton.ARRIBA or Boton.IZQUIERDA) != 0 -> -1
+            nuevos and (Boton.ABAJO or Boton.DERECHA or Boton.SELECT) != 0 -> 1
+            else -> 0
+        }
+        val aceptar = nuevos and (Boton.A or Boton.START) != 0
+        if (menu) {
+            val o = opciones()
+            if (paso != 0) {
+                var i = elegida
+                do { i = (i + paso + o.size) % o.size } while (!o[i].activa)
+                elegida = i
+            } else if (aceptar) o[elegida].accion()
+            else if (nuevos and Boton.B != 0) cerrarMenu()
+        } else if (juego == null) {
+            val e = elementos()
+            if (paso != 0) foco = (foco.coerceIn(0, e.lastIndex) + paso + e.size) % e.size
+            else if (aceptar) e[foco.coerceIn(0, e.lastIndex)].second()
+        }
+    }
+
+    // ---- Sala ----
+
+    fun alternarSala() { if (sala == null) abrirSala() else cerrarSala() }
+
+    private fun abrirSala() {
+        lateinit var nueva: Sala
+        nueva = Sala(
+            p.nombreEquipo,
+            alCambiar = { p.enPrincipal { if (sala === nueva) salaCambio() } },
+            alPedirMenu = { p.enPrincipal { if (sala === nueva) alternarMenu() } },
+        )
+        if (!nueva.abrir()) { aviso = "No se pudo abrir la sala en esta red"; return }
+        p.redVisible(true)
+        sala = nueva
+        actualizarDirecciones()
+    }
+
+    private fun cerrarSala() {
+        sala?.cerrar()
+        sala = null
+        jugadores = emptyList()
+        p.redVisible(false)
+        entradas()
+    }
+
+    fun actualizarDirecciones() {
+        direcciones = Protocolo.direcciones()
+        val s = sala ?: return
+        // Queda también en la consola del computador, por si el QR no se puede escanear.
+        direcciones.firstOrNull()?.let { println("Sala: http://$it:${s.puerto}/?c=${s.codigo}"); System.out.flush() }
+    }
+
+    private fun salaCambio() {
+        val s = sala ?: return
+        val ahora = s.jugadores()
+        val antes = jugadores
+        jugadores = ahora
+        ahora.firstOrNull { n -> antes.none { it.numero == n.numero } }
+            ?.let { aviso = "${it.nombre} entró como jugador ${it.numero}" }
+        antes.firstOrNull { v -> ahora.none { it.numero == v.numero } }?.let {
+            aviso = "${it.nombre} salió de la sala"
+            if (juego != null) abrirMenu()
+        }
+        entradas()
+    }
+
+    // ---- Este equipo como control de otro ----
+
+    fun entrarComoControl() {
+        if (sala != null) cerrarSala()
+        control = ModoControl()
+        tactil = 0
+    }
+
+    fun conectar(direccion: String, puerto: Int, codigo: String) {
+        val m = control ?: ModoControl().also { control = it }
+        m.enlace?.cerrar()
+        m.codigo = codigo
+        val ficha = p.preferencia("ficha") ?: UUID.randomUUID().toString().take(12).also { p.recordar("ficha", it) }
+        lateinit var nuevo: Control
+        nuevo = Control(direccion, puerto, codigo, ficha, p.nombreEquipo) { e ->
+            p.enPrincipal {
+                if (control === m && m.enlace === nuevo) {
+                    val entra = m.estado !is Control.Estado.Dentro && e is Control.Estado.Dentro
+                    m.estado = e
+                    if (entra) p.inmersivo(true)
+                    if (e is Control.Estado.Fuera) p.inmersivo(false)
+                }
+            }
+        }
+        m.enlace = nuevo
+    }
+
+    fun pedirMenuRemoto() { control?.enlace?.menu() }
+
+    fun salirDeControl() {
+        control?.enlace?.cerrar()
+        control = null
+        tactil = 0
+        p.inmersivo(false)
+    }
+}

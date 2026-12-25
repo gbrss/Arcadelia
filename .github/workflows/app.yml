@@ -35,13 +35,66 @@ jobs:
       - name: Compilar APK
         run: |
           set -o pipefail
-          ./gradlew :app:assemblePrueba --stacktrace 2>&1 | tee compilacion.txt
+          ./gradlew :red:test :app:assemblePrueba --stacktrace 2>&1 | tee compilacion.txt
       - uses: actions/upload-artifact@v4
         with: { name: apk, path: app/build/outputs/apk/prueba/*.apk }
       - name: Dejar el registro en la rama "registro-ci"
         if: always() && github.event_name == 'push'
         env: { GH_PUSH_TOKEN: "${{ github.token }}" }
         run: sh herramientas/subir_rama.sh registro-ci compilacion.txt
+
+  escritorio:
+    name: PC ${{ matrix.sistema }}
+    needs: motor
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { sistema: Linux, os: ubuntu-latest, ext: so }
+          - { sistema: Windows, os: windows-latest, ext: dll }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run: { shell: bash }
+    steps:
+      - uses: actions/checkout@v4
+        with: { submodules: true }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compilar y probar el motor
+        run: |
+          set -o pipefail
+          extra=""
+          if [ "$RUNNER_OS" = Windows ]; then extra="-G Ninja -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++"; fi
+          { cmake -S motor -B build/motor -DCMAKE_BUILD_TYPE=Release $extra
+            cmake --build build/motor --parallel
+            ctest --test-dir build/motor --output-on-failure; } 2>&1 | tee compilacion-pc.txt
+          mkdir -p app/nativo/common
+          cp build/motor/libarcadelia.${{ matrix.ext }} build/motor/libfceumm.${{ matrix.ext }} app/nativo/common/
+      - name: Compilar la app
+        run: |
+          set -o pipefail
+          ./gradlew :app:createDistributable --stacktrace 2>&1 | tee -a compilacion-pc.txt
+      - name: Jugar en la app de Linux con un control
+        if: matrix.sistema == 'Linux'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb imagemagick > /dev/null
+          pip install --quiet pillow zxing-cpp
+          xvfb-run -a -s "-screen 0 1280x800x24" python3 herramientas/prueba_escritorio.py \
+            app/build/compose/binaries/main/app/Arcadelia/bin/Arcadelia fotos 2>&1 | tee -a compilacion-pc.txt
+          exit ${PIPESTATUS[0]}
+      - name: Empaquetar
+        run: |
+          mkdir salida
+          cd app/build/compose/binaries/main/app
+          if [ "$RUNNER_OS" = Windows ]; then 7z a -bso0 "$GITHUB_WORKSPACE/salida/Arcadelia-Windows.zip" Arcadelia
+          else tar czf "$GITHUB_WORKSPACE/salida/Arcadelia-Linux.tar.gz" Arcadelia; fi
+      - uses: actions/upload-artifact@v4
+        with: { name: "pc-${{ matrix.sistema }}", path: salida/* }
+      - name: Dejar registro y fotos en una rama
+        if: always() && github.event_name == 'push'
+        env: { GH_PUSH_TOKEN: "${{ github.token }}" }
+        run: sh herramientas/subir_rama.sh "pc-${{ matrix.sistema }}" compilacion-pc.txt $(ls fotos/*.png 2>/dev/null)
 
   emulador:
     name: Prueba en Android ${{ matrix.api }}
@@ -80,15 +133,17 @@ jobs:
 
   publicar:
     name: Publicar versión
-    needs: emulador
+    needs: [emulador, escritorio]
     if: github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar]')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: apk, path: apk }
+      - uses: actions/download-artifact@v4
+        with: { pattern: pc-*, path: pc, merge-multiple: true }
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           V=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
           mv apk/*.apk apk/Arcadelia-Android.apk
-          gh release create "v$V" apk/Arcadelia-Android.apk --latest --title "Arcadelia $V" --notes-file docs/NOVEDADES.md --target "$GITHUB_SHA" || gh release upload "v$V" apk/Arcadelia-Android.apk --clobber
+          gh release create "v$V" apk/Arcadelia-Android.apk pc/* --latest --title "Arcadelia $V" --notes-file docs/NOVEDADES.md --target "$GITHUB_SHA" || gh release upload "v$V" apk/Arcadelia-Android.apk pc/* --clobber

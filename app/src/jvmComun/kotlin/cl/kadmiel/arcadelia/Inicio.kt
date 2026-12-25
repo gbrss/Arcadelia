@@ -1,6 +1,14 @@
 package cl.kadmiel.arcadelia
 
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -40,16 +48,28 @@ import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.imageResource
 
 @Composable
-fun Inicio(hayPartida: (Juego) -> Boolean, jugar: (Juego, continuar: Boolean) -> Unit) {
-    Column(
-        Modifier.fillMaxSize().background(Noche).verticalScroll(rememberScrollState()),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Box(Modifier.fillMaxWidth().height(300.dp)) {
+fun Inicio(c: Consola, p: Plataforma) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(Noche)) {
+        // En una TV o un computador la sala va al costado, siempre a la vista.
+        val ancha = maxWidth >= 760.dp && maxWidth > maxHeight
+        Row(Modifier.fillMaxSize()) {
+            Lista(c, p, ancha, Modifier.weight(1f).fillMaxHeight())
+            if (ancha && c.sala != null) Column(
+                Modifier.width(330.dp).fillMaxHeight().verticalScroll(rememberScrollState()).padding(16.dp),
+            ) { SalaPanel(c) }
+        }
+    }
+}
+
+@Composable
+private fun Lista(c: Consola, p: Plataforma, ancha: Boolean, modifier: Modifier) {
+    val elegido = if (c.navegando) c.elementos().getOrNull(c.foco)?.first else null
+    Column(modifier.verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.fillMaxWidth().height(if (ancha) 220.dp else 300.dp)) {
             Cielo(Modifier.fillMaxSize())
             Column(Modifier.fillMaxWidth().statusBarsPadding().padding(top = 26.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Texto("ARCADELIA", 40.sp, titulo = true)
-                Texto("Tu teléfono es la consola", 15.sp, Ambar)
+                Texto(if (p.esPantalla) "Tu pantalla, tus teléfonos como control" else "Tu teléfono es la consola", 15.sp, Ambar)
             }
             Box(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(70.dp)
@@ -60,11 +80,21 @@ fun Inicio(hayPartida: (Juego) -> Boolean, jugar: (Juego, continuar: Boolean) ->
             Modifier.widthIn(max = 560.dp).navigationBarsPadding().padding(horizontal = 18.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp),
         ) {
+            if (!ancha && c.sala != null) SalaPanel(c)
             Texto("Juegos incluidos", 20.sp, titulo = true)
-            JUEGOS.forEach { Ficha(it, hayPartida(it), jugar) }
-            Tarjeta {
+            JUEGOS.forEach { Ficha(it, c.hayPartida(it), elegido, c::jugar) }
+            if (!p.esPantalla) Tarjeta {
+                Texto("Jugar en grupo", 18.sp, titulo = true)
+                Texto("Abre una sala en este equipo y que otros teléfonos sean los controles.", 14.sp, Crema.copy(alpha = .7f))
+                BotonArcade(
+                    if (c.sala == null) "Crear sala" else "Cerrar sala", Modifier.fillMaxWidth(),
+                    principal = c.sala == null, elegido = elegido == "sala", alPulsar = c::alternarSala,
+                )
+            }
+            if (p.puedeSerControl) Tarjeta {
                 Texto("Usar como control", 18.sp, titulo = true)
-                Texto("Conecta este teléfono a una TV o un PC y úsalo como joystick. Llega en la próxima etapa.", 14.sp, Crema.copy(alpha = .7f))
+                Texto("Conecta este teléfono a una TV o un PC y úsalo como joystick.", 14.sp, Crema.copy(alpha = .7f))
+                BotonArcade("Conectar a una sala", Modifier.fillMaxWidth(), elegido = elegido == "control", alPulsar = c::entrarComoControl)
             }
             Texto(
                 "Juegos libres de Damian Yerrick · Núcleo FCEUmm · Arcadelia es software libre (GPL-3.0)\nKadmiel Software",
@@ -76,22 +106,27 @@ fun Inicio(hayPartida: (Juego) -> Boolean, jugar: (Juego, continuar: Boolean) ->
 }
 
 @Composable
-private fun Tarjeta(contenido: @Composable ColumnScope.() -> Unit) {
+private fun Tarjeta(modifier: Modifier = Modifier, contenido: @Composable ColumnScope.() -> Unit) {
     val forma = RoundedCornerShape(22.dp)
     Column(
-        Modifier.fillMaxWidth().clip(forma).background(NocheClara.copy(alpha = .7f))
+        modifier.fillMaxWidth().clip(forma).background(NocheClara.copy(alpha = .7f))
             .border(1.dp, Crema.copy(alpha = .12f), forma).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
         content = contenido,
     )
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun Ficha(juego: Juego, hayPartida: Boolean, jugar: (Juego, Boolean) -> Unit) {
+private fun Ficha(juego: Juego, hayPartida: Boolean, elegido: String?, jugar: (Juego, Boolean) -> Unit) {
+    // Al recorrer con un joystick, la lista se desplaza hasta lo elegido.
+    val vista = remember { BringIntoViewRequester() }
+    val aqui = elegido?.substringAfter(':') == juego.id
+    LaunchedEffect(elegido) { if (aqui) vista.bringIntoView() }
     val zoom by rememberInfiniteTransition().animateFloat(
         1f, 1.09f, infiniteRepeatable(tween(7000, easing = FastOutSlowInEasing), RepeatMode.Reverse),
     )
-    Tarjeta {
+    Tarjeta(Modifier.bringIntoViewRequester(vista)) {
         Box(Modifier.fillMaxWidth().aspectRatio(1.6f).clip(RoundedCornerShape(14.dp))) {
             Image(
                 imageResource(juego.imagen), juego.nombre,
@@ -104,10 +139,10 @@ private fun Ficha(juego: Juego, hayPartida: Boolean, jugar: (Juego, Boolean) -> 
         Texto("${juego.jugadores} · ${juego.autor} · ${juego.licencia}", 12.sp, Cian)
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             if (hayPartida) {
-                BotonArcade("Continuar", Modifier.weight(1f), principal = true) { jugar(juego, true) }
-                BotonArcade("Desde cero", Modifier.weight(1f)) { jugar(juego, false) }
+                BotonArcade("Continuar", Modifier.weight(1f), principal = true, elegido = aqui && elegido?.startsWith("continuar") == true) { jugar(juego, true) }
+                BotonArcade("Desde cero", Modifier.weight(1f), elegido = aqui && elegido?.startsWith("jugar") == true) { jugar(juego, false) }
             } else {
-                BotonArcade("Jugar aquí", Modifier.weight(1f), principal = true) { jugar(juego, false) }
+                BotonArcade("Jugar aquí", Modifier.weight(1f), principal = true, elegido = aqui) { jugar(juego, false) }
             }
         }
     }

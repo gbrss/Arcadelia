@@ -8,6 +8,7 @@
 #include <unistd.h>
 #endif
 
+#include "archivos.h"
 #include "sonido.h"
 
 namespace arcadelia {
@@ -15,16 +16,16 @@ namespace arcadelia {
 bool escribirArchivo(const std::string& ruta, const std::vector<uint8_t>& datos) {
     // Primero a un archivo aparte: si la app se cierra a medias, el anterior queda intacto.
     const std::string temporal = ruta + ".tmp";
-    FILE* f = std::fopen(temporal.c_str(), "wb");
+    FILE* f = abrirArchivo(temporal, "wb");
     if (!f) return false;
     bool bien = std::fwrite(datos.data(), 1, datos.size(), f) == datos.size();
     bien = std::fclose(f) == 0 && bien;
-    return bien && std::rename(temporal.c_str(), ruta.c_str()) == 0;
+    return bien && reemplazar(temporal, ruta);
 }
 
 std::vector<uint8_t> leerArchivo(const std::string& ruta) {
     std::vector<uint8_t> datos;
-    if (FILE* f = std::fopen(ruta.c_str(), "rb")) {
+    if (FILE* f = abrirArchivo(ruta, "rb")) {
         uint8_t bloque[65536];
         for (size_t n; (n = std::fread(bloque, 1, sizeof(bloque), f)) > 0 && datos.size() < (64u << 20);)
             datos.insert(datos.end(), bloque, bloque + n);

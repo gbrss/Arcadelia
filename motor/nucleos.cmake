@@ -18,3 +18,9 @@ target_compile_definitions(fceumm PRIVATE __LIBRETRO__ PATH_MAX=1024 FCEU_VERSIO
     FRONTEND_SUPPORTS_RGB565 INLINE=inline)
 target_compile_options(fceumm PRIVATE -w -O3)
 target_link_libraries(fceumm m)
+
+if(WIN32)
+    # libretro-common usa esta constante de Windows y no todas las versiones de MinGW la traen.
+    target_compile_definitions(fceumm PRIVATE _SH_DENYWR=0x20)
+    set_target_properties(fceumm PROPERTIES PREFIX "lib")
+endif()

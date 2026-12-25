@@ -3,6 +3,7 @@
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
+#include <filesystem>
 #include <set>
 #include <thread>
 
@@ -36,8 +37,11 @@ static void foto(const Imagen& i, const std::string& ruta) {
 int main(int argc, char** argv) {
     if (argc < 3) { std::puts("uso: pruebas <nucleo> <carpeta de juegos> [carpeta de fotos]"); return 2; }
     const std::string lib = argv[1], roms = argv[2], fotos = argc > 3 ? argv[3] : "";
-    char plantilla[] = "/tmp/arcadelia-XXXXXX";
-    const std::string tmp = mkdtemp(plantilla);
+    // Una carpeta temporal nueva, válida en Linux y en Windows.
+    const auto carpetaTemporal = std::filesystem::temp_directory_path() /
+        ("arcadelia-" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
+    std::filesystem::create_directories(carpetaTemporal);
+    const std::string tmp = carpetaTemporal.string();
 
     for (const char* juego : {"thwaite", "croom"}) {
         std::printf("%s\n", juego);
