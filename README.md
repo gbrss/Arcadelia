@@ -7,7 +7,7 @@
 **Una consola retro libre para Android TV, Windows, Linux y teléfonos Android.**<br>
 La pantalla es la que tengas a mano. El control es tu teléfono o tu joystick.
 
-![Estado](https://img.shields.io/badge/estado-en_diseño-ffb35c?style=for-the-badge)
+![Estado](https://img.shields.io/badge/estado-etapa_1_para_probar-ffb35c?style=for-the-badge)
 [![Licencia GPL-3.0](https://img.shields.io/badge/licencia-GPL--3.0-2cc7d6?style=for-the-badge)](LICENSE)
 
 ![Android](https://img.shields.io/badge/Android-teléfono_y_TV-ff6b61?logo=android&logoColor=white)
