@@ -57,7 +57,7 @@ def procesos(carpeta):
     """Los programas abiertos desde esa carpeta."""
     r, base = [], os.path.realpath(carpeta).lower() + os.sep
     for p in psutil.process_iter(["exe"]):
-        if (p.info["exe"] or "").lower().startswith(base):
+        if p.info["exe"] and os.path.realpath(p.info["exe"]).lower().startswith(base):
             r.append(p)
     return r
 
@@ -125,7 +125,7 @@ def se_actualiza(tmp):
     fuente = Publicaciones(carpeta, 8765, cortar_primera=True)
     raiz = os.path.join(tmp, "Juegos de Ñuñoa", "Arcadelia")  # espacios y letras con tilde
     puesta(raiz, 8765)
-    open(os.path.join(raiz, "mis notas.txt"), "w").write("mías")
+    open(os.path.join(raiz, "mis notas.txt"), "w", encoding="utf8").write("mías")
     os.makedirs(os.path.join(BASE, "partidas"), exist_ok=True)
     partida = os.path.join(BASE, "partidas", "prueba.estado")
     open(partida, "w").write("mi partida")
@@ -133,7 +133,9 @@ def se_actualiza(tmp):
     p, c, texto = abrir(raiz)
     foto("actualizar-1-aviso")
     c.pulsar(256)
-    comprobar(bool(esperar(lambda: "se cortó" in texto(), 60)), "avisa que la descarga se cortó")
+    time.sleep(4)
+    foto("actualizar-1b-descargando")
+    comprobar(bool(esperar(lambda: "La descarga se cort" in texto(), 60)), "avisa que la descarga se cortó")
     time.sleep(1)
     foto("actualizar-2-cortada")
     c.pulsar(256)

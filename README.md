@@ -30,6 +30,8 @@ La pantalla es la que tengas a mano. El control es tu teléfono o tu joystick.
 | 🪟 Windows 10 u 11 | **[⬇ Arcadelia-Windows.zip](https://github.com/gbrss/Arcadelia/releases/latest/download/Arcadelia-Windows.zip)** · descomprime y abre `Arcadelia.exe` |
 | 🐧 Linux | **[⬇ Arcadelia-Linux.tar.gz](https://github.com/gbrss/Arcadelia/releases/latest/download/Arcadelia-Linux.tar.gz)** · ejecuta `Arcadelia/bin/Arcadelia` |
 
+Se descarga una sola vez: desde la versión 0.2.1, **las siguientes llegan dentro de la app**.
+
 En Windows puede aparecer un aviso porque la app aún no está firmada: **Más información** → **Ejecutar de todas formas**. Cuando pregunte por la red, permite las redes privadas para que entren los teléfonos.
 
 <div align="center"><img src="docs/capturas.png" width="860" alt="Arcadelia en un teléfono: inicio, juego y menú de pausa"></div>
@@ -56,6 +58,7 @@ Es la misma app en todas partes. En un TV o PC se abre como pantalla. En un tel�
 | 🔎 **Catálogo libre** (pronto) | Busca juegos de distribución libre y descárgalos con un toque |
 | 📂 **Tus juegos** (pronto) | Cárgalos desde el teléfono, un USB o una carpeta. La app reconoce la consola |
 | 👥 **Comunidad** (pronto) | Perfil, amigos conectados, salas públicas o privadas y chat |
+| 🔄 **Se actualiza sola** | Avisa en el inicio, descarga, comprueba el archivo y se instala. Tus partidas se conservan |
 | 🔒 **Sin cuenta en casa** | La cuenta de Google solo se pide para la comunidad y las salas en línea |
 
 Las primeras consolas serán NES, SNES, Mega Drive, Game Boy y Game Boy Advance.
@@ -74,6 +77,12 @@ Las primeras consolas serán NES, SNES, Mega Drive, Game Boy y Game Boy Advance.
 3. Elige el juego con la cruz y **A**. El botón **Pausa** abre el menú.
 
 ¿No hay TV? En un teléfono o tableta toca **Crear sala** y los demás se conectan a él.
+
+**Actualizar**
+
+1. Cuando hay una versión nueva, aparece en el inicio. Elige **Actualizar**.
+2. En Android, confirma la instalación. La primera vez hay que permitir instalar desde Arcadelia.
+3. En Windows y Linux, elige **Reiniciar y actualizar**. Si la versión nueva no abre en tu equipo, sigues con la que tenías.
 
 ## 🌐 En línea
 
@@ -110,6 +119,8 @@ Teléfono o joystick ──UDP──▶ Pantalla ◀──WebRTC, solo botones�
 ```
 
 Cuando el teléfono es la consola, el control y el motor están en el mismo equipo y los botones no pasan por la red.
+
+**Versiones nuevas.** Cada publicación incluye un `version.properties` con el tamaño y la huella SHA-256 de cada paquete. La app lo consulta por HTTPS en GitHub y solo instala si la descarga coincide. En Windows y Linux, la versión nueva se abre primero desde una carpeta aparte y después reemplaza a la anterior, con vuelta atrás si algo falla. La versión se cambia en `gradle.properties`.
 
 ## ⚖️ Juegos y derechos
 

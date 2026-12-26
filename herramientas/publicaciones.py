@@ -1,5 +1,5 @@
 """Una página de versiones de mentira, igual a la de GitHub, para probar la actualización."""
-import http.server, os, threading
+import http.server, os, threading, time
 
 
 class Publicaciones:
@@ -24,7 +24,11 @@ class Publicaciones:
                 hasta = len(datos)
                 if yo.cortar and len(datos) > 1_000_000:
                     yo.cortar = False
-                    hasta = len(datos) // 2  # se corta la conexión a la mitad
+                    hasta = len(datos) // 2  # va lenta y se corta a la mitad
+                    for i in range(desde, hasta, hasta // 40):
+                        self.wfile.write(datos[i:min(i + hasta // 40, hasta)])
+                        time.sleep(0.15)
+                    desde = hasta
                 self.wfile.write(datos[desde:hasta])
                 self.close_connection = True
 
