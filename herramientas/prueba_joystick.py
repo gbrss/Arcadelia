@@ -74,11 +74,19 @@ def raton(x, y, pulsar=None):
     """Mueve el ratón de verdad. pulsar: True lo aprieta, False lo suelta."""
     if WINDOWS:
         import ctypes
-        u = ctypes.windll.user32
-        u.SetCursorPos(x, y)
-        u.mouse_event(1, 0, 0, 0, 0)
+        from ctypes import wintypes
+        u, p = ctypes.windll.user32, wintypes.POINT()
+        ancho, alto = u.GetSystemMetrics(0), u.GetSystemMetrics(1)
+        u.GetCursorPos(ctypes.byref(p))
+        # En varios pasos, como una mano: un salto único puede no avisarle nada a la ventana.
+        for n in range(1, 9):
+            px, py = p.x + (x - p.x) * n // 8, p.y + (y - p.y) * n // 8
+            u.mouse_event(0x8001, px * 65535 // (ancho - 1), py * 65535 // (alto - 1), 0, 0)
+            time.sleep(0.03)
         if pulsar is not None:
             u.mouse_event(2 if pulsar else 4, 0, 0, 0, 0)
+        u.GetCursorPos(ctypes.byref(p))
+        print(f"ratón pedido {x},{y}: queda en {p.x},{p.y}; ventana {ventana()}; pantalla {ancho}x{alto}", flush=True)
     else:
         subprocess.run(["xdotool", "mousemove", str(x), str(y)], check=True)
         if pulsar is not None:
