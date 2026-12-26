@@ -20,6 +20,9 @@ def escribir(version, novedades, carpeta):
         if os.path.exists(ruta):
             datos = open(ruta, "rb").read()
             lineas.append(f"{sistema}={nombre} {len(datos)} {hashlib.sha256(datos).hexdigest()}")
+            if sistema == "Android":
+                minimo = re.search(r"minSdk = (\d+)", open("app/build.gradle.kts", encoding="utf8").read()).group(1)
+                lineas.append(f"Android.minimo={minimo}")
     with open(os.path.join(carpeta, "version.properties"), "w", encoding="utf8", newline="\n") as f:
         f.write("\n".join(lineas) + "\n")
     return lineas
@@ -32,5 +35,5 @@ def version_actual():
 if __name__ == "__main__":
     lineas = escribir(*sys.argv[1:4])
     print("\n".join(lineas))
-    if len(lineas) != 5:
+    if len(lineas) != 6:
         raise SystemExit("Falta algún paquete")

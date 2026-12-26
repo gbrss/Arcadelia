@@ -71,7 +71,7 @@ def pulsar(texto, deslizar=False):
 
 
 def viva(donde):
-    comprobar(adb("shell", "pidof", APP).strip() != b"", f"la app sigue abierta ({donde})")
+    comprobar(APP.encode() in adb("shell", "ps") + adb("shell", "ps", "-A"), f"la app sigue abierta ({donde})")
 
 
 def distinta(a, b, caja=None):
@@ -259,22 +259,24 @@ def actualizacion():
     tocar(*boton)
 
     # Desde aquí manda Android: pide el permiso la primera vez y confirma la instalación.
-    pasos, listo = [], False
-    for _ in range(40):
+    pasos, listo, nada = [], False, 0
+    for _ in range(50):
         t = textos()
-        def elegir(*opciones):
-            return next((o for o in opciones if o in t), None)
-        if elegir("open"):
-            foto("20-instalada")
-            tocar(*t["open"])
-            listo = True
-            break
-        paso = elegir("update", "install") or elegir("allow from this source") or elegir("settings")
-        if paso and (not pasos or pasos[-1] != paso):
+        paso = next((o for o in ("open", "ok", "update", "install", "next", "allow from this source",
+                                 "unknown sources", "settings") if o in t), None)
+        nada = 0 if paso else nada + 1
+        if nada >= 3 and "instalar" in t:  # Android 6: tras dar el permiso se vuelve a la app
+            paso, nada = "instalar", 0
+        elif nada >= 3 and pasos[-1:] == ["settings"]:  # la opción está más abajo en Ajustes
+            adb("shell", "input", "swipe", "360", "1200", "360", "600", "300")
+        if paso and (pasos[-1:] != [paso] or paso == "next"):
             pasos.append(paso)
             foto(f"{16 + len(pasos)}-{paso.split()[0]}")
             tocar(*t[paso])
-            if paso.startswith("allow"):
+            if paso == "open":
+                listo = True
+                break
+            if paso.startswith("allow") or paso == "ok":
                 # Android 15 muestra la confirmación de inmediato; los anteriores, al volver atrás.
                 time.sleep(4)
                 if not {"update", "install"} & set(textos()):
@@ -283,16 +285,18 @@ def actualizacion():
     anotar(f"pasos en Android: {pasos}; pedidos: {fuente.pedidos}")
     comprobar(listo, "Android instala la actualización")
     if not listo:
-        foto("21-atascada")
+        foto("30-atascada")
     time.sleep(6)
     puesta = re.search(r"versionName=(\S+)", adb("shell", "dumpsys", "package", APP).decode())
     comprobar(puesta is not None and puesta.group(1) == version, f"queda la versión {version}")
     viva("ya actualizada")
-    foto("22-actualizada")
+    foto("31-actualizada")
     comprobar(buscar("Continuar", 3) is not None or leer_pantalla(r'text="(Continuar)"', 3) is not None, "la partida sigue ahí")
     comprobar(buscar(f"Nueva versión {version}", 1) is None, "ya no ofrece actualizar")
     dijo = re.findall(r"Versión \S+: .*", adb("logcat", "-d", "-s", "System.out").decode("utf8", "replace"))
     anotar("la app dijo: " + " | ".join(dijo[-3:]))
+    # Los Android antiguos traen certificados viejos: hay que ver que lleguen a GitHub de verdad.
+    comprobar(any(re.search(rf"{re.escape(version)}: (al día|hay una nueva)", d) for d in dijo), "la app busca versiones en GitHub")
 
 
 try:

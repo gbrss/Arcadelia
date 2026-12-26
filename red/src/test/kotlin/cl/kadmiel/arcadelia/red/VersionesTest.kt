@@ -67,6 +67,25 @@ class VersionesTest {
         assertNull(versiones.buscar("0.10.0"))
     }
 
+    @Test fun noOfreceLoQueEsteAndroidNoPuedeInstalar() {
+        publicar()
+        ficha += "Android.minimo=28\n"
+        val fuente = "http://127.0.0.1:${servidor.address.port}"
+        assertNull(Versiones(fuente, "Android", carpeta, nivel = 23).buscar("0.2.1"))
+        assertEquals("0.3.0", Versiones(fuente, "Android", carpeta, nivel = 28).buscar("0.2.1")?.version)
+    }
+
+    @Test fun borraEnlacesSinSeguirlos() {
+        val ajena = File(carpeta, "ajena").apply { mkdirs() }
+        File(ajena, "a").writeText("x")
+        val b = File(carpeta, "borrar").apply { mkdirs() }
+        Files.createSymbolicLink(File(b, "enlace").toPath(), ajena.toPath())
+        Files.createSymbolicLink(File(b, "roto").toPath(), File(carpeta, "no existe").toPath())
+        assertTrue(Versiones.borrar(b, 1))
+        assertTrue(File(ajena, "a").exists())
+        assertFalse(b.exists())
+    }
+
     @Test fun rechazaFichasInvalidas() {
         assertFailsWith<FalloVersion> { versiones.buscar("0.2.1") }  // no existe
         for (mala in listOf("hola", "version=0.3.0", "version=../x\nAndroid=a 1 ${"0".repeat(64)}", "version=0.3.0\nAndroid=../a.apk 9 ${"0".repeat(64)}", "version=0.3.0\nAndroid=a.apk 9 corta")) {

@@ -35,7 +35,7 @@ jobs:
       - name: Compilar APK
         run: |
           set -o pipefail
-          ./gradlew :red:test :app:assemblePrueba --stacktrace 2>&1 | tee compilacion.txt
+          ./gradlew :red:test :app:lintPrueba :app:assemblePrueba --stacktrace 2>&1 | tee compilacion.txt
           mv app/build/outputs/apk/prueba apk
           # La misma app como si fuera antigua, para probar que se actualiza.
           ./gradlew :app:assemblePrueba -Parcadelia.version=0.0.9 -Parcadelia.fuente=http://10.0.2.2:8765 2>&1 | tee -a compilacion.txt
@@ -118,6 +118,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - { api: 23, gpu: swiftshader_indirect }  # la más antigua que se admite
           - { api: 30, gpu: swiftshader_indirect }
           - { api: 35, gpu: swangle_indirect }
     steps:

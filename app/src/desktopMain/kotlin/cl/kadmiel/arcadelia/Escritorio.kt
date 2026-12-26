@@ -96,6 +96,7 @@ class Computador : Plataforma {
     override val fuente: String = System.getProperty("arcadelia.fuente").orEmpty()
     override val sistema = if (System.getProperty("os.name").startsWith("Windows")) "Windows" else "Linux"
     override val carpetaVersion = File(base, "version")
+    override val ayudaInstalar get() = "Descarga lista. Arcadelia se cerrará unos segundos y volverá a abrirse."
     private val raiz: File? = System.getProperty("compose.application.resources.dir")?.let { Relevo.raiz(File(it)) }
 
     override fun resultadoAnterior(): String? {
@@ -151,6 +152,11 @@ class Computador : Plataforma {
     }
 }
 
+/** El ícono en varios tamaños: el sistema usa el más cercano y los píxeles quedan nítidos. */
+internal fun iconos(): List<java.awt.Image> = listOf(16, 24, 32, 48, 64, 128, 256).mapNotNull { n ->
+    Computador::class.java.getResource("/iconos/$n.png")?.let { javax.imageio.ImageIO.read(it) }
+}
+
 /** Teclado: flechas, X = A, Z = B, Enter = Start, Mayúscula = Select. */
 private fun boton(k: Key) = when (k) {
     Key.DirectionUp -> Boton.ARRIBA
@@ -193,6 +199,9 @@ fun main(argumentos: Array<String>) {
                     else -> false
                 }
             },
-        ) { Aplicacion(consola, computador) }
+        ) {
+            LaunchedEffect(Unit) { window.iconImages = iconos() }
+            Aplicacion(consola, computador)
+        }
     }
 }

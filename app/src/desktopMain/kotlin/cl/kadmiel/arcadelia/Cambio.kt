@@ -50,6 +50,7 @@ private fun ventanaDeCambio(): JFrame {
     SwingUtilities.invokeAndWait {
         v = JFrame("Arcadelia").apply {
             isUndecorated = true
+            iconImages = iconos()
             defaultCloseOperation = JFrame.DO_NOTHING_ON_CLOSE
             contentPane = JPanel(BorderLayout(0, 18)).apply {
                 background = Color(0x0D1B3A)

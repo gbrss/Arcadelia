@@ -45,7 +45,11 @@ interface Plataforma {
     val fuente: String
     /** "Android", "Windows" o "Linux": cuál de los archivos publicados le toca. */
     val sistema: String
+    /** El nivel de Android, para no ofrecer una versión que no se puede instalar. */
+    val nivel: Int get() = Int.MAX_VALUE
     val carpetaVersion: File
+    /** Qué va a pasar al instalar, para la tarjeta. */
+    val ayudaInstalar: String
     /** Se llama al abrir: si la última actualización falló, devuelve el motivo. */
     fun resultadoAnterior(): String? = null
     /** Falla con un mensaje claro si aquí no se puede actualizar. Se llama antes de descargar. */

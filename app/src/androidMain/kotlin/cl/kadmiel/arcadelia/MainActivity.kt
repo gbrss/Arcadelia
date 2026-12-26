@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.hardware.input.InputManager
+import android.net.Uri
 import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.Bundle
@@ -149,11 +150,20 @@ class MainActivity : ComponentActivity(), Plataforma {
         packageManager.getApplicationInfo(packageName, PackageManager.GET_META_DATA).metaData?.getString("fuente").orEmpty()
     }
     override val sistema get() = "Android"
+    override val nivel get() = Build.VERSION.SDK_INT
+    override val ayudaInstalar get() =
+        if (nivel >= 26) "Descarga lista. Confirma la instalación cuando Android lo pida; la primera vez hay que permitir instalar desde Arcadelia."
+        else "Descarga lista. Confirma la instalación. Si Android la bloquea, activa «Orígenes desconocidos» en Seguridad, vuelve aquí y toca Instalar."
     override val carpetaVersion by lazy { File(cacheDir, "version") }
 
     /** Abre el instalador de Android, que comprueba la firma y pide confirmar. */
     override fun instalar(paquete: File) {
-        val uri = FileProvider.getUriForFile(this, "$packageName.archivos", paquete)
+        val uri = if (nivel >= 24) FileProvider.getUriForFile(this, "$packageName.archivos", paquete) else {
+            // El instalador de Android 6 solo abre archivos sueltos, y tiene que poder leerlos.
+            paquete.parentFile?.setExecutable(true, false)
+            paquete.setReadable(true, false)
+            Uri.fromFile(paquete)
+        }
         val i = Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.android.package-archive")
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
         try { startActivity(i) }

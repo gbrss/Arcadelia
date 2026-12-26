@@ -1,21 +1,18 @@
-## Arcadelia 0.2.1: se actualiza sola
+## Arcadelia 0.2.2: más equipos
 
-Las versiones nuevas ahora llegan dentro de la app, sin volver a la página de descarga.
+Ahora funciona desde Android 6, así que sirve en teléfonos y TV box más antiguos.
 
-- **Aviso en el inicio** cuando hay una versión nueva, con la descarga a la vista.
-- **Android y Android TV:** la app descarga la versión nueva y abre el instalador. La primera vez, Android pide permiso para instalar desde Arcadelia.
-- **Windows y Linux:** se descarga, se reinicia y queda en la misma carpeta. Si la versión nueva no funciona en tu equipo, sigues con la que tenías.
-- Cada descarga se comprueba antes de instalarla, y si se corta sigue donde quedó.
-- Tus partidas se conservan.
-- Al pie del inicio puedes ver tu versión y buscar otra.
+- **Android 6 y 7:** se instalan y se actualizan igual que los demás.
+- **Windows y Linux:** la app ya muestra el ícono de Arcadelia en la ventana, la barra de tareas y el archivo.
+- La app solo ofrece versiones nuevas que tu Android puede instalar.
 
-Esta versión hay que instalarla a mano. Las siguientes llegan por la app.
+Si tienes la 0.2.1, esta versión te llega dentro de la app.
 
 **Instalar**
 
 | Equipo | Archivo | Cómo abrirlo |
 | --- | --- | --- |
-| Android y Android TV | `Arcadelia-Android.apk` | Ábrelo y acepta instalar desde esa fuente. Android 8 o superior |
+| Android y Android TV | `Arcadelia-Android.apk` | Ábrelo y acepta instalar desde esa fuente. Android 6 o superior |
 | Windows 10 u 11 | `Arcadelia-Windows.zip` | Descomprime y abre `Arcadelia.exe`. Si Windows avisa, elige «Más información» y «Ejecutar de todas formas», y permite el acceso en redes privadas |
 | Linux | `Arcadelia-Linux.tar.gz` | Descomprime y ejecuta `Arcadelia/bin/Arcadelia` |
 

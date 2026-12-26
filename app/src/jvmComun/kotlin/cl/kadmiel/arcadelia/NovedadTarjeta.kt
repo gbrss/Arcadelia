@@ -77,9 +77,7 @@ fun NovedadTarjeta(n: Novedad, p: Plataforma, elegido: Boolean) {
             BarraPixeles(n.avance, Modifier.fillMaxWidth().height(22.dp))
         } else {
             if (n.paso == Novedad.Paso.LISTA && n.fallo == null) Texto(
-                if (p.sistema == "Android") "Descarga lista. Confirma la instalación cuando Android lo pida; la primera vez hay que permitir instalar desde Arcadelia."
-                else "Descarga lista. Arcadelia se cerrará unos segundos y volverá a abrirse.",
-                14.sp, Crema.copy(alpha = .8f),
+                p.ayudaInstalar, 14.sp, Crema.copy(alpha = .8f),
             )
             BotonArcade(
                 when {

@@ -26,7 +26,7 @@ La pantalla es la que tengas a mano. El control es tu teléfono o tu joystick.
 
 | Equipo | Descarga |
 | --- | --- |
-| 📱 Android y Android TV | **[⬇ Arcadelia-Android.apk](https://github.com/gbrss/Arcadelia/releases/latest/download/Arcadelia-Android.apk)** · Android 8 o superior |
+| 📱 Android y Android TV | **[⬇ Arcadelia-Android.apk](https://github.com/gbrss/Arcadelia/releases/latest/download/Arcadelia-Android.apk)** · Android 6 o superior |
 | 🪟 Windows 10 u 11 | **[⬇ Arcadelia-Windows.zip](https://github.com/gbrss/Arcadelia/releases/latest/download/Arcadelia-Windows.zip)** · descomprime y abre `Arcadelia.exe` |
 | 🐧 Linux | **[⬇ Arcadelia-Linux.tar.gz](https://github.com/gbrss/Arcadelia/releases/latest/download/Arcadelia-Linux.tar.gz)** · ejecuta `Arcadelia/bin/Arcadelia` |
 

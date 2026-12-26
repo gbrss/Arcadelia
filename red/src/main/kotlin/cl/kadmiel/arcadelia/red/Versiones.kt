@@ -31,7 +31,13 @@ fun compararVersiones(a: String, b: String): Int {
  * `fuente` es la página de versiones de GitHub. Cada versión trae un `version.properties`
  * con el tamaño y la huella SHA-256 de cada archivo; nada se instala si no coinciden.
  */
-class Versiones(private val fuente: String, private val sistema: String, private val carpeta: File) {
+class Versiones(
+    private val fuente: String,
+    private val sistema: String,
+    private val carpeta: File,
+    /** El nivel de Android. Una versión que pide uno mayor no se ofrece. */
+    private val nivel: Int = Int.MAX_VALUE,
+) {
 
     /** La última versión publicada, o null si `actual` ya está al día. */
     fun buscar(actual: String): Publicada? {
@@ -52,6 +58,7 @@ class Versiones(private val fuente: String, private val sistema: String, private
             !partes[2].matches(Regex("[0-9a-f]{64}"))
         ) throw FalloVersion("La información de versiones no es válida")
         if (compararVersiones(version, actual) <= 0) return null
+        if ((p.getProperty("$sistema.minimo")?.trim()?.toIntOrNull() ?: 0) > nivel) return null
         return Publicada(version, p.getProperty("resumen").orEmpty().trim(), partes[0], bytes, partes[2])
     }
 
@@ -149,15 +156,20 @@ class Versiones(private val fuente: String, private val sistema: String, private
             repeat(intentos) { i ->
                 if (i > 0) Thread.sleep(500)
                 borrarUna(f)
-                if (!java.nio.file.Files.exists(f.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS)) return true
+                if (f.absoluteFile.parentFile?.list()?.contains(f.name) != true) return true
             }
             return false
         }
 
         private fun borrarUna(f: File) {
-            // Un enlace se borra, no se sigue.
-            if (f.isDirectory && !java.nio.file.Files.isSymbolicLink(f.toPath())) f.listFiles()?.forEach { borrarUna(it) }
+            // Un enlace se borra, no se sigue. (java.nio.file no existe antes de Android 8.)
+            if (f.isDirectory && !esEnlace(f)) f.listFiles()?.forEach { borrarUna(it) }
             f.delete()
+        }
+
+        private fun esEnlace(f: File): Boolean {
+            val aqui = File(f.absoluteFile.parentFile.canonicalFile, f.name)
+            return aqui.canonicalFile != aqui
         }
     }
 }

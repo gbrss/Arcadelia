@@ -10,6 +10,7 @@ import java.net.InetSocketAddress
 import java.net.ServerSocket
 import java.net.Socket
 import java.security.SecureRandom
+import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.concurrent.thread
 
@@ -45,7 +46,7 @@ class Sala(
         private set
 
     private val puestos = arrayOfNulls<Puesto>(Protocolo.JUGADORES)
-    private val abiertas = ConcurrentHashMap.newKeySet<Socket>()
+    private val abiertas = Collections.newSetFromMap(ConcurrentHashMap<Socket, Boolean>())
     private val errores = ConcurrentHashMap<InetAddress, Pair<Int, Long>>()
     private var servidor: ServerSocket? = null
     private var rapido: DatagramSocket? = null

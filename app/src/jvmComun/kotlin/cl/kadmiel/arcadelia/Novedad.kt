@@ -37,7 +37,7 @@ class Novedad(
     /** Falso al ejecutar desde el código fuente: ahí no hay nada que actualizar. */
     val disponible = p.version.isNotEmpty() && p.fuente.isNotEmpty()
 
-    private val versiones = Versiones(p.fuente, p.sistema, p.carpetaVersion)
+    private val versiones = Versiones(p.fuente, p.sistema, p.carpetaVersion, p.nivel)
     private val hilo = Executors.newSingleThreadExecutor { r -> Thread(r, "version").apply { isDaemon = true } }
     private var paquete: File? = null
     private var revisada = 0L

@@ -3,11 +3,13 @@ package cl.kadmiel.arcadelia.red
 import java.io.DataInputStream
 import java.io.OutputStream
 import java.security.MessageDigest
-import java.util.Base64
+import kotlin.io.encoding.Base64
+import kotlin.io.encoding.ExperimentalEncodingApi
 
 /** Lo justo de WebSocket (RFC 6455) para mensajes de texto cortos. */
 internal object WebSocket {
-    fun aceptar(clave: String): String = Base64.getEncoder().encodeToString(
+    @OptIn(ExperimentalEncodingApi::class)  // la de Java no existe antes de Android 8
+    fun aceptar(clave: String): String = Base64.encode(
         MessageDigest.getInstance("SHA-1").digest((clave + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").toByteArray()),
     )
 

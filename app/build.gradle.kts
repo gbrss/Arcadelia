@@ -59,6 +59,8 @@ compose.desktop {
             modules("jdk.unsupported", "jdk.crypto.ec")
             // Las bibliotecas del motor, compiladas antes con CMake.
             appResourcesRootDir.set(layout.projectDirectory.dir("nativo"))
+            windows { iconFile.set(project.file("iconos/arcadelia.ico")) }
+            linux { iconFile.set(project.file("iconos/arcadelia.png")) }
         }
     }
 }
@@ -68,7 +70,7 @@ android {
     compileSdk = 35
     defaultConfig {
         applicationId = "cl.kadmiel.arcadelia"
-        minSdk = 26
+        minSdk = 23
         targetSdk = 35
         versionCode = numeros[0] * 10000 + numeros[1] * 100 + numeros[2]
         versionName = versionApp
@@ -97,5 +99,13 @@ android {
             matchingFallbacks += "release"
         }
     }
-    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+        isCoreLibraryDesugaringEnabled = true  // funciones de Java que Android 6 no trae
+    }
+    // Avisa si se usa algo que el Android mínimo no tiene.
+    lint { checkOnly += "NewApi"; abortOnError = true }
 }
+
+dependencies { coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5") }
