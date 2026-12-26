@@ -295,7 +295,10 @@ try:
     raton(x + ancho - 130, y + 94, False)
     time.sleep(3)
     comprobar('completa=no' in preferencias(), "el botón de la esquina saca la pantalla completa")
+    pantalla = (ancho, alto)  # la de la pantalla completa
     x, y, ancho, alto = ventana()
+    comprobar(ancho <= pantalla[0] * 0.8 and alto <= pantalla[1] * 0.8, f"la ventana queda restaurada, no maximizada ({ancho}x{alto})")
+    comprobar(abs(x + ancho / 2 - pantalla[0] / 2) < 30 and abs(y + alto / 2 - pantalla[1] / 2) < 60, f"la ventana queda centrada ({x},{y})")
     agarre = (x + ancho // 2, y + 18)
     raton(*agarre)
     raton(*agarre, True)

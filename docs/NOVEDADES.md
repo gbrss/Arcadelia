@@ -1,9 +1,6 @@
-## Arcadelia 0.2.8: mover la ventana y salir de pantalla completa
+## Arcadelia 0.2.9: ventana centrada
 
-La ventana vuelve a moverse desde su barra, y aparece un botón para salir de pantalla completa al llevar el ratón a una esquina de arriba.
-
-- **La ventana se mueve:** arrastra la barra de título. El doble clic la sigue agrandando.
-- **Salir de pantalla completa:** lleva el ratón a la esquina de arriba, izquierda o derecha, y pulsa el botón. F11 y el botón R del joystick siguen igual.
+Al salir de pantalla completa, la ventana queda de tamaño mediano y al centro de la pantalla.
 
 **Instalar**
 

@@ -232,11 +232,7 @@ fun main(argumentos: Array<String>) {
         )
         LaunchedEffect(computador.completa) {
             if (computador.completa) estado.placement = WindowPlacement.Fullscreen
-            else if (estado.placement == WindowPlacement.Fullscreen) {
-                estado.placement = WindowPlacement.Floating
-                estado.size = normal
-                estado.position = WindowPosition(Alignment.Center)
-            }
+            else if (estado.placement == WindowPlacement.Fullscreen) estado.placement = WindowPlacement.Floating
         }
         fun cerrar() { consola.terminar(); exitApplication() }
         Window(
@@ -274,6 +270,13 @@ fun main(argumentos: Array<String>) {
                 mandos.alFrente = window.isFocused
                 // Al volver de una actualización se abre sola: que quede lista para el joystick.
                 window.toFront()
+            }
+            // Fuera de pantalla completa queda una ventana mediana y centrada. Se pone cuando el
+            // sistema ya terminó de restaurarla: si no, a veces quedaba del tamaño de la pantalla.
+            LaunchedEffect(computador.completa) {
+                if (computador.completa) return@LaunchedEffect
+                delay(250)
+                window.bounds = ventanaCentrada(window.graphicsConfiguration)
             }
             val maximizada = estado.placement == WindowPlacement.Maximized
             fun maximizar() {
@@ -326,6 +329,16 @@ fun main(argumentos: Array<String>) {
             }
         }
     }
+}
+
+/** Unos tres cuartos del espacio libre de esta pantalla, al centro. */
+private fun ventanaCentrada(g: GraphicsConfiguration): Rectangle {
+    val libre = areaLibre(g)
+    val ancho = (libre.width * 0.72).toInt().coerceIn(640, 1100)
+    val alto = (libre.height * 0.76).toInt().coerceIn(480, 720)
+    return Rectangle(
+        g.bounds.x + libre.x + (libre.width - ancho) / 2, g.bounds.y + libre.y + (libre.height - alto) / 2, ancho, alto,
+    )
 }
 
 /** La pantalla donde está la ventana, sin la barra de tareas. */
