@@ -72,7 +72,7 @@ private fun Lista(c: Consola, p: Plataforma, ancha: Boolean, modifier: Modifier)
     Column(modifier.verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.fillMaxWidth().height(if (ancha) 220.dp else 300.dp)) {
             Cielo(Modifier.fillMaxSize())
-            Column(Modifier.fillMaxWidth().statusBarsPadding().padding(top = 26.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.fillMaxWidth().statusBarsPadding().padding(top = if (ancha) 26.dp else 50.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Texto("ARCADELIA", 40.sp, titulo = true)
                 Texto(if (p.esPantalla) "Tu pantalla, tus teléfonos como control" else "Tu teléfono es la consola", 15.sp, Ambar)
             }
