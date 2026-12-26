@@ -1,4 +1,4 @@
-"""Juega en la app de computador con controles de Xbox simulados a nivel de sistema.
+"""Juega en la app de computador con controles de Xbox y PlayStation simulados a nivel de sistema.
 
 Uso: prueba_joystick.py PROGRAMA FOTOS
 La app no sabe que son simulados: en Linux los crea uinput y en Windows el controlador ViGEm.
@@ -12,7 +12,6 @@ programa, fotos = map(os.path.abspath, sys.argv[1:3])
 os.makedirs(fotos, exist_ok=True)
 sys.stdout.reconfigure(encoding="utf8", errors="replace")
 WINDOWS = os.name == "nt"
-B = vg.XUSB_BUTTON
 salida, fallos = [], []
 
 
@@ -67,15 +66,47 @@ def al_frente():
     comprobar(v != 0 and u.GetForegroundWindow() == v, "la ventana queda al frente")
 
 
+class Xbox:
+    def __init__(self):
+        self.m, b = vg.VX360Gamepad(), vg.XUSB_BUTTON
+        self.botones = {"sur": b.XUSB_GAMEPAD_A, "este": b.XUSB_GAMEPAD_B, "start": b.XUSB_GAMEPAD_START,
+                        "select": b.XUSB_GAMEPAD_BACK, "abajo": b.XUSB_GAMEPAD_DPAD_DOWN}
+        self.hacia_abajo = -1.0
+
+    def boton(self, cual, baja):
+        (self.m.press_button if baja else self.m.release_button)(self.botones[cual])
+
+
+class Play4:
+    def __init__(self):
+        self.m, b = vg.VDS4Gamepad(), vg.DS4_BUTTONS
+        self.botones = {"sur": b.DS4_BUTTON_CROSS, "este": b.DS4_BUTTON_CIRCLE, "start": b.DS4_BUTTON_OPTIONS,
+                        "select": b.DS4_BUTTON_SHARE}
+        self.hacia_abajo = 1.0
+
+    def boton(self, cual, baja):
+        d = vg.DS4_DPAD_DIRECTIONS
+        if cual == "abajo":
+            self.m.directional_pad(d.DS4_BUTTON_DPAD_SOUTH if baja else d.DS4_BUTTON_DPAD_NONE)
+        else:
+            (self.m.press_button if baja else self.m.release_button)(self.botones[cual])
+
+
 def pulsar(mando, *botones, espera=1.0):
-    for b in botones:
-        mando.press_button(b)
-    mando.update()
-    time.sleep(0.12)
-    for b in botones:
-        mando.release_button(b)
-    mando.update()
+    for baja in (True, False):
+        for b in botones:
+            mando.boton(b, baja)
+        mando.m.update()
+        time.sleep(0.12)
     time.sleep(espera)
+
+
+def palanca_abajo(mando):
+    for y in (mando.hacia_abajo, 0.0):
+        mando.m.left_joystick_float(0.0, y)
+        mando.m.update()
+        time.sleep(0.25)
+    time.sleep(0.6)
 
 
 app = subprocess.Popen([programa], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -88,17 +119,17 @@ try:
     al_frente()
     inicio = foto("01-inicio")
 
-    uno = vg.VX360Gamepad()
+    uno = Play4() if WINDOWS else Xbox()  # el Windows de las pruebas es Server, sin controlador de Xbox
     comprobar(esperar(lambda: " conectado" in texto()), "descubre el joystick al conectarlo")
     time.sleep(1)
     foto("02-conectado")
-    pulsar(uno, B.XUSB_GAMEPAD_A, espera=0.7)  # abajo: confirma
+    pulsar(uno, "sur", espera=0.7)  # abajo: confirma
     comprobar(esperar(lambda: "es el jugador 1" in texto(), 5), "al apretar es el jugador 1")
     time.sleep(3)
     juego = foto("03-juego")
     comprobar(distinta(inicio, juego), "abre un juego")
-    pulsar(uno, B.XUSB_GAMEPAD_START, espera=2)
-    pulsar(uno, B.XUSB_GAMEPAD_START, espera=2)
+    pulsar(uno, "start", espera=2)
+    pulsar(uno, "start", espera=2)
     jugando = foto("04-jugando")
     comprobar(distinta(juego, jugando), "Start mueve el juego")
 
@@ -107,26 +138,21 @@ try:
     time.sleep(3)
 
     antes = foto("05-antes-del-menu")
-    pulsar(uno, B.XUSB_GAMEPAD_START, B.XUSB_GAMEPAD_BACK)
+    pulsar(uno, "start", "select")
     menu = foto("06-menu")
     comprobar(distinta(antes, menu), "Start y Select juntos abren el menú")
-    uno.left_joystick_float(0, -1.0)  # abajo con la palanca
-    uno.update()
-    time.sleep(0.2)
-    uno.left_joystick_float(0, 0)
-    uno.update()
-    time.sleep(0.8)
+    palanca_abajo(uno)
     foto("07-menu-abajo")
-    pulsar(uno, B.XUSB_GAMEPAD_A)  # Guardar partida
+    pulsar(uno, "sur")  # Guardar partida
     foto("08-guardada")
     carpeta = os.path.join(os.environ["APPDATA"], "Arcadelia") if WINDOWS else os.path.expanduser("~/.arcadelia")
     comprobar(os.path.exists(os.path.join(carpeta, "partidas", "thwaite.estado")), "la palanca baja y A elige: guarda la partida")
 
-    dos = vg.VX360Gamepad()
+    dos = Play4()
     comprobar(esperar(lambda: texto().count(" conectado") == 2), "descubre un segundo joystick")
     c.cerrar()
     time.sleep(2)
-    pulsar(dos, B.XUSB_GAMEPAD_B)  # cierra el menú que se abrió al salir el teléfono
+    pulsar(dos, "este")  # cierra el menú que se abrió al salir el teléfono
     comprobar(esperar(lambda: "es el jugador 2" in texto(), 5), "toma el puesto que dejó el teléfono")
     foto("09-dos-joysticks")
 
@@ -137,8 +163,8 @@ try:
     time.sleep(1)
     comprobar(distinta(antes, foto("11-desconectado")), "queda en pausa")
     for _ in range(5):
-        pulsar(dos, B.XUSB_GAMEPAD_DPAD_DOWN, espera=0.3)
-    pulsar(dos, B.XUSB_GAMEPAD_A, espera=2)
+        pulsar(dos, "abajo", espera=0.3)
+    pulsar(dos, "sur", espera=2)
     foto("12-al-inicio")
     comprobar(app.poll() is None, "la app sigue abierta")
 except Exception:

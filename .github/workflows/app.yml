@@ -72,6 +72,8 @@ jobs:
       # SDL trae un proyecto de Android de ejemplo, con su propio Gradle, que aquí no se usa.
       - run: rm -rf terceros/sdl/android-project
       - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13" }
       - name: Compilar y probar el motor
         run: |
           set -o pipefail
