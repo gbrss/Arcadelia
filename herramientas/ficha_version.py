@@ -4,7 +4,9 @@ Uso: ficha_version.py VERSION NOVEDADES.md CARPETA   (la carpeta con los paquete
 """
 import hashlib, os, re, sys
 
-PAQUETES = {"Android": "Arcadelia-Android.apk", "Windows": "Arcadelia-Windows.zip", "Linux": "Arcadelia-Linux.tar.gz"}
+PAQUETES = {"Android": "Arcadelia-Android.apk", "Windows": "Arcadelia-Windows.zip", "Linux": "Arcadelia-Linux.tar.gz",
+            # Para quien la instaló: se actualiza con el mismo instalador.
+            "Windows-msi": "Arcadelia-Windows.msi", "Linux-deb": "Arcadelia-Linux.deb"}
 
 
 def escribir(version, novedades, carpeta):
@@ -35,5 +37,5 @@ def version_actual():
 if __name__ == "__main__":
     lineas = escribir(*sys.argv[1:4])
     print("\n".join(lineas))
-    if len(lineas) != 6:
+    if len(lineas) != 8:
         raise SystemExit("Falta algún paquete")

@@ -42,7 +42,8 @@ class OpcionMenu(val texto: String, val activa: Boolean = true, val accion: () -
 @Composable
 fun Partida(
     juego: Juego,
-    aspecto: Float,
+    /** Ancho dividido por alto de la imagen; null para llenar la pantalla. */
+    aspecto: Float?,
     conMandoFisico: Boolean,
     menu: Boolean,
     opciones: List<OpcionMenu>,
@@ -62,9 +63,11 @@ fun Partida(
         val vertical = alto > ancho
         // En vertical el juego va arriba; en horizontal, al centro y con los botones encima.
         val margenArriba = if (vertical) with(densidad) { 56.dp.toPx() } else 0f
-        val anchoImagen = if (vertical) ancho else minOf(ancho, alto * aspecto)
-        val altoImagen = if (vertical) minOf(ancho / aspecto, alto * .58f) else anchoImagen / aspecto
-        val medidaX = with(densidad) { minOf(anchoImagen, altoImagen * aspecto).toDp() }
+        // En vertical no hay nada que llenar: ahí abajo van los botones.
+        val forma = aspecto ?: if (vertical) Aspecto.CONSOLA.valor!! else ancho / alto
+        val anchoImagen = if (vertical) ancho else minOf(ancho, alto * forma)
+        val altoImagen = if (vertical) minOf(ancho / forma, alto * .58f) else anchoImagen / forma
+        val medidaX = with(densidad) { minOf(anchoImagen, altoImagen * forma).toDp() }
         val medidaY = with(densidad) { altoImagen.toDp() }
 
         if (vertical) Canvas(Modifier.fillMaxSize()) {

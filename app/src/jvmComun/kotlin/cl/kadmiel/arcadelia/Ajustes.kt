@@ -22,6 +22,7 @@ class Ajustes(private val p: Plataforma, private val mandos: MandosLocales, priv
     sealed class Pagina(val titulo: String) {
         object Principal : Pagina("Opciones")
         object Controles : Pagina("Controles")
+        object Graficos : Pagina("Gráficos")
         class Joystick(val id: Int, nombre: String) : Pagina(nombre)
         /** Los botones se iluminan y no mueven el menú. */
         class Probar(val id: Int) : Pagina("Prueba los botones")
@@ -49,6 +50,29 @@ class Ajustes(private val p: Plataforma, private val mandos: MandosLocales, priv
         private set
     var enSegundoPlano by mutableStateOf(p.preferencia("segundoPlano") == "si")
         private set
+
+    var graficos by mutableStateOf(leerGraficos())
+        private set
+
+    private fun leerGraficos() = cl.kadmiel.arcadelia.Graficos(
+        Calidad.entries.firstOrNull { it.name == p.preferencia("calidad") } ?: Calidad.ORIGINAL,
+        Efecto.entries.firstOrNull { it.name == p.preferencia("efecto") } ?: Efecto.NINGUNO,
+        Aspecto.entries.firstOrNull { it.name == p.preferencia("aspecto") } ?: Aspecto.CONSOLA,
+        p.preferencia("exacto") == "si",
+    )
+
+    private fun cambiar(g: cl.kadmiel.arcadelia.Graficos) {
+        graficos = g
+        p.recordar("calidad", g.calidad.name)
+        p.recordar("efecto", g.efecto.name)
+        p.recordar("aspecto", g.aspecto.name)
+        recordar("exacto", g.exacto)
+    }
+
+    private fun <T> siguiente(lista: List<T>, actual: T) = lista[(lista.indexOf(actual) + 1) % lista.size]
+
+    /** Los botones que aquí tienen sentido: sin ventana no hay pantalla completa que poner o sacar. */
+    private val destinos get() = Destino.entries.filter { p.tieneVentana || it != Destino.PANTALLA }
 
     private fun siNo(b: Boolean) = if (b) "Sí" else "No"
     private fun recordar(clave: String, b: Boolean) = p.recordar(clave, if (b) "si" else "no")
@@ -78,6 +102,7 @@ class Ajustes(private val p: Plataforma, private val mandos: MandosLocales, priv
             is Pagina.Principal -> buildList {
                 val n = mandos.todos().size
                 add(Fila("Controles", if (n == 0) "Sin joystick" else if (n == 1) "1 joystick" else "$n joysticks", true) { entrar(Pagina.Controles) })
+                add(Fila("Gráficos", graficos.calidad.nombre, true) { entrar(Pagina.Graficos) })
                 p.enPantallaCompleta?.let { add(Fila("Pantalla completa", siNo(it)) { p.pantallaCompleta() }) }
                 if (p.puedeSerControl) add(Fila("Vibración", siNo(c.vibracion)) { c.alternarVibracion() })
                 add(Fila("Ayuda para conectar teléfonos", entra = true) { entrar(Pagina.Ayuda) })
@@ -86,6 +111,15 @@ class Ajustes(private val p: Plataforma, private val mandos: MandosLocales, priv
                     if (nueva != null) add(Fila("Actualizar a la versión ${nueva.version}", "Tienes la ${p.version}", true) { verVersion() })
                     else add(Fila("Buscar actualizaciones", if (c.novedad.buscando) "Buscando…" else "Versión ${p.version}") { c.novedad.buscarOMostrar() })
                 }
+                add(Fila("Volver") { volver() })
+            }
+            is Pagina.Graficos -> buildList {
+                val g = graficos
+                add(Fila("Calidad", g.calidad.nombre) { cambiar(g.copy(calidad = siguiente(Calidad.entries, g.calidad))) })
+                add(Fila("Efecto de pantalla", g.efecto.nombre) { cambiar(g.copy(efecto = siguiente(Efecto.entries, g.efecto))) })
+                add(Fila("Relación de aspecto", g.aspecto.nombre) { cambiar(g.copy(aspecto = siguiente(Aspecto.entries, g.aspecto))) })
+                add(Fila("Resolución", if (g.exacto) "Píxeles exactos" else "Ajustada a la pantalla") { cambiar(g.copy(exacto = !g.exacto)) })
+                p.enPantallaCompleta?.let { add(Fila("Pantalla completa", siNo(it)) { p.pantallaCompleta() }) }
                 add(Fila("Volver") { volver() })
             }
             // La primera es el botón de la tarjeta, que se dibuja aparte.
@@ -113,11 +147,11 @@ class Ajustes(private val p: Plataforma, private val mandos: MandosLocales, priv
                     }
                     add(Fila("Jugador", situacion(m)) { mandos.rotarPuesto(m.id); c.puestosCambiaron(); pulso++ })
                     add(Fila("Probar los botones", entra = true) { entrar(Pagina.Probar(m.id)) })
-                    add(Fila("Asignar todos los botones", entra = true) { asignar(m, Destino.entries, Asignacion(palanca = m.asignacion.palanca)) })
+                    add(Fila("Asignar todos los botones", entra = true) { asignar(m, destinos, Asignacion(palanca = m.asignacion.palanca)) })
                     add(Fila("Palanca analógica", if (m.asignacion.palanca) "Mueve como la cruz" else "Desactivada") {
                         guardar(m.modelo, m.asignacion.copy(palanca = !m.asignacion.palanca))
                     })
-                    Destino.entries.forEach { d ->
+                    destinos.forEach { d ->
                         add(Fila(d.nombre, m.asignacion.codigos[d]?.let(p::nombreEntrada) ?: "Automático") { asignar(m, listOf(d), m.asignacion) })
                     }
                     if (m.asignacion != Asignacion()) add(Fila("Volver a lo automático") { guardar(m.modelo, Asignacion()) })

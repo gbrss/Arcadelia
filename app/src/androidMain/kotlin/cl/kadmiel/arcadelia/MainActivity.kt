@@ -31,7 +31,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -48,7 +47,7 @@ class MainActivity : ComponentActivity(), Plataforma {
     private val mandos = MandosFisicos { m -> consola.apretado(m.id, m.botones, m.crudo, m.nombre, m.modelo, m.juega) }
 
     // La NES dibuja 256 x 240; las 8 líneas de arriba y de abajo quedaban fuera de la pantalla.
-    private val mapa = Bitmap.createBitmap(256, 240, Bitmap.Config.ARGB_8888)
+    private var mapa = Bitmap.createBitmap(256, 240, Bitmap.Config.ARGB_8888)
     private var candado: WifiManager.MulticastLock? = null
 
     override val motor: Motor get() = MotorNativo
@@ -202,18 +201,19 @@ class MainActivity : ComponentActivity(), Plataforma {
 
     /** El juego: se redibuja en cada refresco de la pantalla en que haya un cuadro nuevo. */
     @Composable
-    override fun Imagen(modifier: Modifier) {
+    override fun Imagen(modifier: Modifier, graficos: Graficos) {
         var cuadro by remember { mutableIntStateOf(0) }
-        val imagen = remember { mapa.asImageBitmap() }
-        LaunchedEffect(Unit) {
-            while (true) withFrameNanos { if (MotorNativo.imagen(mapa)) cuadro++ }
+        val factor = graficos.calidad.factor
+        val imagen = remember(factor) {
+            if (mapa.width != 256 * factor) mapa = Bitmap.createBitmap(256 * factor, 240 * factor, Bitmap.Config.ARGB_8888)
+            mapa.asImageBitmap()
+        }
+        LaunchedEffect(factor) {
+            while (true) withFrameNanos { if (MotorNativo.imagen(mapa, factor)) cuadro++ }
         }
         Canvas(modifier) {
             cuadro  // leerlo aquí hace que solo se redibuje esta capa
-            drawImage(
-                imagen, IntOffset(0, 8), IntSize(256, 224), IntOffset.Zero,
-                IntSize(size.width.toInt(), size.height.toInt()), filterQuality = FilterQuality.None,
-            )
+            dibujarCuadro(imagen, graficos, IntOffset(0, 8 * factor), IntSize(256 * factor, 224 * factor))
         }
     }
 }

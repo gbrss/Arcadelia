@@ -27,8 +27,8 @@ La pantalla es la que tengas a mano. El control es tu teléfono o tu joystick.
 | Equipo | Descarga |
 | --- | --- |
 | 📱 Android y Android TV | **[⬇ Arcadelia-Android.apk](https://github.com/gbrss/Arcadelia/releases/latest/download/Arcadelia-Android.apk)** · Android 6 o superior |
-| 🪟 Windows 10 u 11 | **[⬇ Arcadelia-Windows.zip](https://github.com/gbrss/Arcadelia/releases/latest/download/Arcadelia-Windows.zip)** · descomprime y abre `Arcadelia.exe` |
-| 🐧 Linux | **[⬇ Arcadelia-Linux.tar.gz](https://github.com/gbrss/Arcadelia/releases/latest/download/Arcadelia-Linux.tar.gz)** · ejecuta `Arcadelia/bin/Arcadelia` · Ubuntu 22.04, Debian 12, Mint 21 o posterior |
+| 🪟 Windows 10 u 11 | **[⬇ Instalador (.msi)](https://github.com/gbrss/Arcadelia/releases/latest/download/Arcadelia-Windows.msi)** · [sin instalar (.zip)](https://github.com/gbrss/Arcadelia/releases/latest/download/Arcadelia-Windows.zip) |
+| 🐧 Linux | **[⬇ Paquete .deb](https://github.com/gbrss/Arcadelia/releases/latest/download/Arcadelia-Linux.deb)** para Debian, Ubuntu y Mint · [sin instalar (.tar.gz)](https://github.com/gbrss/Arcadelia/releases/latest/download/Arcadelia-Linux.tar.gz) · Ubuntu 22.04, Debian 12, Mint 21 o posterior |
 
 Se descarga una sola vez: desde la versión 0.2.1, **las siguientes llegan dentro de la app**.
 
@@ -52,6 +52,8 @@ Es la misma app en todas partes. En un TV o PC se abre como pantalla. En un tel�
 | --- | --- |
 | 📱 **El teléfono es una consola** | En vertical, el juego va arriba y los botones abajo. En horizontal, el juego ocupa la pantalla y los botones quedan encima |
 | 🕹️ **Joystick USB o Bluetooth** | En Android, Windows y Linux: Xbox, PlayStation, Nintendo y muchos genéricos, sin configurar. Directo a la pantalla, o conectado al teléfono, que reenvía los botones. Al conectarlo, los botones táctiles se ocultan |
+| 🖼️ **Gráficos a tu medida** | Alta definición, efectos de televisor o de consola portátil, relación de aspecto y píxeles exactos |
+| 🖥️ **Pantalla completa** | En el PC abre así; con F11 o el botón R del joystick vuelves a la ventana |
 | 🎛️ **Botones a tu gusto** | Prueba el joystick en vivo y asigna cada botón. Se recuerda para cada modelo |
 | 🔗 **Conexión simple** | La app encuentra la pantalla en tu Wi-Fi, o escaneas un código QR |
 | 🌍 **Control web** | Para invitados y iPhone, sin instalar nada |

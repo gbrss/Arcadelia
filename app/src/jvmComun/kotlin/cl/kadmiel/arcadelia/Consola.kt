@@ -220,10 +220,14 @@ class Consola(private val p: Plataforma) {
         val menuAntes = id in conMenu
         val pide = mandos.pideMenu(id)
         if (pide) conMenu.add(id) else conMenu.remove(id)
+        val pantallaAntes = id in conPantalla
+        val pantalla = p.tieneVentana && mandos.pidePantalla(id)
+        if (pantalla) conPantalla.add(id) else conPantalla.remove(id)
         if (ajustes.captura) ajustes.recibir(id)
         else {
             if (ajustes.abierto) ajustes.pulso++
             if (pide && !menuAntes) alternarMenu()
+            if (pantalla && !pantallaAntes) p.pantallaCompleta()
         }
         entradas()
     }
@@ -231,6 +235,7 @@ class Consola(private val p: Plataforma) {
     fun desconectado(id: Int) {
         val nombre = mandos.mando(id)?.nombre ?: return
         conMenu.remove(id)
+        conPantalla.remove(id)
         if (mandos.olvidar(id)) {
             puestosCambiaron()
             aviso = "$nombre se desconectó"
@@ -248,10 +253,12 @@ class Consola(private val p: Plataforma) {
     fun soltarJoysticks() {
         mandos.soltarTodo()
         conMenu.clear()
+        conPantalla.clear()
         entradas()
     }
 
     private val conMenu = mutableSetOf<Int>()
+    private val conPantalla = mutableSetOf<Int>()
 
     fun puestosCambiaron() {
         joysticks = mandos.jugadores()

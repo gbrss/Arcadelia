@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <cstring>
 
+#include "arcadelia/ampliar.h"
 #include "arcadelia/sesion.h"
 
 using namespace arcadelia;
@@ -37,32 +38,57 @@ JNI(void, reiniciar)(JNIEnv*, jobject) { sesion.reiniciar(); }
 JNI(jboolean, guardar)(JNIEnv* env, jobject, jstring archivo) { return sesion.guardar(texto(env, archivo)); }
 JNI(jboolean, cargar)(JNIEnv* env, jobject, jstring archivo) { return sesion.cargar(texto(env, archivo)); }
 
+// Toma el último cuadro, ampliado si se pide más definición. Devuelve null si no hay uno nuevo.
+namespace {
+int factorPuesto = 1;
+std::vector<uint8_t> ampliado;
+
+const uint8_t* nuevoCuadro(int factor, int& ancho, int& alto) {
+    factor = factor < 1 ? 1 : factor > 3 ? 3 : factor;
+    if (factor != factorPuesto) { factorPuesto = factor; serie = 0; }  // en pausa también se redibuja
+    if (!sesion.imagen(cuadro, serie)) return nullptr;
+    ancho = std::min<int>(cuadro.ancho, 256);
+    alto = std::min<int>(cuadro.alto, 240);
+    const uint8_t* datos = cuadro.rgba.data();
+    if (ancho != int(cuadro.ancho)) return nullptr;  // la NES no pasa de 256
+    if (factor > 1) {
+        arcadelia::ampliar(datos, ancho, alto, factor, ampliado);
+        datos = ampliado.data();
+        ancho *= factor;
+        alto *= factor;
+    }
+    return datos;
+}
+}  // namespace
+
 #ifdef __ANDROID__
 // Copia el último cuadro en el mapa de bits (RGBA_8888). Devuelve false si no hay uno nuevo.
-JNI(jboolean, imagen)(JNIEnv* env, jobject, jobject mapa) {
-    if (!sesion.imagen(cuadro, serie)) return false;
+JNI(jboolean, imagen)(JNIEnv* env, jobject, jobject mapa, jint factor) {
+    int ancho = 0, alto = 0;
+    const uint8_t* datos = nuevoCuadro(factor, ancho, alto);
+    if (!datos) return false;
     AndroidBitmapInfo info{};
     void* pixeles = nullptr;
     if (AndroidBitmap_getInfo(env, mapa, &info) != 0 || info.format != ANDROID_BITMAP_FORMAT_RGBA_8888) return false;
     if (AndroidBitmap_lockPixels(env, mapa, &pixeles) != 0) return false;
-    const int alto = std::min<int>(cuadro.alto, info.height);
-    const size_t fila = 4u * std::min<int>(cuadro.ancho, info.width);
-    for (int y = 0; y < alto; ++y)
-        std::memcpy(static_cast<uint8_t*>(pixeles) + y * info.stride, cuadro.rgba.data() + size_t(y) * cuadro.ancho * 4, fila);
+    const int filas = std::min<int>(alto, info.height);
+    const size_t fila = 4u * std::min<int>(ancho, info.width);
+    for (int y = 0; y < filas; ++y)
+        std::memcpy(static_cast<uint8_t*>(pixeles) + y * info.stride, datos + size_t(y) * ancho * 4, fila);
     AndroidBitmap_unlockPixels(env, mapa);
     return true;
 }
 #else
 
-// En el computador el cuadro se copia en un arreglo de bytes RGBA de 256 x 240.
-JNI(jboolean, imagen)(JNIEnv* env, jobject, jbyteArray destino) {
-    if (!sesion.imagen(cuadro, serie)) return false;
+// En el computador el cuadro se copia en un arreglo de bytes RGBA de (256 x factor) x (240 x factor).
+JNI(jboolean, imagen)(JNIEnv* env, jobject, jbyteArray destino, jint factor) {
+    int ancho = 0, alto = 0;
+    const uint8_t* datos = nuevoCuadro(factor, ancho, alto);
+    if (!datos) return false;
     const jsize cabe = env->GetArrayLength(destino);
-    const int alto = std::min<int>(cuadro.alto, 240);
-    const int fila = 4 * std::min<int>(cuadro.ancho, 256);
-    for (int y = 0; y < alto && (y + 1) * 1024 <= cabe; ++y)
-        env->SetByteArrayRegion(destino, y * 1024, fila,
-                                reinterpret_cast<const jbyte*>(cuadro.rgba.data() + size_t(y) * cuadro.ancho * 4));
+    const int paso = 1024 * factorPuesto;
+    for (int y = 0; y < alto && (y + 1) * paso <= cabe; ++y)
+        env->SetByteArrayRegion(destino, y * paso, ancho * 4, reinterpret_cast<const jbyte*>(datos + size_t(y) * ancho * 4));
     return true;
 }
 #endif

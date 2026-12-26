@@ -1,6 +1,22 @@
 package cl.kadmiel.arcadelia
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.window.WindowDraggableArea
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.onPointerEvent
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.window.WindowPosition
+import java.awt.GraphicsConfiguration
+import java.awt.Rectangle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -10,7 +26,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.asComposeImageBitmap
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -56,7 +71,7 @@ object MotorNativo : Motor {
     external override fun reiniciar()
     external override fun guardar(archivo: String): Boolean
     external override fun cargar(archivo: String): Boolean
-    external fun imagen(destino: ByteArray): Boolean
+    external fun imagen(destino: ByteArray, factor: Int): Boolean
 }
 
 /** Las partidas y preferencias, fuera de la carpeta del programa. */
@@ -66,10 +81,12 @@ internal val base = File(
 ).apply { mkdirs() }
 
 class Computador : Plataforma {
-    var completa by mutableStateOf(false)
-
     private val archivo = File(base, "preferencias")
     private val preferencias = Properties().apply { if (archivo.exists()) archivo.inputStream().use(::load) }
+
+    /** Arranca en pantalla completa, y recuerda si la persona prefirió la ventana. */
+    var completa by mutableStateOf(preferencias.getProperty("completa") != "no")
+        private set
 
     override val motor: Motor get() = MotorNativo
     override val carpeta = File(base, "partidas").apply { mkdirs() }
@@ -92,7 +109,10 @@ class Computador : Plataforma {
     override fun enPrincipal(accion: () -> Unit) = SwingUtilities.invokeLater(accion)
     override fun vibrar() {}
     override fun inmersivo(activo: Boolean) {}
-    override fun pantallaCompleta() { completa = !completa }
+    override fun pantallaCompleta() {
+        completa = !completa
+        recordar("completa", if (completa) "si" else "no")
+    }
     override val enPantallaCompleta get() = completa
     override val tieneVentana = true
     override fun nombreEntrada(codigo: Int) = nombreEntradaPC(codigo)
@@ -105,9 +125,11 @@ class Computador : Plataforma {
 
     override val version: String = System.getProperty("arcadelia.version").orEmpty()
     override val fuente: String = System.getProperty("arcadelia.fuente").orEmpty()
-    override val sistema = if (System.getProperty("os.name").startsWith("Windows")) "Windows" else "Linux"
+    override val sistema = (if (System.getProperty("os.name").startsWith("Windows")) "Windows" else "Linux") +
+        (if (Instalacion.tipo.isEmpty()) "" else "-" + Instalacion.tipo)
     override val carpetaVersion = File(base, "version")
-    override val ayudaInstalar get() = "Descarga lista. Arcadelia se cerrará unos segundos y volverá a abrirse."
+    override val ayudaInstalar get() = "Descarga lista. Arcadelia se cerrará unos segundos y volverá a abrirse." +
+        (if (Instalacion.tipo == "deb") " El sistema te pedirá tu clave." else "")
     private val raiz: File? = System.getProperty("compose.application.resources.dir")?.let { Relevo.raiz(File(it)) }
 
     override fun resultadoAnterior(): String? {
@@ -116,6 +138,7 @@ class Computador : Plataforma {
     }
 
     override fun comprobarQueSePuede() {
+        if (Instalacion.tipo.isNotEmpty()) return  // lo hace el instalador
         if (raiz == null || !Relevo.sePuedeEscribir(raiz)) {
             throw FalloVersion("Arcadelia no puede escribir en su carpeta. Muévela a otra, como Documentos, e inténtalo otra vez")
         }
@@ -123,6 +146,10 @@ class Computador : Plataforma {
 
     /** Abre la versión nueva para que tome el lugar de esta. Ver [Relevo]. */
     override fun instalar(paquete: File) {
+        if (Instalacion.tipo.isNotEmpty()) {
+            Instalacion.instalar(paquete, carpetaVersion, File(carpetaVersion, Relevo.FALLO))
+            return cerrarPorActualizacion()
+        }
         val aqui = raiz ?: throw FalloVersion("No se encontró la carpeta de Arcadelia")
         val nueva = Relevo.desempacar(paquete, File(carpetaVersion, "nueva"))
         val listo = File(carpetaVersion, Relevo.LISTO).apply { delete() }
@@ -133,6 +160,10 @@ class Computador : Plataforma {
         if (!Relevo.esperarListo(Relevo.abrir(Relevo.lanzador(nueva), "--relevo"), listo, 90)) {
             throw FalloVersion("La versión nueva no se pudo abrir en este equipo. Sigues con la actual")
         }
+        cerrarPorActualizacion()
+    }
+
+    private fun cerrarPorActualizacion() {
         enPrincipal { alCerrar(); exitProcess(0) }
         Thread.sleep(10_000)  // la app se está cerrando
     }
@@ -141,24 +172,22 @@ class Computador : Plataforma {
     var alCerrar: () -> Unit = {}
 
     @Composable
-    override fun Imagen(modifier: Modifier) {
+    override fun Imagen(modifier: Modifier, graficos: Graficos) {
         var cuadro by remember { mutableIntStateOf(0) }
-        val pixeles = remember { ByteArray(256 * 240 * 4) }
-        val mapa = remember {
-            Bitmap().apply { allocPixels(ImageInfo(256, 240, ColorType.RGBA_8888, ColorAlphaType.OPAQUE)) }
+        val factor = graficos.calidad.factor
+        val pixeles = remember(factor) { ByteArray(256 * factor * 240 * factor * 4) }
+        val mapa = remember(factor) {
+            Bitmap().apply { allocPixels(ImageInfo(256 * factor, 240 * factor, ColorType.RGBA_8888, ColorAlphaType.OPAQUE)) }
         }
-        val imagen = remember { mapa.asComposeImageBitmap() }
-        LaunchedEffect(Unit) {
+        val imagen = remember(mapa) { mapa.asComposeImageBitmap() }
+        LaunchedEffect(factor) {
             while (true) withFrameNanos {
-                if (MotorNativo.imagen(pixeles)) { mapa.installPixels(pixeles); cuadro++ }
+                if (MotorNativo.imagen(pixeles, factor)) { mapa.installPixels(pixeles); cuadro++ }
             }
         }
         Canvas(modifier) {
             cuadro
-            drawImage(
-                imagen, IntOffset(0, 8), IntSize(256, 224), IntOffset.Zero,
-                IntSize(size.width.toInt(), size.height.toInt()), filterQuality = FilterQuality.None,
-            )
+            dibujarCuadro(imagen, graficos, IntOffset(0, 8 * factor), IntSize(256 * factor, 224 * factor))
         }
     }
 }
@@ -181,6 +210,7 @@ private fun boton(k: Key) = when (k) {
     else -> 0
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 fun main(argumentos: Array<String>) {
     if (argumentos.firstOrNull() == "--relevo") return relevo()
     val computador = Computador()
@@ -189,15 +219,32 @@ fun main(argumentos: Array<String>) {
     val mandos = MandosPC(consola).apply { iniciar() }
     computador.joysticks = { mandos.diagnostico }
     var teclado = 0
+    // La primera vez hay que contar cómo se sale de la pantalla completa.
+    if (computador.preferencia("completa") == null) {
+        consola.aviso = "Para salir de pantalla completa: F11, el botón R del joystick o el ratón arriba"
+    }
     application {
-        val estado = rememberWindowState(width = 1180.dp, height = 760.dp)
+        val pantalla = remember { Toolkit.getDefaultToolkit().screenSize }
+        val normal = remember { DpSize(minOf(1180, pantalla.width * 9 / 10).dp, minOf(760, pantalla.height * 9 / 10).dp) }
+        val estado = rememberWindowState(
+            placement = if (computador.completa) WindowPlacement.Fullscreen else WindowPlacement.Floating,
+            position = WindowPosition(Alignment.Center), size = normal,
+        )
         LaunchedEffect(computador.completa) {
-            estado.placement = if (computador.completa) WindowPlacement.Fullscreen else WindowPlacement.Floating
+            if (computador.completa) estado.placement = WindowPlacement.Fullscreen
+            else if (estado.placement == WindowPlacement.Fullscreen) {
+                estado.placement = WindowPlacement.Floating
+                estado.size = normal
+                estado.position = WindowPosition(Alignment.Center)
+            }
         }
+        fun cerrar() { consola.terminar(); exitApplication() }
         Window(
-            onCloseRequest = { consola.terminar(); exitApplication() },
+            onCloseRequest = ::cerrar,
             title = "Arcadelia",
             state = estado,
+            // La barra de título la dibuja Arcadelia; los bordes siguen sirviendo para agrandar.
+            undecorated = true,
             onPreviewKeyEvent = { e ->
                 val baja = e.type == KeyEventType.KeyDown
                 val b = boton(e.key)
@@ -215,6 +262,7 @@ fun main(argumentos: Array<String>) {
         ) {
             LaunchedEffect(Unit) {
                 window.iconImages = iconos()
+                window.minimumSize = java.awt.Dimension(640, 480)
                 window.addWindowFocusListener(object : WindowFocusListener {
                     override fun windowGainedFocus(e: WindowEvent) { mandos.alFrente = true }
                     override fun windowLostFocus(e: WindowEvent) {
@@ -227,7 +275,39 @@ fun main(argumentos: Array<String>) {
                 // Al volver de una actualización se abre sola: que quede lista para el joystick.
                 window.toFront()
             }
-            Aplicacion(consola, computador)
+            val maximizada = estado.placement == WindowPlacement.Maximized
+            fun maximizar() {
+                if (computador.completa) return
+                // Sin barra del sistema, al maximizar taparía la barra de tareas.
+                if (!maximizada) window.maximizedBounds = areaLibre(window.graphicsConfiguration)
+                estado.placement = if (maximizada) WindowPlacement.Floating else WindowPlacement.Maximized
+            }
+            val barra: @Composable () -> Unit = {
+                BarraTitulo(computador.completa, maximizada, { estado.isMinimized = true }, computador::pantallaCompleta, ::maximizar, ::cerrar)
+            }
+            var arriba by remember { mutableStateOf(false) }
+            val densidad = LocalDensity.current
+            Column(Modifier.fillMaxSize()) {
+                if (!computador.completa) WindowDraggableArea { barra() }
+                Box(
+                    Modifier.weight(1f).fillMaxWidth().onPointerEvent(PointerEventType.Move) { e ->
+                        val y = e.changes.first().position.y
+                        with(densidad) { if (y < 6.dp.toPx()) arriba = true else if (y > ALTO_BARRA.toPx()) arriba = false }
+                    },
+                ) {
+                    Aplicacion(consola, computador)
+                    androidx.compose.animation.AnimatedVisibility(
+                        computador.completa && arriba, enter = slideInVertically { -it }, exit = slideOutVertically { -it },
+                    ) { barra() }
+                }
+            }
         }
     }
+}
+
+/** La pantalla donde está la ventana, sin la barra de tareas. */
+private fun areaLibre(g: GraphicsConfiguration): Rectangle {
+    val total = g.bounds
+    val m = Toolkit.getDefaultToolkit().getScreenInsets(g)
+    return Rectangle(m.left, m.top, total.width - m.left - m.right, total.height - m.top - m.bottom)
 }

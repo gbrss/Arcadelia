@@ -134,13 +134,42 @@ jobs:
           cd app/build/compose/binaries/main/app
           if [ "$RUNNER_OS" = Windows ]; then 7z a -bso0 "$GITHUB_WORKSPACE/salida/Arcadelia-Windows.zip" Arcadelia
           else tar czf "$GITHUB_WORKSPACE/salida/Arcadelia-Linux.tar.gz" Arcadelia; fi
+      # Además, el instalador de cada sistema.
+      - name: Armar el instalador
+        run: |
+          set -o pipefail
+          if [ "$RUNNER_OS" = Windows ]; then tarea=packageMsi ext=msi nombre=Arcadelia-Windows.msi
+          else tarea=packageDeb ext=deb nombre=Arcadelia-Linux.deb; fi
+          ./gradlew :app:$tarea --stacktrace 2>&1 | tee -a compilacion-pc.txt
+          cp app/build/compose/binaries/main/$ext/*.$ext "salida/$nombre"
       - name: Actualizarse desde una versión antigua
         timeout-minutes: 15
         run: |
           pip install --quiet pillow psutil
           orden="python"
           if [ "$RUNNER_OS" = Linux ]; then orden='xvfb-run -a -s "-screen 0 1280x800x24" python3'; fi
-          eval $orden herramientas/prueba_actualizar_pc.py app/build/compose/binaries/main/app/Arcadelia salida/* fotos 2>&1 | tee -a compilacion-pc.txt
+          eval $orden herramientas/prueba_actualizar_pc.py app/build/compose/binaries/main/app/Arcadelia salida/Arcadelia-$( [ "$RUNNER_OS" = Windows ] && echo Windows.zip || echo Linux.tar.gz ) fotos 2>&1 | tee -a compilacion-pc.txt
+          exit ${PIPESTATUS[0]}
+      - name: Instalar y actualizarse con el instalador
+        timeout-minutes: 20
+        run: |
+          set -o pipefail
+          rm -rf "${APPDATA:-/nada}/Arcadelia" "$HOME/.arcadelia"
+          if [ "$RUNNER_OS" = Windows ]; then tarea=packageMsi ext=msi; else tarea=packageDeb ext=deb; fi
+          # El mismo instalador, armado como si fuera una versión antigua.
+          rm -rf app/build/compose/binaries
+          ./gradlew :app:$tarea -Parcadelia.version=0.0.9 -Parcadelia.fuente=http://127.0.0.1:8765 2>&1 | tee -a compilacion-pc.txt
+          mkdir viejo && cp app/build/compose/binaries/main/$ext/*.$ext viejo/
+          if [ "$RUNNER_OS" = Linux ]; then
+            # Sin escritorio no hay ventana para la clave: en la prueba se permite sin ella.
+            sudo apt-get install -y -qq policykit-1 > /dev/null
+            sudo mkdir -p /etc/polkit-1/localauthority/50-local.d /usr/share/desktop-directories
+            printf '[prueba]\nIdentity=unix-user:%s\nAction=org.freedesktop.policykit.exec\nResultAny=yes\n' "$USER" |
+              sudo tee /etc/polkit-1/localauthority/50-local.d/prueba.pkla > /dev/null
+            xvfb-run -a -s "-screen 0 1280x800x24" python3 herramientas/prueba_instalador.py viejo/*.deb salida/Arcadelia-Linux.deb fotos 2>&1 | tee -a compilacion-pc.txt
+          else
+            python herramientas/prueba_instalador.py viejo/*.msi salida/Arcadelia-Windows.msi fotos 2>&1 | tee -a compilacion-pc.txt
+          fi
           exit ${PIPESTATUS[0]}
       - uses: actions/upload-artifact@v4
         with: { name: "pc-${{ matrix.sistema }}", path: salida/* }

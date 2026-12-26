@@ -60,6 +60,7 @@ fun NovedadTarjeta(n: Novedad, p: Plataforma, elegido: Boolean) {
             .background(Brush.linearGradient(listOf(NocheClara, lerp(NocheClara, Coral, .28f))))
             .border(2.dp, Brush.linearGradient(listOf(lerp(Coral, Ambar, brillo), lerp(Ambar, Coral, brillo))), forma).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             Canvas(Modifier.size(54.dp)) {
@@ -71,13 +72,13 @@ fun NovedadTarjeta(n: Novedad, p: Plataforma, elegido: Boolean) {
                 if (nueva.resumen.isNotEmpty()) Texto(nueva.resumen, 14.sp, Crema.copy(alpha = .8f))
             }
         }
-        n.fallo?.let { Texto(it, 14.sp, Ambar) }
+        n.fallo?.let { Texto(it, 14.sp, Ambar, centrado = true) }
         if (n.paso == Novedad.Paso.BAJANDO) {
             Texto("Descargando ${(n.avance * 100).toInt()} % de ${megas(nueva.bytes)}", 14.sp, Cian)
             BarraPixeles(n.avance, Modifier.fillMaxWidth().height(22.dp))
         } else {
             if (n.paso == Novedad.Paso.LISTA && n.fallo == null) Texto(
-                p.ayudaInstalar, 14.sp, Crema.copy(alpha = .8f),
+                p.ayudaInstalar, 14.sp, Crema.copy(alpha = .8f), centrado = true,
             )
             BotonArcade(
                 when {

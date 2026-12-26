@@ -46,6 +46,16 @@ try:
     comprobar(c.respuesta[:2] == ["OK", "1"], f"el control entra ({c.respuesta})")
     time.sleep(3)
     foto("02-jugador-dentro")
+    # Gráficos: la mayor calidad que pasa por el motor y el efecto de televisor.
+    for b in (16, 256, 32, 256, 256, 256, 32, 256, 256):
+        c.pulsar(b)
+        time.sleep(0.8)
+    foto("02b-graficos")
+    preferencias = open(os.path.expanduser("~/.arcadelia/preferencias"), encoding="utf8", errors="replace").read()
+    comprobar("calidad=ALTA" in preferencias and "efecto=TUBO" in preferencias, "guarda lo elegido en Gráficos")
+    for b in (1, 1, 32):  # atrás, atrás y de vuelta al primer juego
+        c.pulsar(b)
+        time.sleep(0.8)
     c.pulsar(256)  # A: abre el primer juego
     time.sleep(4)
     juego = foto("03-juego")

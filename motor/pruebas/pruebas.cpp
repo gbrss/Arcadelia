@@ -3,10 +3,12 @@
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <filesystem>
 #include <set>
 #include <thread>
 
+#include "arcadelia/ampliar.h"
 #include "arcadelia/nucleo.h"
 #include "arcadelia/sesion.h"
 #include "libretro.h"
@@ -109,6 +111,28 @@ int main(int argc, char** argv) {
         avanzar(n, 60, 0, bit(RETRO_DEVICE_ID_JOYPAD_LEFT));
         COMPROBAR(n.imagen().rgba != quieto);  // el mando 2 mueve su mira
         if (!fotos.empty()) foto(n.imagen(), fotos + "/jugador2.ppm");
+    }
+
+    std::puts("más definición");
+    {
+        // Una diagonal de 2x2: al ampliar, el escalón se redondea sin inventar colores.
+        const uint32_t n = 0xff000000u, b = 0xffffffffu;
+        const uint32_t origen[] = {n, b, b,  b, n, b,  b, b, n};
+        for (int factor : {2, 3}) {
+            std::vector<uint8_t> d;
+            ampliar(reinterpret_cast<const uint8_t*>(origen), 3, 3, factor, d);
+            COMPROBAR(d.size() == size_t(9 * factor * factor * 4));
+            std::set<uint32_t> usados;
+            size_t negros = 0;
+            for (size_t p = 0; p < d.size(); p += 4) {
+                uint32_t c;
+                std::memcpy(&c, &d[p], 4);
+                usados.insert(c);
+                negros += c == n;
+            }
+            COMPROBAR(usados.size() == 2);
+            COMPROBAR(negros != size_t(3 * factor * factor));  // no es solo repetir píxeles
+        }
     }
 
     std::puts("sesión en vivo");

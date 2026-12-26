@@ -70,5 +70,5 @@ interface Plataforma {
     fun instalar(paquete: File)
 
     @Composable
-    fun Imagen(modifier: Modifier)
+    fun Imagen(modifier: Modifier, graficos: Graficos)
 }

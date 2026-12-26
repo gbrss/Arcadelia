@@ -13,6 +13,8 @@ object Fisico {
     /** La palanca, en el mismo orden que la cruz y [PASO] bits más arriba. Va aparte para que asignar una no apague la otra. */
     const val PALANCA = 0xf shl 22
     const val PASO = 18
+    /** Pone y saca la pantalla completa, donde hay ventana. */
+    const val PANTALLA = 1 shl 26
     const val CRUZ = Boton.ARRIBA or Boton.ABAJO or Boton.IZQUIERDA or Boton.DERECHA
 }
 
@@ -27,6 +29,10 @@ enum class Destino(val bit: Int, val nombre: String) {
     SELECT(Boton.SELECT, "Select"),
     START(Boton.START, "Start"),
     MENU(Fisico.MENU, "Abrir el menú"),
+    PANTALLA(Fisico.PANTALLA, "Pantalla completa"),
+    ;
+    /** No mueven el juego: hacen algo en la app. */
+    val deLaApp get() = this == MENU || this == PANTALLA
 }
 
 /**
@@ -165,10 +171,14 @@ class MandosLocales(
     }
 
     /** Tiene apretado el botón que abre el menú. */
-    fun pideMenu(id: Int): Boolean {
+    fun pideMenu(id: Int) = pide(id, Destino.MENU)
+    /** Tiene apretado el botón de pantalla completa. */
+    fun pidePantalla(id: Int) = pide(id, Destino.PANTALLA)
+
+    private fun pide(id: Int, d: Destino): Boolean {
         val m = mandos[id]?.takeIf { it.activo } ?: return false
-        return m.asignacion.codigos[Destino.MENU]?.let { it in m.crudo && it !in m.crudoRetenido }
-            ?: (m.botones and m.asignacion.anula.inv() and m.retenidos.inv() and Fisico.MENU != 0)
+        return m.asignacion.codigos[d]?.let { it in m.crudo && it !in m.crudoRetenido }
+            ?: (m.botones and m.asignacion.anula.inv() and m.retenidos.inv() and d.bit != 0)
     }
 
     /** Cómo se vería en el juego lo que aprieta ahora, para probarlo. */
@@ -206,9 +216,9 @@ class MandosLocales(
         }
         // Un botón asignado a mano reemplaza al que reconoció el sistema. Las direcciones se suman:
         // la cruz y la palanca sirven a la vez, y lo que se asignó ya no significa lo de antes.
-        for (d in a.codigos.keys) if (d != Destino.MENU && d.bit and Fisico.CRUZ == 0) r = r and d.bit.inv()
+        for (d in a.codigos.keys) if (!d.deLaApp && d.bit and Fisico.CRUZ == 0) r = r and d.bit.inv()
         for ((d, codigo) in a.codigos) {
-            if (d != Destino.MENU && codigo in m.crudo && !(retener && codigo in m.crudoRetenido)) r = r or d.bit
+            if (!d.deLaApp && codigo in m.crudo && !(retener && codigo in m.crudoRetenido)) r = r or d.bit
         }
         return r
     }

@@ -28,6 +28,7 @@ enum : uint32_t {
     MANDO_PALANCA_ABAJO = 1u << 23,
     MANDO_PALANCA_IZQUIERDA = 1u << 24,
     MANDO_PALANCA_DERECHA = 1u << 25,
+    MANDO_PANTALLA = 1u << 26,  // pone y saca la pantalla completa
 };
 
 struct Mando {

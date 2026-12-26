@@ -115,6 +115,20 @@ class MandosLocalesTest {
         m.apretar(1, Boton.ARRIBA, setOf(48)); assertEquals(Boton.ARRIBA, m.mascara(0), "y la cruz sigue")
     }
 
+    @Test fun botonDePantallaCompleta() {
+        m.conectar(1, "Uno")
+        m.apretar(1, Fisico.PANTALLA)
+        assertEquals(true, m.pidePantalla(1))
+        assertEquals(0, m.mascara(0), "no mueve el juego")
+        // Asignado a mano a otra entrada, el de fábrica deja de valer.
+        m.asignar("Uno", Asignacion().con(Destino.PANTALLA, 9, Fisico.PANTALLA))
+        m.apretar(1, Fisico.PANTALLA)
+        assertEquals(false, m.pidePantalla(1))
+        m.apretar(1, 0, setOf(9))
+        assertEquals(true, m.pidePantalla(1))
+        assertEquals(0, m.mascara(0))
+    }
+
     @Test fun startYSelectDelJugadorDosTambienSonDelUno() {
         val dos = Boton.START or Boton.A or Boton.DERECHA
         assertEquals(Boton.B or Boton.START to dos, repartir(Boton.B, dos, compartir = true))

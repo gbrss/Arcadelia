@@ -74,7 +74,7 @@ class Xbox:
     def __init__(self):
         self.m, b = vg.VX360Gamepad(), vg.XUSB_BUTTON
         self.botones = {"sur": b.XUSB_GAMEPAD_A, "este": b.XUSB_GAMEPAD_B, "start": b.XUSB_GAMEPAD_START,
-                        "select": b.XUSB_GAMEPAD_BACK, "l1": b.XUSB_GAMEPAD_LEFT_SHOULDER, "abajo": b.XUSB_GAMEPAD_DPAD_DOWN,
+                        "select": b.XUSB_GAMEPAD_BACK, "l1": b.XUSB_GAMEPAD_LEFT_SHOULDER, "r1": b.XUSB_GAMEPAD_RIGHT_SHOULDER, "abajo": b.XUSB_GAMEPAD_DPAD_DOWN,
                         "arriba": b.XUSB_GAMEPAD_DPAD_UP, "izquierda": b.XUSB_GAMEPAD_DPAD_LEFT, "derecha": b.XUSB_GAMEPAD_DPAD_RIGHT}
         self.hacia_abajo = -1.0
 
@@ -86,7 +86,7 @@ class Play4:
     def __init__(self):
         self.m, b = vg.VDS4Gamepad(), vg.DS4_BUTTONS
         self.botones = {"sur": b.DS4_BUTTON_CROSS, "este": b.DS4_BUTTON_CIRCLE, "start": b.DS4_BUTTON_OPTIONS,
-                        "select": b.DS4_BUTTON_SHARE, "l1": b.DS4_BUTTON_SHOULDER_LEFT}
+                        "select": b.DS4_BUTTON_SHARE, "l1": b.DS4_BUTTON_SHOULDER_LEFT, "r1": b.DS4_BUTTON_SHOULDER_RIGHT}
         self.hacia_abajo = 1.0
 
     def boton(self, cual, baja):
@@ -214,14 +214,14 @@ try:
     foto("18-despues-de-probar")
     pulsar(dos, "abajo", espera=0.5)
     pulsar(dos, "sur")
-    for n, b in enumerate(["arriba", "abajo", "izquierda", "derecha", "este", "este", "sur", "select", "start", "l1"]):
+    for n, b in enumerate(["arriba", "abajo", "izquierda", "derecha", "este", "este", "sur", "select", "start", "l1", "r1"]):
         if n == 5:
             foto("19-asignando")
         pulsar(dos, b, espera=0.5)  # el segundo «este» se rechaza: ya es A
     time.sleep(1)
     foto("20-asignado")
     guardado = re.search(r"mando.*?=(.*)", preferencias())
-    comprobar(guardado is not None and all(d in guardado.group(1) for d in ("ARRIBA", "DERECHA", "A\\=", "B\\=", "START", "MENU")), f"guarda la asignación ({guardado and guardado.group(0)})")
+    comprobar(guardado is not None and all(d in guardado.group(1) for d in ("ARRIBA", "DERECHA", "A\\=", "B\\=", "START", "MENU", "PANTALLA")), f"guarda la asignación ({guardado and guardado.group(0)})")
     for _ in range(3):
         pulsar(dos, "sur", espera=0.6)  # ahora es B: vuelve
     de_vuelta = cambio(inicio, foto("21-de-vuelta"))
@@ -235,6 +235,11 @@ try:
     comprobar(distinta(juego, menu), "mantener Start abre el menú")
     pulsar(dos, "l1")
     comprobar(distinta(menu, foto("24-boton-de-menu")), "el botón asignado cierra el menú")
+    completa = foto("25-completa")
+    pulsar(dos, "r1", espera=3)
+    comprobar('completa=no' in preferencias() and cambio(completa, foto("26-en-ventana")) > 0.05, "R saca la pantalla completa")
+    pulsar(dos, "r1", espera=3)
+    comprobar('completa=si' in preferencias() and cambio(completa, foto("27-completa-otra-vez")) < 0.3, "R la vuelve a poner")
     comprobar(app.poll() is None, "la app sigue abierta")
 except Exception:
     print(traceback.format_exc())

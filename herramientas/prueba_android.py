@@ -221,6 +221,29 @@ def menu_de_opciones():
         time.sleep(1)
     comprobar(buscar("Juegos incluidos") is not None, "atrás vuelve al inicio")
     viva("opciones")
+    graficos()
+
+
+def graficos():
+    """La mayor calidad con efecto de televisor: el motor agranda la imagen y el juego sigue bien."""
+    pulsar("Opciones")
+    pulsar("Gráficos")
+    for fila, veces in (("Calidad", 3), ("Efecto de pantalla", 2)):
+        for _ in range(veces):
+            pulsar(fila, deslizar=True)
+    comprobar(buscar("Máxima definición") is not None and buscar("Televisor de tubo") is not None, "guarda lo elegido en Gráficos")
+    foto("10e-graficos")
+    for _ in range(2):
+        adb("shell", "input", "keyevent", "KEYCODE_BACK")
+        time.sleep(1)
+    if pulsar("Continuar", deslizar=True):
+        time.sleep(4)
+        im = foto("10f-juego-con-graficos")
+        comprobar(im.crop((0, 110, 720, 600)).getbbox() is not None, "el juego se ve en máxima definición")
+        viva("con gráficos")
+        tocar(51, 51)
+        time.sleep(1.5)
+        pulsar("Salir al inicio")
 
 
 def sala_con_control():

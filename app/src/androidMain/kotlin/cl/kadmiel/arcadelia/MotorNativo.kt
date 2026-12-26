@@ -14,5 +14,6 @@ object MotorNativo : Motor {
     external override fun reiniciar()
     external override fun guardar(archivo: String): Boolean
     external override fun cargar(archivo: String): Boolean
-    external fun imagen(mapa: Bitmap): Boolean
+    /** `factor` es cuánto se agranda (1 a 3); el mapa debe medir 256 x 240 por ese factor. */
+    external fun imagen(mapa: Bitmap, factor: Int): Boolean
 }

@@ -1,3 +1,4 @@
+import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -56,13 +57,34 @@ compose.desktop {
         mainClass = "cl.kadmiel.arcadelia.EscritorioKt"
         jvmArgs("-Darcadelia.version=$versionApp", "-Darcadelia.fuente=$fuenteApp")
         nativeDistributions {
+            // Además de la carpeta: instalador MSI en Windows y paquete .deb en Linux.
+            targetFormats(TargetFormat.Msi, TargetFormat.Deb)
+            vendor = "Kadmiel Software"
+            description = "Consola retro libre: los teléfonos son los controles"
+            copyright = "Arcadelia, software libre (GPL-3.0)"
+            licenseFile.set(rootProject.file("LICENSE"))
             packageName = "Arcadelia"
             packageVersion = "${numeros[0] + 1}.${numeros[1]}.${numeros[2]}"
             modules("jdk.unsupported", "jdk.crypto.ec")
             // Las bibliotecas del motor, compiladas antes con CMake.
             appResourcesRootDir.set(layout.projectDirectory.dir("nativo"))
-            windows { iconFile.set(project.file("iconos/arcadelia.ico")) }
-            linux { iconFile.set(project.file("iconos/arcadelia.png")) }
+            windows {
+                iconFile.set(project.file("iconos/arcadelia.ico"))
+                // Se instala para la persona, sin pedir permisos de administrador.
+                perUserInstall = true
+                menu = true
+                menuGroup = "Arcadelia"
+                shortcut = true
+                upgradeUuid = "3b8f6a52-2d0e-4c7b-9e1a-6f4d8c2a91b7"  // no cambiar: así reemplaza a la anterior
+            }
+            linux {
+                iconFile.set(project.file("iconos/arcadelia.png"))
+                packageName = "arcadelia"
+                shortcut = true
+                menuGroup = "Game"
+                appCategory = "games"
+                debMaintainer = "gbrss@users.noreply.github.com"
+            }
         }
     }
 }

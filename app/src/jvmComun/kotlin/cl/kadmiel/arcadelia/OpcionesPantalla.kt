@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -48,6 +49,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import org.jetbrains.compose.resources.imageResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import cl.kadmiel.arcadelia.Ajustes.Pagina
@@ -99,6 +103,7 @@ fun OpcionesPantalla(c: Consola, p: Plataforma) {
                         is Pagina.Asignar -> Pregunta(a, p, q)
                         else -> {
                             if (q is Pagina.Ayuda) Consejos()
+                            if (q is Pagina.Graficos) VistaPrevia(a.graficos)
                             if (q is Pagina.Joystick && a.conectado(q.id)) DibujoMando(a.iluminados(q.id), 0, Modifier.widthIn(max = 300.dp).fillMaxWidth())
                             // La página que se va no se dibuja con las líneas de la que llega.
                             if (q === a.pagina) a.filas().forEachIndexed { i, f ->
@@ -133,6 +138,23 @@ private fun Linea(f: Fila, elegida: Boolean, alPulsar: () -> Unit) {
         Texto(f.texto, 16.sp, modifier = Modifier.weight(1f))
         f.valor?.let { Texto(it, 15.sp, Ambar) }
         if (f.entra) Texto("›", 22.sp, Cian)
+    }
+}
+
+/** Un juego tal como se verá con lo elegido. */
+@Composable
+private fun VistaPrevia(g: Graficos) {
+    val imagen = imageResource(JUEGOS.first().imagen)
+    val forma = RoundedCornerShape(18.dp)
+    Box(
+        Modifier.widthIn(max = 420.dp).fillMaxWidth().aspectRatio(1.6f).clip(forma).background(Color.Black)
+            .border(2.dp, Brush.linearGradient(listOf(Coral, Ambar, Cian)), forma).padding(10.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        val aspecto = g.aspecto.valor
+        Canvas(if (aspecto == null) Modifier.fillMaxSize() else Modifier.fillMaxHeight().aspectRatio(aspecto, matchHeightConstraintsFirst = true)) {
+            dibujarCuadro(imagen, g.copy(exacto = false), IntOffset.Zero, IntSize(imagen.width, imagen.height))
+        }
     }
 }
 

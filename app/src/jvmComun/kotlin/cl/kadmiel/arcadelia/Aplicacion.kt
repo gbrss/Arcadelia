@@ -28,13 +28,13 @@ fun Aplicacion(c: Consola, p: Plataforma) {
             control != null -> PantallaControl(c, control)
             juego == null -> Inicio(c, p)
             else -> Partida(
-                juego, 1.22f, c.sinTactil, c.menu, c.opciones(), c.elegida,
+                juego, c.ajustes.graficos.aspecto.valor, c.sinTactil, c.menu, c.opciones(), c.elegida,
                 pie = c.sala?.let { s -> "Sala ${s.codigo}" + (c.direcciones.firstOrNull()?.let { " · $it:${s.puerto}" } ?: "") },
                 abrirMenu = c::abrirMenu,
                 tocar = { c.conMando = false },
                 alCambiar = c::tocado,
                 alAcomodar = { c.columnasMenu = it },
-                imagen = { p.Imagen(it) },
+                imagen = { p.Imagen(it, c.ajustes.graficos) },
             )
         }
         LaunchedEffect(c.startApretado) {
