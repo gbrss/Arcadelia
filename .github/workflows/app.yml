@@ -32,6 +32,8 @@ jobs:
         with: { submodules: true }
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 17 }
+      # SDL trae un proyecto de Android de ejemplo, con su propio Gradle, que aquí no se usa.
+      - run: rm -rf terceros/sdl/android-project
       - uses: gradle/actions/setup-gradle@v4
       - name: Compilar APK
         run: |
@@ -67,6 +69,8 @@ jobs:
         with: { submodules: true }
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 17 }
+      # SDL trae un proyecto de Android de ejemplo, con su propio Gradle, que aquí no se usa.
+      - run: rm -rf terceros/sdl/android-project
       - uses: gradle/actions/setup-gradle@v4
       - name: Compilar y probar el motor
         run: |
