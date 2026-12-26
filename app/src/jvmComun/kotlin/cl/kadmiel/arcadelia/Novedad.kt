@@ -18,6 +18,8 @@ class Novedad(
     private val p: Plataforma,
     private val alAparecer: () -> Unit,
     private val avisar: (String) -> Unit,
+    /** La persona la buscó: hay que ponerle delante el botón para instalarla. */
+    private val mostrar: () -> Unit,
     /** En el inicio: ni jugando ni como control de otra pantalla. */
     private val libre: () -> Boolean,
 ) {
@@ -71,11 +73,14 @@ class Novedad(
                 r.onSuccess { n ->
                     if (n != null && nueva == null) alAparecer()
                     if (n != null) { nueva = n; fallo = null }
-                    if (pedido) avisar(if (n == null) "Tienes la última versión" else "Hay una versión nueva: ${n.version}")
+                    if (pedido && n == null) avisar("Tienes la última versión") else if (pedido) mostrar()
                 }.onFailure { if (pedido) avisar(it.message ?: "No se pudo buscar") }
             }
         }
     }
+
+    /** El botón de buscar: si ya se encontró una, lleva a ella. */
+    fun buscarOMostrar() { if (nueva != null) mostrar() else buscar(pedido = true) }
 
     /** El botón de la tarjeta: descarga o, si ya está descargada, instala. */
     fun seguir() {

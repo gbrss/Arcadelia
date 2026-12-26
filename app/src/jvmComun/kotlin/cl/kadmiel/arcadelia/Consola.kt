@@ -51,7 +51,7 @@ class Consola(private val p: Plataforma) {
         private set
 
     /** Las versiones nuevas de la app. */
-    val novedad = Novedad(p, alAparecer = { foco++ }, avisar = { aviso = it }, libre = { juego == null && control == null })
+    val novedad = Novedad(p, alAparecer = { foco++ }, avisar = { aviso = it }, mostrar = { ajustes.verVersion() }, libre = { juego == null && control == null })
 
     private var tactil = 0
     private var teclado = 0
@@ -144,7 +144,10 @@ class Consola(private val p: Plataforma) {
     fun terminar() {
         control?.enlace?.cerrar()
         sala?.cerrar()
-        if (juego != null) p.motor.cerrar()
+        juego?.let {
+            p.motor.guardar(automatica(it).path)  // para continuar al volver
+            p.motor.cerrar()
+        }
     }
 
     fun opciones(): List<OpcionMenu> {
@@ -179,7 +182,7 @@ class Consola(private val p: Plataforma) {
             if (!p.esPantalla) add("sala" to { alternarSala() })
             if (p.puedeSerControl) add("control" to { entrarComoControl() })
         }
-        if (novedad.disponible) add("buscar" to { novedad.buscar(pedido = true) })
+        if (novedad.disponible) add("buscar" to { novedad.buscarOMostrar() })
     }
 
     // ---- Botones ----

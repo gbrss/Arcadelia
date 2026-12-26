@@ -127,11 +127,11 @@ fun PieVersion(n: Novedad, version: String, elegido: Boolean) {
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         Row(
             aLaVista(elegido).clip(forma).border(if (elegido) 3.dp else 1.dp, if (elegido) Cian else Crema.copy(alpha = .14f), forma)
-                .clickable { n.buscar(pedido = true) }.padding(horizontal = 16.dp, vertical = 12.dp),
+                .clickable { n.buscarOMostrar() }.padding(horizontal = 16.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Texto("Versión $version", 13.sp, Crema.copy(alpha = .7f))
-            Texto(if (n.buscando) "Buscando…" else "Buscar actualizaciones", 13.sp, Cian)
+            Texto(if (n.buscando) "Buscando…" else n.nueva?.let { "Actualizar a ${it.version}" } ?: "Buscar actualizaciones", 13.sp, if (n.nueva != null) Ambar else Cian)
         }
     }
 }

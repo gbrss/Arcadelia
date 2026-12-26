@@ -26,6 +26,8 @@ class Ajustes(private val p: Plataforma, private val mandos: MandosLocales, priv
         /** Los botones se iluminan y no mueven el menú. */
         class Probar(val id: Int) : Pagina("Prueba los botones")
         class Asignar(val id: Int, val destinos: List<Destino>, val desde: Asignacion) : Pagina("Asignar botones")
+        /** La versión nueva, con su botón para descargarla e instalarla. */
+        object Version : Pagina("Actualización")
         object Ayuda : Pagina("Si un teléfono no logra entrar")
     }
 
@@ -49,6 +51,7 @@ class Ajustes(private val p: Plataforma, private val mandos: MandosLocales, priv
     private fun recordar(clave: String, b: Boolean) = p.recordar(clave, if (b) "si" else "no")
 
     fun abrir() { if (!abierto) entrar(Pagina.Principal) }
+    fun verVersion() { if (pagina !is Pagina.Version) entrar(Pagina.Version) }
     fun cerrar() { paginas.clear(); focos.clear(); foco = 0 }
 
     private fun entrar(q: Pagina) {
@@ -75,9 +78,15 @@ class Ajustes(private val p: Plataforma, private val mandos: MandosLocales, priv
                 p.enPantallaCompleta?.let { add(Fila("Pantalla completa", siNo(it)) { p.pantallaCompleta() }) }
                 if (p.puedeSerControl) add(Fila("Vibración", siNo(c.vibracion)) { c.alternarVibracion() })
                 add(Fila("Ayuda para conectar teléfonos", entra = true) { entrar(Pagina.Ayuda) })
-                if (c.novedad.disponible) add(Fila("Buscar actualizaciones", if (c.novedad.buscando) "Buscando…" else "Versión ${p.version}") { c.novedad.buscar(pedido = true) })
+                if (c.novedad.disponible) {
+                    val nueva = c.novedad.nueva
+                    if (nueva != null) add(Fila("Actualizar a la versión ${nueva.version}", "Tienes la ${p.version}", true) { verVersion() })
+                    else add(Fila("Buscar actualizaciones", if (c.novedad.buscando) "Buscando…" else "Versión ${p.version}") { c.novedad.buscarOMostrar() })
+                }
                 add(Fila("Volver") { volver() })
             }
+            // La primera es el botón de la tarjeta, que se dibuja aparte.
+            is Pagina.Version -> listOf(Fila("Actualizar") { c.novedad.seguir() }, Fila("Volver") { volver() })
             is Pagina.Controles -> buildList {
                 val todos = mandos.todos()
                 if (todos.isEmpty()) add(Fila("No se detecta ningún joystick. Conéctalo por USB o Bluetooth y aparecerá aquí."))

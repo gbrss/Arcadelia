@@ -132,6 +132,11 @@ def se_actualiza(tmp):
 
     p, c, texto = abrir(raiz)
     foto("actualizar-1-aviso")
+    # Desde el botón del pie, que es donde se busca: tiene que aparecer cómo instalarla.
+    for b in (32, 32, 256):
+        c.pulsar(b)
+        time.sleep(1)
+    foto("actualizar-1a-pantalla")
     c.pulsar(256)
     time.sleep(4)
     foto("actualizar-1b-descargando")

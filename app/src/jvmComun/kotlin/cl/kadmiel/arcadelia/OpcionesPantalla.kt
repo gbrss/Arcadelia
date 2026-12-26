@@ -101,7 +101,11 @@ fun OpcionesPantalla(c: Consola, p: Plataforma) {
                             if (q is Pagina.Ayuda) Consejos()
                             if (q is Pagina.Joystick && a.conectado(q.id)) DibujoMando(a.iluminados(q.id), 0, Modifier.widthIn(max = 300.dp).fillMaxWidth())
                             // La página que se va no se dibuja con las líneas de la que llega.
-                            if (q === a.pagina) a.filas().forEachIndexed { i, f -> Linea(f, c.navegando && i == a.foco) { a.elegir(i) } }
+                            if (q === a.pagina) a.filas().forEachIndexed { i, f ->
+                                val elegida = c.navegando && i == a.foco
+                                if (q is Pagina.Version && i == 0) Box(Modifier.widthIn(max = 620.dp)) { NovedadTarjeta(c.novedad, p, elegida) }
+                                else Linea(f, elegida) { a.elegir(i) }
+                            }
                         }
                     }
                 }

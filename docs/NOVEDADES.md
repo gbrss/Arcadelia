@@ -1,16 +1,12 @@
-## Arcadelia 0.2.4: menú de opciones
+## Arcadelia 0.2.5: actualizar es más claro
 
-Un menú de Opciones para ver tus joysticks, probarlos y elegir qué hace cada botón.
+Al buscar actualizaciones, el botón para instalarla aparece de inmediato, sin tener que subir a buscarlo.
 
-- **Controles:** la lista de joysticks detectados, qué jugador es cada uno y cómo cambiarlo o desactivarlo.
-- **Prueba en vivo:** aprietas un botón y se ilumina en la pantalla.
-- **Asignar botones:** la app pregunta uno por uno y lo recuerda para ese modelo. Sirve también con joysticks que no se reconocen solos.
-- **Mantener Start un segundo abre el menú**, para los joysticks sin Select.
-- **Avisos claros:** si Arcadelia no está al frente o el sistema no deja usar el joystick, lo dice.
-- **Ayuda para conectar teléfonos**, en Opciones y cuando un teléfono no logra entrar.
-- Pantalla completa, vibración y actualizaciones, en el mismo menú. Se abre desde el inicio y desde la pausa.
+- **Actualizar** tiene su propia pantalla, desde el pie del inicio y desde Opciones.
+- Si actualizas o cierras la app con un juego en pausa, tu partida queda guardada para continuar.
+- En el teléfono, el botón de Opciones ya no tapa el título.
 
-Si tienes la 0.2.1 o una posterior, esta versión te llega dentro de la app.
+La versión 0.2.4 agregó el menú de **Opciones**: prueba tu joystick en vivo, elige qué hace cada botón, cambia de jugador y revisa la ayuda para conectar teléfonos.
 
 **Instalar**
 
