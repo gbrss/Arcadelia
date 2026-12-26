@@ -28,7 +28,7 @@ La pantalla es la que tengas a mano. El control es tu teléfono o tu joystick.
 | --- | --- |
 | 📱 Android y Android TV | **[⬇ Arcadelia-Android.apk](https://github.com/gbrss/Arcadelia/releases/latest/download/Arcadelia-Android.apk)** · Android 6 o superior |
 | 🪟 Windows 10 u 11 | **[⬇ Arcadelia-Windows.zip](https://github.com/gbrss/Arcadelia/releases/latest/download/Arcadelia-Windows.zip)** · descomprime y abre `Arcadelia.exe` |
-| 🐧 Linux | **[⬇ Arcadelia-Linux.tar.gz](https://github.com/gbrss/Arcadelia/releases/latest/download/Arcadelia-Linux.tar.gz)** · ejecuta `Arcadelia/bin/Arcadelia` |
+| 🐧 Linux | **[⬇ Arcadelia-Linux.tar.gz](https://github.com/gbrss/Arcadelia/releases/latest/download/Arcadelia-Linux.tar.gz)** · ejecuta `Arcadelia/bin/Arcadelia` · Ubuntu 22.04, Debian 12, Mint 21 o posterior |
 
 Se descarga una sola vez: desde la versión 0.2.1, **las siguientes llegan dentro de la app**.
 
@@ -51,7 +51,7 @@ Es la misma app en todas partes. En un TV o PC se abre como pantalla. En un tel�
 | | |
 | --- | --- |
 | 📱 **El teléfono es una consola** | En vertical, el juego va arriba y los botones abajo. En horizontal, el juego ocupa la pantalla y los botones quedan encima |
-| 🕹️ **Joystick Bluetooth** | Directo a la pantalla, o conectado al teléfono, que reenvía los botones. Al conectarlo, los botones táctiles se ocultan |
+| 🕹️ **Joystick USB o Bluetooth** | En Android, Windows y Linux: Xbox, PlayStation, Nintendo y muchos genéricos, sin configurar. Directo a la pantalla, o conectado al teléfono, que reenvía los botones. Al conectarlo, los botones táctiles se ocultan |
 | 🔗 **Conexión simple** | La app encuentra la pantalla en tu Wi-Fi, o escaneas un código QR |
 | 🌍 **Control web** | Para invitados y iPhone, sin instalar nada |
 | ⚡ **Baja latencia** | La app envía los botones por UDP y muestra el retraso medido |
@@ -75,6 +75,8 @@ Las primeras consolas serán NES, SNES, Mega Drive, Game Boy y Game Boy Advance.
 1. Abre Arcadelia en la pantalla: aparece un código QR.
 2. En cada teléfono, conectado al mismo Wi-Fi, escanéalo con la cámara. O abre la app y toca **Conectar a una sala**.
 3. Elige el juego con la cruz y **A**. El botón **Pausa** abre el menú.
+
+¿Tienes un joystick? Conéctalo a la pantalla por USB o Bluetooth y aprieta un botón: tomas el primer puesto libre, y el otro puede ser un teléfono. **Start y Select juntos** abren el menú. En un PC también sirve el teclado: flechas, X, Z, Enter y Mayúscula.
 
 ¿No hay TV? En un teléfono o tableta toca **Crear sala** y los demás se conectan a él.
 
@@ -107,6 +109,7 @@ Las primeras consolas serán NES, SNES, Mega Drive, Game Boy y Game Boy Advance.
 | Parte | Tecnología |
 | --- | --- |
 | **Motor** | C++17: carga los núcleos libretro y maneja video, audio, controles y sincronización |
+| **Joysticks en PC** | SDL 3, compilada solo con esa parte |
 | **Interfaz** | Kotlin y Compose Multiplatform, con el mismo código en Android, Windows y Linux |
 | **Control web** | HTML y JavaScript, servido por la propia pantalla |
 | **Salas** | Cloudflare Workers y Durable Objects |
@@ -137,6 +140,7 @@ La portada usa la tipografía [Saira](https://github.com/Omnibus-Type/Saira) ([O
 ```sh
 git clone --recurse-submodules https://github.com/gbrss/Arcadelia
 ./gradlew :app:assemblePrueba                 # APK (necesita el SDK y el NDK de Android)
+sudo apt install libudev-dev libdbus-1-dev    # solo en Linux, para los joysticks
 cmake -S motor -B build/motor && cmake --build build/motor && ctest --test-dir build/motor   # motor y sus pruebas
 ```
 
@@ -144,4 +148,4 @@ Los juegos incluidos se compilan desde su código fuente con `herramientas/juego
 
 Los certificados raíz vienen de [certifi](https://github.com/certifi/python-certifi) (MPL-2.0).
 
-Incluye [FCEUmm](https://github.com/libretro/libretro-fceumm) (GPL-2.0 o posterior), [miniaudio](https://miniaud.io) y los juegos [Thwaite](https://github.com/pinobatch/thwaite-nes) y [Concentration Room](https://github.com/pinobatch/croom-nes) de Damian Yerrick (GPL-3.0).
+Incluye [FCEUmm](https://github.com/libretro/libretro-fceumm) (GPL-2.0 o posterior), [miniaudio](https://miniaud.io), [SDL](https://libsdl.org) (zlib) y los juegos [Thwaite](https://github.com/pinobatch/thwaite-nes) y [Concentration Room](https://github.com/pinobatch/croom-nes) de Damian Yerrick (GPL-3.0).

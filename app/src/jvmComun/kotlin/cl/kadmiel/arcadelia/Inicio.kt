@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -53,6 +54,7 @@ fun Inicio(c: Consola, p: Plataforma) {
     BoxWithConstraints(Modifier.fillMaxSize().background(Noche)) {
         // En una TV o un computador la sala va al costado, siempre a la vista.
         val ancha = maxWidth >= 760.dp && maxWidth > maxHeight
+        SideEffect { c.juegosEnFila = ancha }
         Row(Modifier.fillMaxSize()) {
             Lista(c, p, ancha, Modifier.weight(1f).fillMaxHeight())
             if (ancha && c.sala != null) Column(

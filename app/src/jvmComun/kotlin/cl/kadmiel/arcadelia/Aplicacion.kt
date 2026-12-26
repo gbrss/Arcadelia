@@ -33,6 +33,7 @@ fun Aplicacion(c: Consola, p: Plataforma) {
                 abrirMenu = c::abrirMenu,
                 tocar = { c.conMando = false },
                 alCambiar = c::tocado,
+                alAcomodar = { c.columnasMenu = it },
                 imagen = { p.Imagen(it) },
             )
         }

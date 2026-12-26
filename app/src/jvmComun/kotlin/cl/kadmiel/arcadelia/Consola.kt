@@ -260,25 +260,35 @@ class Consola(private val p: Plataforma) {
 
     private fun navegar(nuevos: Int) {
         navegando = true
-        val paso = when {
-            nuevos and (Boton.ARRIBA or Boton.IZQUIERDA) != 0 -> -1
-            nuevos and (Boton.ABAJO or Boton.DERECHA or Boton.SELECT) != 0 -> 1
-            else -> 0
-        }
+        val mueve = nuevos and (Fisico.CRUZ or Boton.SELECT) != 0
         val aceptar = nuevos and (Boton.A or Boton.START) != 0
         if (menu) {
             val o = opciones()
-            if (paso != 0) {
-                var i = elegida
-                do { i = (i + paso + o.size) % o.size } while (!o[i].activa)
-                elegida = i
-            } else if (aceptar) o[elegida].accion()
+            if (mueve) elegida = recorrer(o.indices.map { it / columnasMenu }, o.map { it.activa }, elegida, nuevos)
+            else if (aceptar) o[elegida].accion()
             else if (nuevos and Boton.B != 0) cerrarMenu()
         } else if (juego == null) {
             val e = elementos()
-            if (paso != 0) foco = (foco.coerceIn(0, e.lastIndex) + paso + e.size) % e.size
-            else if (aceptar) e[foco.coerceIn(0, e.lastIndex)].second()
+            val aqui = foco.coerceIn(0, e.lastIndex)
+            if (mueve) foco = recorrer(filas(e.map { it.first }), e.map { true }, aqui, nuevos)
+            else if (aceptar) e[aqui].second()
         }
+    }
+
+    /** Las fichas de los juegos van lado a lado (pantalla ancha) o una bajo la otra. */
+    var juegosEnFila = false
+    /** En cuántas columnas se ve el menú de pausa. */
+    var columnasMenu = 1
+
+    private fun filas(claves: List<String>): List<Int> {
+        val vistas = claves.map { k ->
+            when {
+                ':' !in k -> k
+                juegosEnFila -> "juegos"
+                else -> k.substringAfter(':')  // «Continuar» y «Desde cero» están juntos
+            }
+        }
+        return vistas.map { vistas.indexOf(it) }
     }
 
     // ---- Sala ----

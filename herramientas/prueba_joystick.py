@@ -101,9 +101,9 @@ def pulsar(mando, *botones, espera=1.0):
     time.sleep(espera)
 
 
-def palanca_abajo(mando):
-    for y in (mando.hacia_abajo, 0.0):
-        mando.m.left_joystick_float(0.0, y)
+def palanca(mando, x, y):
+    for a, b in ((x, y * mando.hacia_abajo), (0.0, 0.0)):
+        mando.m.left_joystick_float(a, b)
         mando.m.update()
         time.sleep(0.25)
     time.sleep(0.6)
@@ -141,12 +141,12 @@ try:
     pulsar(uno, "start", "select")
     menu = foto("06-menu")
     comprobar(distinta(antes, menu), "Start y Select juntos abren el menú")
-    palanca_abajo(uno)
-    foto("07-menu-abajo")
+    palanca(uno, 1.0, 0.0)  # «Guardar partida» está al lado
+    foto("07-menu-al-lado")
     pulsar(uno, "sur")  # Guardar partida
     foto("08-guardada")
     carpeta = os.path.join(os.environ["APPDATA"], "Arcadelia") if WINDOWS else os.path.expanduser("~/.arcadelia")
-    comprobar(os.path.exists(os.path.join(carpeta, "partidas", "thwaite.estado")), "la palanca baja y A elige: guarda la partida")
+    comprobar(os.path.exists(os.path.join(carpeta, "partidas", "thwaite.estado")), "la palanca elige y A confirma: guarda la partida")
 
     dos = Play4()
     comprobar(esperar(lambda: texto().count(" conectado") == 2), "descubre un segundo joystick")
@@ -162,10 +162,12 @@ try:
     comprobar(esperar(lambda: "se desconect" in texto()), "nota que se desconectó")
     time.sleep(1)
     comprobar(distinta(antes, foto("11-desconectado")), "queda en pausa")
-    for _ in range(5):
+    palanca(dos, 1.0, 0.0)
+    for _ in range(2):  # dos filas más abajo, «Salir al inicio»
         pulsar(dos, "abajo", espera=0.3)
     pulsar(dos, "sur", espera=2)
     foto("12-al-inicio")
+    comprobar(os.path.exists(os.path.join(carpeta, "partidas", "thwaite.auto")), "la cruz baja por el menú y sale al inicio")
     comprobar(app.poll() is None, "la app sigue abierta")
 except Exception:
     print(traceback.format_exc())

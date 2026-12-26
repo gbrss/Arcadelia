@@ -26,6 +26,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -50,6 +51,8 @@ fun Partida(
     abrirMenu: () -> Unit,
     tocar: () -> Unit,
     alCambiar: (Int) -> Unit,
+    /** En cuántas columnas quedó el menú, para recorrerlo con el joystick. */
+    alAcomodar: (Int) -> Unit,
     imagen: @Composable (Modifier) -> Unit,
 ) {
     BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black).windowInsetsPadding(WindowInsets.displayCutout)) {
@@ -101,6 +104,7 @@ fun Partida(
                 val forma = RoundedCornerShape(24.dp)
                 // En horizontal hay poco alto: las opciones van en dos columnas.
                 val columnas = if (vertical) 1 else 2
+                SideEffect { alAcomodar(columnas) }
                 Column(
                     Modifier.padding(16.dp).widthIn(max = if (vertical) 360.dp else 560.dp).clip(forma).background(Noche)
                         .border(1.dp, Crema.copy(alpha = .15f), forma).verticalScroll(rememberScrollState()).padding(18.dp),

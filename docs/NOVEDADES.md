@@ -4,7 +4,7 @@ Conecta tu joystick USB o Bluetooth en Windows y Linux, y juega con él o junto 
 
 - **Reconoce los de Xbox, PlayStation, Nintendo y muchos genéricos** al conectarlos, sin configurar nada.
 - **Hasta dos jugadores, en cualquier combinación:** dos joysticks, dos teléfonos, o uno y uno. Quien aprieta primero es el jugador 1.
-- Con el joystick también se recorre el inicio y el menú. **Start y Select juntos** lo abren. Si el joystick se desconecta, el juego queda en pausa.
+- Con el joystick también se recorre el inicio y el menú. **Start y Select juntos** lo abren, y la cruz se mueve tal como se ve en la pantalla. Si el joystick se desconecta, el juego queda en pausa.
 - **Linux:** los juegos ahora abren también en Ubuntu 22.04, Debian 12 y Linux Mint 21.
 - **Android:** un joystick ya no comparte puesto con un teléfono que entró antes, el control remoto de la TV no ocupa un puesto de jugador, y el botón con que eliges un juego ya no queda apretado dentro.
 
