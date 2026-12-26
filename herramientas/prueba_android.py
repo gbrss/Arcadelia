@@ -71,7 +71,7 @@ def pulsar(texto, deslizar=False):
 
 
 def viva(donde):
-    comprobar(APP.encode() in adb("shell", "ps") + adb("shell", "ps", "-A"), f"la app sigue abierta ({donde})")
+    comprobar(corriendo(), f"la app sigue abierta ({donde})")
 
 
 def distinta(a, b, caja=None):
@@ -80,10 +80,36 @@ def distinta(a, b, caja=None):
     return a.size != b.size or ImageChops.difference(a, b).getbbox() is not None
 
 
+def corriendo():
+    return APP.encode() in adb("shell", "ps") + adb("shell", "ps", "-A")
+
+
+def esperar_android():
+    """Los Android antiguos dicen que encendieron bastante antes de poder abrir apps."""
+    for _ in range(60):
+        ventana = adb("shell", "dumpsys", "window", "windows").decode("utf8", "replace")
+        if re.search(r"mCurrentFocus=.*[Ll]auncher", ventana):
+            break
+        time.sleep(3)
+    anotar("foco: " + "".join(re.findall(r"mCurrentFocus=.*", ventana)[:1]).strip())
+    adb("shell", "wm", "density", "280")  # como un teléfono de verdad
+    time.sleep(5)
+
+
+def abrir_app():
+    # Si el sistema sigue ocupado puede ignorar el pedido: se insiste, como haría cualquiera.
+    for intento in range(5):
+        adb("shell", "am", "start", "-W", "-n", f"{APP}/cl.kadmiel.arcadelia.MainActivity")
+        time.sleep(6)
+        if corriendo():
+            return
+        anotar(f"Android no abrió la app (intento {intento + 1})")
+
+
 def recorrido():
     adb("logcat", "-c")
+    esperar_android()
     comprobar(b"Success" in adb("install", "-r", apk), "se instala")
-    adb("shell", "wm", "density", "280")  # como un teléfono de verdad
     adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
     # Los emuladores recién encendidos muestran avisos de apps del sistema que tardan.
     adb("shell", "settings", "put", "global", "hide_error_dialogs", "1")
@@ -92,8 +118,7 @@ def recorrido():
     p = buscar("Wait", 1)
     if p:
         tocar(*p)
-    adb("shell", "am", "start", "-W", "-n", f"{APP}/cl.kadmiel.arcadelia.MainActivity")
-    time.sleep(6)
+    abrir_app()
     foto("01-inicio")
     viva("inicio")
 
@@ -240,8 +265,7 @@ def actualizacion():
 
     adb("uninstall", APP)
     comprobar(b"Success" in adb("install", viejo), "se instala la versión antigua")
-    adb("shell", "am", "start", "-W", "-n", f"{APP}/cl.kadmiel.arcadelia.MainActivity")
-    time.sleep(6)
+    abrir_app()
     comprobar(buscar(f"Nueva versión {version}", 15) is not None, "avisa que hay una versión nueva")
     foto("16-hay-version-nueva")
     pulsar("Jugar aquí", deslizar=True)  # deja una partida guardada
