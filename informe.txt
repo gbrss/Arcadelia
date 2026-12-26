@@ -1,0 +1,67 @@
+bien  se instala
+foto 01-inicio
+bien  la app sigue abierta (inicio)
+bien  aparece «Jugar aquí»
+foto 02-vertical
+bien  la app sigue abierta (juego en vertical)
+bien  se ve el juego
+foto 03-tras-start
+bien  el botón táctil cambia el juego
+foto 04-joystick
+foto 05-menu
+bien  aparece «Guardar partida»
+foto 06-guardada
+bien  aparece «Cargar partida»
+bien  la app sigue abierta (guardar y cargar)
+foto 07-horizontal
+bien  la app sigue abierta (al girar)
+foto 08-al-volver
+bien  la app sigue abierta (al volver de otra app)
+bien  al volver queda en pausa
+bien  aparece «Salir al inicio»
+bien  ofrece continuar
+foto 09-inicio-con-partida
+bien  aparece «Continuar»
+foto 10-continuada
+bien  la app sigue abierta (al continuar)
+bien  aparece «Salir al inicio»
+bien  aparece «Crear sala»
+bien  la sala muestra su código
+foto 11-sala
+bien  un control entra a la sala (['OK', '1', '-648367537'])
+foto 12-jugador-dentro
+foto 13-juego-con-control
+bien  la pantalla cambia al pulsar A
+bien  el control de la sala abre el primer juego
+foto 14-menu-desde-el-control
+bien  el control abre el menú
+bien  aparece «Salir al inicio»
+bien  la app sigue abierta (sala)
+foto 15-como-control
+bien  la app se conecta como control
+bien  el botón A llega a la sala
+bien  al soltar llega el cero
+bien  la app sigue abierta (como control)
+bien  se instala la versión antigua
+bien  avisa que hay una versión nueva
+foto 16-hay-version-nueva
+bien  aparece «Jugar aquí»
+bien  aparece «Salir al inicio»
+bien  ofrece actualizar
+foto 17-settings
+foto 18-unknown
+foto 19-ok
+foto 20-instalar
+foto 21-install
+foto 22-open
+pasos en Android: ['settings', 'unknown sources', 'ok', 'instalar', 'install', 'open']; pedidos: [('/latest/download/version.properties', None), ('/download/v0.2.2/Arcadelia-Android.apk', None)]
+bien  Android instala la actualización
+bien  queda la versión 0.2.2
+bien  la app sigue abierta (ya actualizada)
+foto 31-actualizada
+bien  la partida sigue ahí
+bien  ya no ofrece actualizar
+la app dijo: Versión 0.2.2: No se pudo buscar. Revisa la conexión | Versión 0.0.9: hay una nueva, 0.2.2 | Versión 0.2.2: No se pudo buscar. Revisa la conexión
+FALLA la app busca versiones en GitHub
+bien  sin caídas en el registro
+1 fallos
