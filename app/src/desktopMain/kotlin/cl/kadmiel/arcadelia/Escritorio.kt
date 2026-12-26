@@ -12,13 +12,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.window.WindowDraggableArea
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.ExperimentalComposeUiApi
-import androidx.compose.ui.input.pointer.PointerEventType
-import androidx.compose.ui.input.pointer.onPointerEvent
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.window.WindowPosition
 import java.awt.GraphicsConfiguration
+import java.awt.MouseInfo
+import kotlinx.coroutines.delay
 import java.awt.Rectangle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -213,7 +211,6 @@ private fun boton(k: Key) = when (k) {
     else -> 0
 }
 
-@OptIn(ExperimentalComposeUiApi::class)
 fun main(argumentos: Array<String>) {
     if (argumentos.firstOrNull() == "--relevo") return relevo()
     val computador = Computador()
@@ -275,6 +272,11 @@ fun main(argumentos: Array<String>) {
                     }
                 })
                 mandos.alFrente = window.isFocused
+                // PRUEBA: qué avisos de ratón llegan.
+                var vistos = 0
+                Toolkit.getDefaultToolkit().addAWTEventListener({ e ->
+                    if (vistos++ < 12) println("AWT ${e.paramString().take(60)} en ${e.source.javaClass.simpleName}")
+                }, java.awt.AWTEvent.MOUSE_EVENT_MASK or java.awt.AWTEvent.MOUSE_MOTION_EVENT_MASK)
                 // Al volver de una actualización se abre sola: que quede lista para el joystick.
                 window.toFront()
             }
@@ -291,23 +293,30 @@ fun main(argumentos: Array<String>) {
             var arriba by remember { mutableStateOf(false) }
             var esquina by remember { mutableStateOf(false) }
             var derecha by remember { mutableStateOf(true) }
-            LaunchedEffect(computador.completa) { arriba = false; esquina = false }
-            val densidad = LocalDensity.current
+            // La posición del ratón se consulta en vez de esperar los avisos de movimiento, que en
+            // pantalla completa no siempre llegan (en Windows no llegaban).
+            LaunchedEffect(computador.completa) {
+                arriba = false
+                esquina = false
+                var antes: java.awt.Point? = null
+                while (computador.completa) {
+                    delay(80)
+                    val p = MouseInfo.getPointerInfo()?.location ?: continue
+                    SwingUtilities.convertPointFromScreen(p, window.contentPane)
+                    if (p == antes) continue
+                    antes = p
+                    // Las medidas de AWT ya vienen sin la escala de la pantalla: son como dp.
+                    val dentro = window.isFocused && window.contentPane.contains(p)
+                    if (arriba && (!dentro || p.y > ALTO_BARRA.value)) arriba = false
+                    if (arriba) continue
+                    esquina = dentro && p.y < 130 && (p.x < 280 || p.x > window.contentPane.width - 280)
+                    if (esquina) derecha = p.x > window.contentPane.width / 2
+                    else if (dentro && p.y < 6) arriba = true
+                }
+            }
             Column(Modifier.fillMaxSize()) {
                 if (!computador.completa) WindowDraggableArea { barra() }
-                Box(
-                    Modifier.weight(1f).fillMaxWidth().onPointerEvent(PointerEventType.Move) { e ->
-                        val p = e.changes.first().position
-                        with(densidad) {
-                            if (arriba && p.y > ALTO_BARRA.toPx()) arriba = false
-                            if (arriba) return@with
-                            val lado = 280.dp.toPx()
-                            esquina = p.y < 130.dp.toPx() && (p.x < lado || p.x > size.width - lado)
-                            if (esquina) derecha = p.x > size.width / 2
-                            else if (p.y < 6.dp.toPx()) arriba = true
-                        }
-                    },
-                ) {
+                Box(Modifier.weight(1f).fillMaxWidth()) {
                     Aplicacion(consola, computador)
                     androidx.compose.animation.AnimatedVisibility(
                         computador.completa && arriba, enter = slideInVertically { -it }, exit = slideOutVertically { -it },
