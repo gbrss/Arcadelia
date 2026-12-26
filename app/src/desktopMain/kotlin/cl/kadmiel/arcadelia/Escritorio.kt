@@ -1,7 +1,10 @@
 package cl.kadmiel.arcadelia
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
+import androidx.compose.foundation.layout.padding
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -221,7 +224,7 @@ fun main(argumentos: Array<String>) {
     var teclado = 0
     // La primera vez hay que contar cómo se sale de la pantalla completa.
     if (computador.preferencia("completa") == null) {
-        consola.aviso = "Para salir de pantalla completa: F11, el botón R del joystick o el ratón arriba"
+        consola.aviso = "Para salir de pantalla completa: F11, el botón R del joystick o el ratón en una esquina de arriba"
     }
     application {
         val pantalla = remember { Toolkit.getDefaultToolkit().screenSize }
@@ -286,19 +289,35 @@ fun main(argumentos: Array<String>) {
                 BarraTitulo(computador.completa, maximizada, { estado.isMinimized = true }, computador::pantallaCompleta, ::maximizar, ::cerrar)
             }
             var arriba by remember { mutableStateOf(false) }
+            var esquina by remember { mutableStateOf(false) }
+            var derecha by remember { mutableStateOf(true) }
+            LaunchedEffect(computador.completa) { arriba = false; esquina = false }
             val densidad = LocalDensity.current
             Column(Modifier.fillMaxSize()) {
                 if (!computador.completa) WindowDraggableArea { barra() }
                 Box(
                     Modifier.weight(1f).fillMaxWidth().onPointerEvent(PointerEventType.Move) { e ->
-                        val y = e.changes.first().position.y
-                        with(densidad) { if (y < 6.dp.toPx()) arriba = true else if (y > ALTO_BARRA.toPx()) arriba = false }
+                        val p = e.changes.first().position
+                        with(densidad) {
+                            if (arriba && p.y > ALTO_BARRA.toPx()) arriba = false
+                            if (arriba) return@with
+                            val lado = 280.dp.toPx()
+                            esquina = p.y < 130.dp.toPx() && (p.x < lado || p.x > size.width - lado)
+                            if (esquina) derecha = p.x > size.width / 2
+                            else if (p.y < 6.dp.toPx()) arriba = true
+                        }
                     },
                 ) {
                     Aplicacion(consola, computador)
                     androidx.compose.animation.AnimatedVisibility(
                         computador.completa && arriba, enter = slideInVertically { -it }, exit = slideOutVertically { -it },
                     ) { barra() }
+                    // Debajo de los botones de la app, para no tapar Opciones ni el menú del juego.
+                    androidx.compose.animation.AnimatedVisibility(
+                        computador.completa && esquina,
+                        Modifier.align(if (derecha) Alignment.TopEnd else Alignment.TopStart).padding(top = 72.dp, start = 14.dp, end = 14.dp),
+                        enter = fadeIn() + slideInVertically { -it / 2 }, exit = fadeOut(),
+                    ) { BotonSalirCompleta(Modifier, computador::pantallaCompleta) }
                 }
             }
         }

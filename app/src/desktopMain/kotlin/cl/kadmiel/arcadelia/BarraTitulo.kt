@@ -4,7 +4,13 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -36,7 +42,7 @@ val ALTO_BARRA = 38.dp
 
 /**
  * La barra de título, con los colores de Arcadelia en lugar de la del sistema. En pantalla
- * completa aparece al llevar el ratón arriba.
+ * completa aparece al llevar el ratón al borde de arriba.
  */
 @Composable
 fun BarraTitulo(
@@ -47,10 +53,18 @@ fun BarraTitulo(
     maximizar: () -> Unit,
     cerrar: () -> Unit,
 ) {
+    val alDoble by rememberUpdatedState(maximizar)
     Box(
         Modifier.fillMaxWidth().height(ALTO_BARRA)
             .background(Brush.horizontalGradient(listOf(NocheClara, Noche, Noche)))
-            .pointerInput(maximizar) { detectTapGestures(onDoubleTap = { maximizar() }) },
+            // Mira el doble clic sin quedarse con el clic: si lo consume, la ventana no se puede arrastrar.
+            .pointerInput(Unit) {
+                var antes = 0L
+                awaitEachGesture {
+                    val ahora = awaitFirstDown().uptimeMillis
+                    antes = if (ahora - antes < viewConfiguration.doubleTapTimeoutMillis) 0L.also { alDoble() } else ahora
+                }
+            },
     ) {
         Row(Modifier.fillMaxHeight().padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             // El logo: una cruz de control.
@@ -81,6 +95,25 @@ fun BarraTitulo(
             }
         }
         Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(1.5.dp).background(Brush.horizontalGradient(listOf(Coral, Ambar, Cian))))
+    }
+}
+
+/** En pantalla completa, el botón que aparece al llevar el ratón a una esquina de arriba. */
+@Composable
+fun BotonSalirCompleta(modifier: Modifier, alPulsar: () -> Unit) {
+    val toque = remember { MutableInteractionSource() }
+    val encima by toque.collectIsHoveredAsState()
+    val forma = RoundedCornerShape(30.dp)
+    Row(
+        modifier.clip(forma).background(if (encima) NocheClara else Noche.copy(alpha = .92f))
+            .border(if (encima) 2.dp else 1.dp, if (encima) Cian else Crema.copy(alpha = .35f), forma)
+            .hoverable(toque).clickable(interactionSource = toque, indication = null, onClick = alPulsar)
+            .padding(horizontal = 18.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Canvas(Modifier.size(13.dp)) { esquinas(Ambar, true) }
+        Texto("Salir de pantalla completa", 14.sp)
     }
 }
 

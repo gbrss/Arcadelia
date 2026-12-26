@@ -70,6 +70,37 @@ def al_frente():
     comprobar(v != 0 and u.GetForegroundWindow() == v, "la ventana queda al frente")
 
 
+def raton(x, y, pulsar=None):
+    """Mueve el ratón de verdad. pulsar: True lo aprieta, False lo suelta."""
+    if WINDOWS:
+        import ctypes
+        u = ctypes.windll.user32
+        u.SetCursorPos(x, y)
+        u.mouse_event(1, 0, 0, 0, 0)
+        if pulsar is not None:
+            u.mouse_event(2 if pulsar else 4, 0, 0, 0, 0)
+    else:
+        subprocess.run(["xdotool", "mousemove", str(x), str(y)], check=True)
+        if pulsar is not None:
+            subprocess.run(["xdotool", "mousedown" if pulsar else "mouseup", "1"], check=True)
+    time.sleep(0.3)
+
+
+def ventana():
+    """Posición y tamaño de la ventana: (x, y, ancho, alto)."""
+    if WINDOWS:
+        import ctypes
+        from ctypes import wintypes
+        u, r = ctypes.windll.user32, wintypes.RECT()
+        u.GetWindowRect(u.FindWindowW(None, "Arcadelia"), ctypes.byref(r))
+        return r.left, r.top, r.right - r.left, r.bottom - r.top
+    v = subprocess.run(["xdotool", "search", "--onlyvisible", "--name", "^Arcadelia$"],
+                       capture_output=True, text=True, check=True).stdout.split()[-1]
+    g = subprocess.run(["xdotool", "getwindowgeometry", "--shell", v], capture_output=True, text=True, check=True).stdout
+    d = dict(linea.split("=") for linea in g.split())
+    return tuple(int(d[k]) for k in ("X", "Y", "WIDTH", "HEIGHT"))
+
+
 class Xbox:
     def __init__(self):
         self.m, b = vg.VX360Gamepad(), vg.XUSB_BUTTON
@@ -240,6 +271,36 @@ try:
     comprobar('completa=no' in preferencias() and cambio(completa, foto("26-en-ventana")) > 0.05, "R saca la pantalla completa")
     pulsar(dos, "r1", espera=3)
     comprobar('completa=si' in preferencias() and cambio(completa, foto("27-completa-otra-vez")) < 0.3, "R la vuelve a poner")
+
+    # El ratón: el botón de la esquina saca la pantalla completa, y la ventana se arrastra.
+    x, y, ancho, alto = ventana()
+    for lado, nombre in ((x + 40, "28-esquina-izquierda"), (x + ancho - 40, "29-esquina-derecha")):
+        raton(x + ancho // 2, y + alto // 2)
+        antes = foto(nombre + "-antes")
+        raton(lado, y + 40)
+        time.sleep(1)
+        x0 = x + 16 if "izquierda" in nombre else x + ancho - 254
+        sitio = (x0, y + 74, x0 + 238, y + 114)  # donde va el botón
+        comprobar(cambio(antes.crop(sitio), foto(nombre).crop(sitio)) > 0.04, f"aparece el botón para salir de pantalla completa ({nombre})")
+    raton(x + ancho - 130, y + 94)
+    raton(x + ancho - 130, y + 94, True)
+    raton(x + ancho - 130, y + 94, False)
+    time.sleep(3)
+    comprobar('completa=no' in preferencias(), "el botón de la esquina saca la pantalla completa")
+    x, y, ancho, alto = ventana()
+    agarre = (x + ancho // 2, y + 18)
+    raton(*agarre)
+    raton(*agarre, True)
+    for paso in range(1, 7):
+        raton(agarre[0] - paso * 10, agarre[1] + paso * 8)
+    raton(agarre[0] - 60, agarre[1] + 48, False)
+    time.sleep(2)
+    nx, ny = ventana()[:2]
+    foto("30-movida")
+    comprobar(abs(nx - (x - 60)) < 12 and abs(ny - (y + 48)) < 12, f"la ventana se arrastra desde su barra ({x},{y} a {nx},{ny})")
+    raton(nx + ancho // 2, ny + 300)
+    pulsar(dos, "r1", espera=3)  # como estaba, para la siguiente vuelta
+    comprobar('completa=si' in preferencias(), "vuelve a pantalla completa")
     comprobar(app.poll() is None, "la app sigue abierta")
 except Exception:
     print(traceback.format_exc())

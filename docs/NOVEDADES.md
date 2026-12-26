@@ -1,12 +1,9 @@
-## Arcadelia 0.2.7: gráficos, pantalla completa e instalador
+## Arcadelia 0.2.8: mover la ventana y salir de pantalla completa
 
-Menú de Gráficos, pantalla completa desde el inicio y con un botón del joystick, barra de título propia e instalador para Windows y Linux.
+La ventana vuelve a moverse desde su barra, y aparece un botón para salir de pantalla completa al llevar el ratón a una esquina de arriba.
 
-- **Gráficos:** calidad (hasta máxima definición), efectos de televisor o de consola portátil, relación de aspecto y píxeles exactos, con vista previa. En Opciones.
-- **Pantalla completa:** la app de computador abre así y recuerda lo que elijas. El botón R del joystick la pone y la saca (se puede cambiar), además de F11.
-- **Barra de título integrada:** en pantalla completa aparece al llevar el ratón arriba.
-- **Instalador:** MSI para Windows y paquete .deb para Linux, con acceso en el menú. Las actualizaciones llegan igual dentro de la app.
-- **Actualizaciones:** el botón quedó centrado en su tarjeta.
+- **La ventana se mueve:** arrastra la barra de título. El doble clic la sigue agrandando.
+- **Salir de pantalla completa:** lleva el ratón a la esquina de arriba, izquierda o derecha, y pulsa el botón. F11 y el botón R del joystick siguen igual.
 
 **Instalar**
 

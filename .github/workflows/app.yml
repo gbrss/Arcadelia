@@ -107,7 +107,7 @@ jobs:
         timeout-minutes: 14
         run: |
           if [ "$RUNNER_OS" = Linux ]; then
-            sudo apt-get install -y -qq openbox libevdev2 "linux-modules-extra-$(uname -r)" > /dev/null || true
+            sudo apt-get install -y -qq openbox xdotool libevdev2 "linux-modules-extra-$(uname -r)" > /dev/null || true
             sudo modprobe uinput
             echo 'SUBSYSTEM=="input", MODE="0666"' | sudo tee /etc/udev/rules.d/99-prueba.rules
             sudo udevadm control --reload-rules
