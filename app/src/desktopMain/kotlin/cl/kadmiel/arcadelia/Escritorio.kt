@@ -272,11 +272,6 @@ fun main(argumentos: Array<String>) {
                     }
                 })
                 mandos.alFrente = window.isFocused
-                // PRUEBA: qué avisos de ratón llegan.
-                var vistos = 0
-                Toolkit.getDefaultToolkit().addAWTEventListener({ e ->
-                    if (vistos++ < 12) println("AWT ${e.paramString().take(60)} en ${e.source.javaClass.simpleName}")
-                }, java.awt.AWTEvent.MOUSE_EVENT_MASK or java.awt.AWTEvent.MOUSE_MOTION_EVENT_MASK)
                 // Al volver de una actualización se abre sola: que quede lista para el joystick.
                 window.toFront()
             }

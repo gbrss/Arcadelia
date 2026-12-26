@@ -323,7 +323,6 @@ finally:
     else:
         app.kill()
     time.sleep(1)
-    print("".join(l for l in salida if l.startswith("AWT ")))
     print(texto()[-3000:])
 print(f"{len(fallos)} fallos", flush=True)
 os._exit(1 if fallos else 0)
