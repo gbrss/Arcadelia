@@ -29,6 +29,8 @@ import org.jetbrains.skia.ColorType
 import org.jetbrains.skia.ImageInfo
 import cl.kadmiel.arcadelia.red.FalloVersion
 import cl.kadmiel.arcadelia.red.Relevo
+import java.awt.event.WindowEvent
+import java.awt.event.WindowFocusListener
 import java.io.File
 import java.net.InetAddress
 import java.util.Properties
@@ -175,6 +177,7 @@ fun main(argumentos: Array<String>) {
     val computador = Computador()
     val consola = Consola(computador)
     computador.alCerrar = consola::terminar
+    val mandos = MandosPC(consola).apply { iniciar() }
     var teclado = 0
     application {
         val estado = rememberWindowState(width = 1180.dp, height = 760.dp)
@@ -191,7 +194,7 @@ fun main(argumentos: Array<String>) {
                 when {
                     b != 0 -> {
                         teclado = if (baja) teclado or b else teclado and b.inv()
-                        consola.mandos(teclado, 0, 0)
+                        consola.teclado(teclado)
                         true
                     }
                     e.key == Key.Escape -> { if (baja) consola.atras(); true }
@@ -200,7 +203,20 @@ fun main(argumentos: Array<String>) {
                 }
             },
         ) {
-            LaunchedEffect(Unit) { window.iconImages = iconos() }
+            LaunchedEffect(Unit) {
+                window.iconImages = iconos()
+                window.addWindowFocusListener(object : WindowFocusListener {
+                    override fun windowGainedFocus(e: WindowEvent) { mandos.alFrente = true }
+                    override fun windowLostFocus(e: WindowEvent) {
+                        mandos.alFrente = false
+                        teclado = 0
+                        consola.teclado(0)
+                    }
+                })
+                mandos.alFrente = window.isFocused
+                // Al volver de una actualización se abre sola: que quede lista para el joystick.
+                window.toFront()
+            }
             Aplicacion(consola, computador)
         }
     }

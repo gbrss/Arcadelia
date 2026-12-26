@@ -43,8 +43,7 @@ import java.io.File
 
 class MainActivity : ComponentActivity(), Plataforma {
     private lateinit var consola: Consola
-    private val mandos: MandosFisicos = MandosFisicos { avisarMandos() }
-    private fun avisarMandos() { consola.mandos(mandos.mascara(0), mandos.mascara(1), mandos.enUso()) }
+    private val mandos = MandosFisicos { id, nombre, botones, juega -> consola.apretado(id, botones, nombre, juega) }
 
     // La NES dibuja 256 x 240; las 8 líneas de arriba y de abajo quedaban fuera de la pantalla.
     private val mapa = Bitmap.createBitmap(256, 240, Bitmap.Config.ARGB_8888)
@@ -65,9 +64,9 @@ class MainActivity : ComponentActivity(), Plataforma {
         override fun onInputDeviceAdded(id: Int) { consola.conMando = mandos.hayConectado() }
         override fun onInputDeviceChanged(id: Int) {}
         override fun onInputDeviceRemoved(id: Int) {
-            val jugaba = mandos.olvidar(id)
+            mandos.olvidar(id)
             consola.conMando = mandos.hayConectado()
-            if (jugaba) consola.abrirMenu()  // se soltó el joystick: pausa
+            consola.desconectado(id)
         }
     }
 
@@ -116,7 +115,7 @@ class MainActivity : ComponentActivity(), Plataforma {
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         inmersivo(consola.juego != null || consola.control?.estado is cl.kadmiel.arcadelia.red.Control.Estado.Dentro)
-        if (!hasFocus) { mandos.soltarTodo(); consola.tocado(0) }
+        if (!hasFocus) { mandos.soltarTodo(); consola.soltarJoysticks(); consola.tocado(0) }
     }
 
     override fun inmersivo(activo: Boolean) {
@@ -190,8 +189,7 @@ class MainActivity : ComponentActivity(), Plataforma {
             if (e.action == KeyEvent.ACTION_DOWN && e.repeatCount == 0) consola.alternarMenu()
             return true
         }
-        val jugando = consola.control != null || (consola.juego != null && !consola.menu)
-        return mandos.tecla(e, enJuego = jugando) || super.dispatchKeyEvent(e)
+        return mandos.tecla(e) || super.dispatchKeyEvent(e)
     }
 
     override fun dispatchGenericMotionEvent(e: MotionEvent): Boolean {

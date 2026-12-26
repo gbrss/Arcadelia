@@ -52,7 +52,12 @@ class Consola(private val p: Plataforma) {
     val novedad = Novedad(p, alAparecer = { foco++ }, avisar = { aviso = it }, libre = { juego == null && control == null })
 
     private var tactil = 0
-    private val fisicos = IntArray(2)
+    private var teclado = 0
+    private val enJuego get() = control != null || (juego != null && !menu)
+    private val mandos = MandosLocales({ enJuego }, ocupado = { n -> jugadores.any { it.numero == n + 1 } })
+    /** El nombre del joystick que tiene cada puesto de jugador, o null. */
+    var joysticks by mutableStateOf<List<String?>>(listOf(null, null))
+        private set
     private var anterior = 0
 
     /** Sin botones táctiles: hay joystick, o el juego lo manejan los teléfonos de la sala. */
@@ -175,19 +180,73 @@ class Consola(private val p: Plataforma) {
         entradas()
     }
 
-    fun mandos(jugador1: Int, jugador2: Int, enUso: Int) {
-        fisicos[0] = jugador1
-        fisicos[1] = jugador2
-        sala?.reservados = enUso
+    /** Teclado del computador: siempre es el jugador 1. */
+    fun teclado(mascara: Int) {
+        teclado = mascara
         entradas()
     }
 
+    // ---- Joysticks de este equipo ----
+
+    fun conectado(id: Int, nombre: String, aAlEste: Boolean) {
+        mandos.conectar(id, nombre, aAlEste)
+        aviso = "$nombre conectado: aprieta un botón para jugar"
+        anotar("$nombre conectado")
+    }
+
+    /** Lo que tiene apretado un joystick, con los bits de [Fisico]. */
+    fun apretado(id: Int, botones: Int, nombre: String = "Joystick", juega: Boolean = true) {
+        if (!mandos.conocido(id)) mandos.conectar(id, nombre, juega = juega)
+        val menuAntes = id in conMenu
+        if (botones and Fisico.MENU != 0) conMenu.add(id) else conMenu.remove(id)
+        when (mandos.apretar(id, botones)) {
+            MandosLocales.Cambio.TOMA_PUESTO -> {
+                puestosCambiaron()
+                anotar("${mandos.nombre(id)} es el jugador ${mandos.puesto(id) + 1}")
+                if (control == null) aviso = "${mandos.nombre(id)} es el jugador ${mandos.puesto(id) + 1}"
+            }
+            MandosLocales.Cambio.SIN_PUESTO -> if (enJuego) aviso = "Ya hay dos jugadores"
+            MandosLocales.Cambio.NADA -> {}
+        }
+        if (id in conMenu && !menuAntes) alternarMenu()
+        entradas()
+    }
+
+    fun desconectado(id: Int) {
+        if (!mandos.conocido(id)) return
+        val nombre = mandos.nombre(id)
+        conMenu.remove(id)
+        if (mandos.olvidar(id)) {
+            puestosCambiaron()
+            aviso = "$nombre se desconectó"
+            abrirMenu()  // pausa hasta que vuelva
+        }
+        anotar("$nombre se desconectó")
+        entradas()
+    }
+
+    private fun anotar(que: String) { println("Joystick: $que"); System.out.flush() }
+
+    /** La app perdió el foco: nadie avisará cuando se suelten los botones. */
+    fun soltarJoysticks() {
+        mandos.soltarTodo()
+        conMenu.clear()
+        entradas()
+    }
+
+    private val conMenu = mutableSetOf<Int>()
+
+    private fun puestosCambiaron() {
+        joysticks = mandos.jugadores()
+        sala?.reservados = mandos.reservados()
+    }
+
     private fun entradas() {
-        control?.let { it.enlace?.botones(tactil or fisicos[0]); return }
+        control?.let { it.enlace?.botones(tactil or teclado or mandos.mascara(0)); return }
         val s = sala
-        val uno = tactil or fisicos[0] or (s?.botones(0) ?: 0)
-        val dos = fisicos[1] or (s?.botones(1) ?: 0)
-        val todos = uno or dos
+        val uno = tactil or teclado or mandos.mascara(0) or (s?.botones(0) ?: 0)
+        val dos = mandos.mascara(1) or (s?.botones(1) ?: 0)
+        val todos = uno or dos or mandos.sinPuesto()
         val nuevos = todos and anterior.inv()
         anterior = todos
         if (juego != null && !menu) {
@@ -235,6 +294,7 @@ class Consola(private val p: Plataforma) {
         )
         if (!nueva.abrir()) { aviso = "No se pudo abrir la sala en esta red"; return }
         p.redVisible(true)
+        nueva.reservados = mandos.reservados()
         sala = nueva
         actualizarDirecciones()
     }

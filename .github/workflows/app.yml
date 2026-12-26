@@ -13,12 +13,13 @@ concurrency:
 jobs:
   motor:
     name: Motor en C++
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
         with: { submodules: true }
       - name: Compilar y probar
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libudev-dev libdbus-1-dev > /dev/null
           cmake -S motor -B build/motor -DCMAKE_BUILD_TYPE=Release
           cmake --build build/motor --parallel
           ctest --test-dir build/motor --output-on-failure
@@ -56,7 +57,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { sistema: Linux, os: ubuntu-latest, ext: so }
+          - { sistema: Linux, os: ubuntu-22.04, ext: so }  # la más antigua: lo compilado ahí sirve en las siguientes
           - { sistema: Windows, os: windows-latest, ext: dll }
     runs-on: ${{ matrix.os }}
     defaults:
@@ -71,16 +72,23 @@ jobs:
         run: |
           set -o pipefail
           extra=""
-          if [ "$RUNNER_OS" = Windows ]; then extra="-G Ninja -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++"; fi
+          if [ "$RUNNER_OS" = Windows ]; then extra="-G Ninja -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++"
+          else sudo apt-get update -qq && sudo apt-get install -y -qq libudev-dev libdbus-1-dev > /dev/null; fi
           { cmake -S motor -B build/motor -DCMAKE_BUILD_TYPE=Release $extra
             cmake --build build/motor --parallel
             ctest --test-dir build/motor --output-on-failure; } 2>&1 | tee compilacion-pc.txt
           mkdir -p app/nativo/common
           cp build/motor/libarcadelia.${{ matrix.ext }} build/motor/libfceumm.${{ matrix.ext }} app/nativo/common/
+          if [ "$RUNNER_OS" = Linux ]; then
+            pide=$(objdump -T app/nativo/common/*.so | grep -oE "GLIBC_[0-9.]+" | sort -Vu | tail -1)
+            echo "Linux mínimo: $pide"
+            # 2.35 es Ubuntu 22.04. Más que eso deja fuera a Debian 12 y Mint 21.
+            [ "$(printf '%s\nGLIBC_2.35\n' "$pide" | sort -V | tail -1)" = GLIBC_2.35 ]
+          fi 2>&1 | tee -a compilacion-pc.txt
       - name: Compilar la app
         run: |
           set -o pipefail
-          ./gradlew :app:createDistributable --stacktrace 2>&1 | tee -a compilacion-pc.txt
+          ./gradlew :app:desktopTest :app:createDistributable --stacktrace 2>&1 | tee -a compilacion-pc.txt
       - name: Jugar en la app de Linux con un control
         if: matrix.sistema == 'Linux'
         run: |
@@ -89,6 +97,28 @@ jobs:
           xvfb-run -a -s "-screen 0 1280x800x24" python3 herramientas/prueba_escritorio.py \
             app/build/compose/binaries/main/app/Arcadelia/bin/Arcadelia fotos 2>&1 | tee -a compilacion-pc.txt
           exit ${PIPESTATUS[0]}
+      - name: Jugar con joysticks simulados
+        timeout-minutes: 10
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then
+            sudo apt-get install -y -qq openbox libevdev2 "linux-modules-extra-$(uname -r)" > /dev/null || true
+            sudo modprobe uinput
+            echo 'SUBSYSTEM=="input", MODE="0666"' | sudo tee /etc/udev/rules.d/99-prueba.rules
+            sudo udevadm control --reload-rules
+            sudo chmod 666 /dev/uinput
+            pip install --quiet pillow vgamepad==0.2.0
+            xvfb-run -a -s "-screen 0 1280x800x24" sh -c 'openbox & sleep 1; python3 herramientas/prueba_joystick.py \
+              app/build/compose/binaries/main/app/Arcadelia/bin/Arcadelia fotos' 2>&1 | tee -a compilacion-pc.txt
+          else
+            # El controlador que simula mandos de Xbox viene dentro del paquete.
+            pip download --quiet --no-deps --no-binary :all: vgamepad==0.2.0 -d vg || true
+            tar xzf vg/vgamepad-0.2.0.tar.gz -C vg
+            MSYS_NO_PATHCONV=1 msiexec /i "$(cygpath -w vg/vgamepad-0.2.0/vgamepad/win/vigem/install/x64/ViGEmBusSetup_x64.msi)" /qn
+            sleep 5
+            pip install --quiet pillow vgamepad==0.2.0
+            python herramientas/prueba_joystick.py app/build/compose/binaries/main/app/Arcadelia/Arcadelia.exe fotos 2>&1 | tee -a compilacion-pc.txt
+          fi
+        env: { VGAMEPAD_SKIP_VIGEMBUS_INSTALL: "true" }
       - name: Empaquetar
         run: |
           mkdir salida

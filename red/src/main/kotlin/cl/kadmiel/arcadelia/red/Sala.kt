@@ -37,7 +37,7 @@ class Sala(
         @Volatile var rapido = false  // ya llegaron botones por UDP
     }
 
-    /** Puestos ya ocupados por joysticks del propio equipo: los teléfonos entran después. */
+    /** Puestos ocupados por joysticks del propio equipo, un bit por cada uno: los teléfonos toman los otros. */
     @Volatile var reservados = 0
 
     private val azar = SecureRandom()
@@ -186,7 +186,7 @@ class Sala(
                 // El mismo teléfono que vuelve recupera su puesto.
                 var i = puestos.indexOfFirst { it?.ficha == ficha }
                 if (i >= 0) runCatching { puestos[i]!!.socket.close() } else {
-                    i = puestos.indices.firstOrNull { it >= reservados && puestos[it] == null }
+                    i = puestos.indices.firstOrNull { reservados and (1 shl it) == 0 && puestos[it] == null }
                         ?: puestos.indexOfFirst { it == null }
                 }
                 if (i < 0) { enviar("NO llena"); return false }

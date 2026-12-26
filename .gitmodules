@@ -7,3 +7,7 @@
 [submodule "terceros/croom"]
 	path = terceros/croom
 	url = https://github.com/pinobatch/croom-nes
+[submodule "terceros/sdl"]
+	path = terceros/sdl
+	url = https://github.com/libsdl-org/SDL
+	shallow = true
