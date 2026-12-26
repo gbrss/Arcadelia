@@ -1,0 +1,39 @@
+=== lector directo
+App name: ver_mandos.exe
+App version: <unspecified>
+App ID: <unspecified>
+SDL revision: SDL-3.4.22-HEAD-HASH-NOTFOUND
+abrir 1 
+abiertos 0, SDL ve 0, error: 
+abiertos 1, SDL ve 1, error: Failed to enumerate directory: The system cannot find the path specified.
+  Wireless Controller 054c:05c4 conocido=1 ruta=\\?\HID#VID_054C&PID_05C4&REV_0100#2&130C1E12&0&0000#{4D1E55B2-F16F-11CF-88CB-001111000030}
+  mapa 03009b514c050000c405000000000000,PS4 Controller,a:b1,b:b2,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,leftstick:b10,lefttrigger:a3,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:a4,rightx:a2,righty:a5,start:b9,touchpad:b13,x:b0,y:b3,
+botones 10000
+botones 0
+botones 8
+botones 0
+=== app 0.2.3 por DirectInput
+bien  la app abre
+FALLA la ventana queda al frente
+bien  descubre el joystick al conectarlo
+bien  al apretar es el jugador 1
+bien  abre un juego
+bien  Start mueve el juego
+bien  un teléfono entra como jugador 2 (['OK', '2', '-326114148'])
+bien  Start y Select juntos abren el menú
+bien  la palanca elige y A confirma: guarda la partida
+bien  descubre un segundo joystick
+bien  toma el puesto que dejó el teléfono
+bien  nota que se desconectó
+bien  queda en pausa
+bien  la cruz baja por el menú y sale al inicio
+bien  la app sigue abierta
+Sala: http://172.19.192.1:47801/?c=0381
+Versi�n 0.2.3: al d�a
+Joystick: PS4 Controller conectado
+Joystick: PS4 Controller es el jugador 1
+Joystick: PS4 Controller conectado
+Joystick: PS4 Controller es el jugador 2
+Joystick: PS4 Controller se desconect�
+
+1 fallos
