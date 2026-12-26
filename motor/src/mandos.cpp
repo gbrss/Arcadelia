@@ -12,12 +12,20 @@ namespace arcadelia {
 namespace {
 constexpr int CENTRO = 16000;  // media palanca: menos que eso es descanso
 
-uint32_t cruz(int x, int y) {
-    return (x < -CENTRO ? MANDO_IZQUIERDA : 0u) | (x > CENTRO ? MANDO_DERECHA : 0u) |
-           (y < -CENTRO ? MANDO_ARRIBA : 0u) | (y > CENTRO ? MANDO_ABAJO : 0u);
+// La palanca como ocho direcciones. Para soltarse tiene que volver más al centro de lo que
+// hizo falta para activarla: así no parpadea en el borde.
+uint32_t palanca(int x, int y, bool& inclinada) {
+    const int64_t limite = inclinada ? 11000 : 15000;
+    inclinada = int64_t(x) * x + int64_t(y) * y > limite * limite;
+    if (!inclinada) return 0;
+    const double ax = std::abs(x), ay = std::abs(y);
+    uint32_t m = 0;
+    if (ax > ay * .41) m |= x < 0 ? MANDO_PALANCA_IZQUIERDA : MANDO_PALANCA_DERECHA;
+    if (ay > ax * .41) m |= y < 0 ? MANDO_PALANCA_ARRIBA : MANDO_PALANCA_ABAJO;
+    return m;
 }
 
-uint32_t leer_conocido(SDL_Gamepad* g) {
+uint32_t leer_conocido(SDL_Gamepad* g, bool& inclinada) {
     struct { SDL_GamepadButton boton; uint32_t bit; } const tabla[] = {
         {SDL_GAMEPAD_BUTTON_SOUTH, MANDO_SUR}, {SDL_GAMEPAD_BUTTON_EAST, MANDO_ESTE},
         {SDL_GAMEPAD_BUTTON_WEST, MANDO_OESTE}, {SDL_GAMEPAD_BUTTON_NORTH, MANDO_NORTE},
@@ -28,11 +36,11 @@ uint32_t leer_conocido(SDL_Gamepad* g) {
     };
     uint32_t m = 0;
     for (auto& t : tabla) if (SDL_GetGamepadButton(g, t.boton)) m |= t.bit;
-    return m | cruz(SDL_GetGamepadAxis(g, SDL_GAMEPAD_AXIS_LEFTX), SDL_GetGamepadAxis(g, SDL_GAMEPAD_AXIS_LEFTY));
+    return m | palanca(SDL_GetGamepadAxis(g, SDL_GAMEPAD_AXIS_LEFTX), SDL_GetGamepadAxis(g, SDL_GAMEPAD_AXIS_LEFTY), inclinada);
 }
 
 // Un joystick que SDL no conoce: el orden de botones más común en los USB genéricos.
-uint32_t leer_generico(SDL_Joystick* j) {
+uint32_t leer_generico(SDL_Joystick* j, bool& inclinada) {
     static const uint32_t botones[] = {MANDO_SUR, MANDO_ESTE, MANDO_OESTE, MANDO_NORTE};
     uint32_t m = 0;
     const int n = SDL_GetNumJoystickButtons(j);
@@ -47,7 +55,7 @@ uint32_t leer_generico(SDL_Joystick* j) {
         if (h & SDL_HAT_LEFT) m |= MANDO_IZQUIERDA;
         if (h & SDL_HAT_RIGHT) m |= MANDO_DERECHA;
     }
-    if (SDL_GetNumJoystickAxes(j) >= 2) m |= cruz(SDL_GetJoystickAxis(j, 0), SDL_GetJoystickAxis(j, 1));
+    if (SDL_GetNumJoystickAxes(j) >= 2) m |= palanca(SDL_GetJoystickAxis(j, 0), SDL_GetJoystickAxis(j, 1), inclinada);
     return m;
 }
 
@@ -127,7 +135,7 @@ void Mandos::revisar() {
         const auto ya = std::find_if(abiertos_.begin(), abiertos_.end(), [&](const Abierto& a) { return a.id == id; });
         const bool nuevo = ya == abiertos_.end();
         const size_t donde = nuevo ? abiertos_.size() : size_t(ya - abiertos_.begin());
-        Abierto a = nuevo ? Abierto{id, nullptr, nullptr} : *ya;
+        Abierto a = nuevo ? Abierto{id, nullptr, nullptr, false, {}, {}} : *ya;
         Mando m = nuevo ? Mando{} : estado_[donde];
         SDL_Joystick* j = a.conocido ? SDL_GetGamepadJoystick(a.conocido) : a.generico;
         if (!j) {
@@ -171,12 +179,30 @@ const std::vector<Mando>& Mandos::leer() {
     if (falta && SDL_GetTicks() > reintento_) { cambio = true; reintento_ = SDL_GetTicks() + 3000; }
     if (cambio) revisar();
     for (size_t i = 0; i < abiertos_.size(); ++i) {
-        const auto& a = abiertos_[i];
-        estado_[i].botones = a.conocido ? leer_conocido(a.conocido) : a.generico ? leer_generico(a.generico) : 0;
+        auto& a = abiertos_[i];
+        estado_[i].botones = a.conocido ? leer_conocido(a.conocido, a.palanca) : a.generico ? leer_generico(a.generico, a.palanca) : 0;
         SDL_Joystick* j = a.conocido ? SDL_GetGamepadJoystick(a.conocido) : a.generico;
         estado_[i].crudo = j ? leer_crudo(j) : 0;
+        for (int e = 0, n = j ? std::min(SDL_GetNumJoystickAxes(j), 8) : 0; e < n; ++e) {
+            const Sint16 v = SDL_GetJoystickAxis(j, e);
+            a.minimo[e] = std::min(a.minimo[e], v);
+            a.maximo[e] = std::max(a.maximo[e], v);
+        }
     }
     return estado_;
+}
+
+std::string Mandos::recorridos() const {
+    std::string s;
+    for (size_t i = 0; i < abiertos_.size(); ++i) {
+        const auto& a = abiertos_[i];
+        SDL_Joystick* j = a.conocido ? SDL_GetGamepadJoystick(a.conocido) : a.generico;
+        const int n = j ? std::min(SDL_GetNumJoystickAxes(j), 8) : 0;
+        if (n <= 0) continue;
+        s += "Recorrido de los ejes de " + estado_[i].nombre + ":";
+        for (int e = 0; e < n; ++e) s += " " + std::to_string(e + 1) + " de " + std::to_string(a.minimo[e]) + " a " + std::to_string(a.maximo[e]) + (e + 1 < n ? "," : "\n");
+    }
+    return s;
 }
 
 }  // namespace arcadelia

@@ -92,6 +92,36 @@ class MandosLocalesTest {
         assertEquals(0, m.mascara(0), "y no pasa al juego hasta soltarlo")
     }
 
+    @Test fun laPalancaSirveAunqueLaCruzEsteAsignada() {
+        fun palanca(cruz: Int) = cruz shl Fisico.PASO
+        m.conectar(1, "NGC")
+        jugando = true
+        m.apretar(1, palanca(Boton.IZQUIERDA or Boton.ARRIBA), setOf(32, 34)); assertEquals(Boton.IZQUIERDA or Boton.ARRIBA, m.mascara(0))
+        // Asigna la cruz a mano, como al elegir «Asignar todos los botones».
+        var a = Asignacion().con(Destino.ARRIBA, 48, Boton.ARRIBA).con(Destino.DERECHA, 49, Boton.DERECHA)
+            .con(Destino.ABAJO, 50, Boton.ABAJO).con(Destino.IZQUIERDA, 51, Boton.IZQUIERDA)
+        m.asignar("NGC", a)
+        assertEquals(Boton.IZQUIERDA or Boton.ARRIBA, m.mascara(0))
+        m.apretar(1, Boton.DERECHA, setOf(49)); assertEquals(Boton.DERECHA, m.mascara(0))
+        // Lo mismo en el menú, y se puede desactivar.
+        m.apretar(1, 0); jugando = false
+        m.apretar(1, palanca(Boton.ABAJO), setOf(35)); assertEquals(Boton.ABAJO, m.mascara(0))
+        a = a.copy(palanca = false)
+        assertEquals(a, Asignacion.leer(a.escrita())); assertTrue(Asignacion.leer("A=2 anula=0").palanca)
+        m.asignar("NGC", a); assertEquals(0, m.mascara(0))
+        // Una palanca al revés se corrige asignándola: ya no mueve hacia los dos lados.
+        m.asignar("NGC", Asignacion().con(Destino.ARRIBA, 35, palanca(Boton.ABAJO)))
+        assertEquals(Boton.ARRIBA, m.mascara(0))
+        m.apretar(1, Boton.ARRIBA, setOf(48)); assertEquals(Boton.ARRIBA, m.mascara(0), "y la cruz sigue")
+    }
+
+    @Test fun startYSelectDelJugadorDosTambienSonDelUno() {
+        val dos = Boton.START or Boton.A or Boton.DERECHA
+        assertEquals(Boton.B or Boton.START to dos, repartir(Boton.B, dos, compartir = true))
+        assertEquals(Boton.B to dos, repartir(Boton.B, dos, compartir = false))
+        assertEquals(Boton.START to 0, repartir(Boton.START, 0, compartir = true))
+    }
+
     @Test fun unJoystickQueNadieReconoceTambienJuega() {
         m.conectar(1, "Sin mapa")
         assertEquals(Cambio.TOMA_PUESTO, m.apretar(1, 0, setOf(20)))

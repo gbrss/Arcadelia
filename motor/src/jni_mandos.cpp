@@ -33,11 +33,12 @@ JNI(jint, leer)(JNIEnv* env, jobject, jintArray destino) {
 JNI(jint, serie)(JNIEnv*, jobject) { return mandos.serie(); }
 
 // En bytes UTF-8: los nombres vienen del fabricante y pueden traer cualquier cosa.
-// dato: 0 nombre, 1 modelo, 2 fallo, 3 diagnóstico de todos.
+// dato: 0 nombre, 1 modelo, 2 fallo, 3 diagnóstico de todos, 4 recorrido de los ejes de todos.
 JNI(jbyteArray, texto)(JNIEnv* env, jobject, jint cual, jint dato) {
     const auto& todos = mandos.estado();
     std::string s;
     if (dato == 3) s = mandos.diagnostico();
+    else if (dato == 4) s = mandos.recorridos();
     else if (cual >= 0 && size_t(cual) < todos.size())
         s = dato == 0 ? todos[cual].nombre : dato == 1 ? todos[cual].modelo : todos[cual].fallo;
     jbyteArray r = env->NewByteArray(static_cast<jsize>(s.size()));

@@ -69,6 +69,7 @@ class MandosFisicos(
     }
 
     fun nombreEntrada(codigo: Int): String {
+        if (codigo in EJE until EJE + 4) return "Palanca " + listOf("izquierda", "derecha", "arriba", "abajo")[codigo - EJE]
         if (codigo >= EJE) return MotionEvent.axisToString((codigo - EJE) / 2).removePrefix("AXIS_") + if (codigo % 2 == 0) " -" else " +"
         return KeyEvent.keyCodeToString(codigo).removePrefix("KEYCODE_").removePrefix("BUTTON_").replace('_', ' ')
     }
@@ -88,15 +89,15 @@ class MandosFisicos(
 
     fun movimiento(e: MotionEvent): Boolean {
         if (e.source and InputDevice.SOURCE_JOYSTICK != InputDevice.SOURCE_JOYSTICK) return false
-        fun eje(a: Int, b: Int) = e.getAxisValue(a).let { if (kotlin.math.abs(it) > .5f) it else e.getAxisValue(b) }
-        val x = eje(MotionEvent.AXIS_HAT_X, MotionEvent.AXIS_X)
-        val y = eje(MotionEvent.AXIS_HAT_Y, MotionEvent.AXIS_Y)
-        var m = 0
-        if (x < -.5f) m = m or Boton.IZQUIERDA
-        if (x > .5f) m = m or Boton.DERECHA
-        if (y < -.5f) m = m or Boton.ARRIBA
-        if (y > .5f) m = m or Boton.ABAJO
-        palancas[e.deviceId] = m
+        fun cruz(x: Float, y: Float, minimo: Float) = (if (x < -minimo) Boton.IZQUIERDA else 0) or (if (x > minimo) Boton.DERECHA else 0) or
+            (if (y < -minimo) Boton.ARRIBA else 0) or (if (y > minimo) Boton.ABAJO else 0)
+        // La palanca, en ocho direcciones. Se suelta más al centro de donde se activa: así no parpadea en el borde.
+        val x = e.getAxisValue(MotionEvent.AXIS_X)
+        val y = e.getAxisValue(MotionEvent.AXIS_Y)
+        val estaba = (palancas[e.deviceId] ?: 0) and Fisico.PALANCA != 0
+        val largo = kotlin.math.hypot(x, y)
+        val palanca = if (largo > if (estaba) .34f else .46f) cruz(x / largo, y / largo, .38f) else 0
+        palancas[e.deviceId] = cruz(e.getAxisValue(MotionEvent.AXIS_HAT_X), e.getAxisValue(MotionEvent.AXIS_HAT_Y), .5f) or (palanca shl Fisico.PASO)
         ejes[e.deviceId] = EJES.flatMap { a ->
             val v = e.getAxisValue(a)
             if (v < -.6f) listOf(EJE + a * 2) else if (v > .6f) listOf(EJE + a * 2 + 1) else emptyList()

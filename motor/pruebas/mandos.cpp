@@ -53,11 +53,23 @@ int main() {
     comprobar(todos, "cada botón da su bit y se suelta");
     SDL_SetJoystickVirtualAxis(ja, SDL_GAMEPAD_AXIS_LEFTX, -32000);
     SDL_SetJoystickVirtualAxis(ja, SDL_GAMEPAD_AXIS_LEFTY, 32000);
-    comprobar(leer().back().botones == (MANDO_IZQUIERDA | MANDO_ABAJO), "la palanca sirve de cruz, también en diagonal");
+    comprobar(leer().back().botones == (MANDO_PALANCA_IZQUIERDA | MANDO_PALANCA_ABAJO), "la palanca da ocho direcciones, aparte de la cruz");
     comprobar(m.leer().back().crudo == ((1ull << 32) | (1ull << 35)), "los ejes sin interpretar");
     SDL_SetJoystickVirtualAxis(ja, SDL_GAMEPAD_AXIS_LEFTX, 6000);
     SDL_SetJoystickVirtualAxis(ja, SDL_GAMEPAD_AXIS_LEFTY, -6000);
     comprobar(leer().back().botones == 0, "una palanca algo corrida no mueve nada");
+    comprobar(m.recorridos().find("1 de -32000 a 6000, 2 de -6000 a 32000") != std::string::npos, "anota hasta dónde llega cada eje");
+    SDL_SetJoystickVirtualAxis(ja, SDL_GAMEPAD_AXIS_LEFTY, 0);
+    SDL_SetJoystickVirtualAxis(ja, SDL_GAMEPAD_AXIS_LEFTX, 13000);
+    comprobar(leer().back().botones == 0, "a medio camino todavía no cuenta");
+    SDL_SetJoystickVirtualAxis(ja, SDL_GAMEPAD_AXIS_LEFTX, 20000);
+    comprobar(leer().back().botones == MANDO_PALANCA_DERECHA, "inclinada cuenta");
+    SDL_SetJoystickVirtualAxis(ja, SDL_GAMEPAD_AXIS_LEFTX, 13000);
+    SDL_SetJoystickVirtualButton(ja, SDL_GAMEPAD_BUTTON_DPAD_UP, true);
+    comprobar(leer().back().botones == (MANDO_PALANCA_DERECHA | MANDO_ARRIBA), "no parpadea en el borde, y convive con la cruz");
+    SDL_SetJoystickVirtualButton(ja, SDL_GAMEPAD_BUTTON_DPAD_UP, false);
+    SDL_SetJoystickVirtualAxis(ja, SDL_GAMEPAD_AXIS_LEFTX, 0);
+    comprobar(leer().back().botones == 0, "al centro se suelta");
 
     const auto b = conectar(SDL_JOYSTICK_TYPE_ARCADE_STICK, "Generico USB", 10, 2, 1);
     comprobar(leer().size() == base + 2, "un segundo joystick, de otro tipo");

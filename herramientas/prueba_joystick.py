@@ -145,13 +145,16 @@ try:
     juego = foto("03-juego")
     comprobar(distinta(inicio, juego), "abre un juego")
     pulsar(uno, "start", espera=2)
-    pulsar(uno, "start", espera=2)
     jugando = foto("04-jugando")
     comprobar(distinta(juego, jugando), "Start mueve el juego")
 
     c = Control("127.0.0.1", int(sala.group(1)), sala.group(2), "Robot")
     comprobar(c.respuesta[:2] == ["OK", "2"], f"un teléfono entra como jugador 2 ({c.respuesta})")
     time.sleep(3)
+    titulo = foto("04b-titulo")
+    c.pulsar(8)  # el juego solo mira el Start del primer mando
+    time.sleep(2)
+    comprobar(distinta(titulo, foto("04c-start-del-dos")), "Start del jugador 2 también mueve el juego")
 
     antes = foto("05-antes-del-menu")
     pulsar(uno, "start", "select")
@@ -191,7 +194,8 @@ try:
     inicio = foto("13-inicio")
     pulsar(dos, "arriba", espera=0.5)
     pulsar(dos, "sur")
-    abre = cambio(inicio, foto("14-opciones"))
+    opciones = foto("14-opciones")
+    abre = cambio(inicio, opciones)
     comprobar(abre > 0.12, f"abre Opciones con el joystick ({abre:.3f})")
     pulsar(dos, "sur")
     foto("15-controles")
@@ -222,10 +226,10 @@ try:
         pulsar(dos, "sur", espera=0.6)  # ahora es B: vuelve
     de_vuelta = cambio(inicio, foto("21-de-vuelta"))
     comprobar(de_vuelta < 0.12, f"B vuelve al inicio ({de_vuelta:.3f})")
-    pulsar(dos, "abajo", espera=0.5)
+    palanca(dos, 0.0, 1.0)  # la cruz quedó asignada a mano y la palanca igual mueve
     pulsar(dos, "este", espera=3)  # ahora es A: continúa la partida
     juego = foto("22-juega-con-lo-asignado")
-    comprobar(distinta(inicio, juego), "A abre el juego")
+    comprobar(distinta(inicio, juego) and distinta(opciones, juego), "la palanca baja y A abre el juego")
     mantener(dos, "start", 1.4)
     menu = foto("23-start-mantenido")
     comprobar(distinta(juego, menu), "mantener Start abre el menú")

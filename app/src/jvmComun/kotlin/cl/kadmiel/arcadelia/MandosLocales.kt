@@ -10,6 +10,9 @@ object Fisico {
     const val CENTRO = 1 shl 20
     /** El botón del logo o la palanca izquierda apretada: abre y cierra el menú. */
     const val MENU = 1 shl 21
+    /** La palanca, en el mismo orden que la cruz y [PASO] bits más arriba. Va aparte para que asignar una no apague la otra. */
+    const val PALANCA = 0xf shl 22
+    const val PASO = 18
     const val CRUZ = Boton.ARRIBA or Boton.ABAJO or Boton.IZQUIERDA or Boton.DERECHA
 }
 
@@ -31,18 +34,23 @@ enum class Destino(val bit: Int, val nombre: String) {
  * `anula`, qué significaban antes esas entradas, para que un botón no haga dos cosas.
  * Lo que no está asignado sigue como lo reconoce el sistema.
  */
-data class Asignacion(val codigos: Map<Destino, Int> = emptyMap(), val anula: Int = 0) {
+data class Asignacion(
+    val codigos: Map<Destino, Int> = emptyMap(),
+    val anula: Int = 0,
+    /** La palanca mueve igual que la cruz, aunque la cruz esté asignada a mano. */
+    val palanca: Boolean = true,
+) {
     fun con(d: Destino, codigo: Int, antes: Int) =
-        Asignacion(codigos.filterValues { it != codigo } + (d to codigo), anula or antes)
+        copy(codigos = codigos.filterValues { it != codigo } + (d to codigo), anula = anula or antes)
 
-    fun escrita() = codigos.entries.joinToString(" ") { "${it.key.name}=${it.value}" } + " anula=$anula"
+    fun escrita() = codigos.entries.joinToString(" ") { "${it.key.name}=${it.value}" } + " anula=$anula" + if (palanca) "" else " palanca=0"
 
     companion object {
         fun leer(texto: String?): Asignacion {
             val pares = texto.orEmpty().split(' ').mapNotNull { p ->
                 p.substringAfter('=', "").toIntOrNull()?.let { p.substringBefore('=') to it }
             }.toMap()
-            return Asignacion(Destino.entries.mapNotNull { d -> pares[d.name]?.let { d to it } }.toMap(), pares["anula"] ?: 0)
+            return Asignacion(Destino.entries.mapNotNull { d -> pares[d.name]?.let { d to it } }.toMap(), pares["anula"] ?: 0, pares["palanca"] != 0)
         }
     }
 }
@@ -168,7 +176,7 @@ class MandosLocales(
 
     /** Lo que está apretado no cuenta hasta soltarlo: el botón que eligió en el menú no dispara en el juego, ni al revés. */
     fun retener() = mandos.values.forEach { m ->
-        m.retenidos = m.botones and Fisico.CRUZ.inv()
+        m.retenidos = m.botones and (Fisico.CRUZ or Fisico.PALANCA).inv()
         val cruz = m.asignacion.codigos.filterKeys { it.bit and Fisico.CRUZ != 0 }.values
         m.crudoRetenido = m.crudo - cruz.toSet()
     }
@@ -185,6 +193,7 @@ class MandosLocales(
         val b = m.botones and a.anula.inv() and (if (retener) m.retenidos.inv() else -1)
         fun hay(bits: Int) = b and bits != 0
         var r = b and (Fisico.CRUZ or Boton.START or Boton.SELECT)
+        if (a.palanca) r = r or ((b and Fisico.PALANCA) ushr Fisico.PASO)
         if (jugando) {
             // Por posición, como en la NES: A a la derecha y B abajo.
             if (hay(Fisico.ESTE or Fisico.NORTE)) r = r or Boton.A
@@ -195,11 +204,19 @@ class MandosLocales(
             if (hay(si or Fisico.CENTRO)) r = r or Boton.A
             if (hay(atras)) r = r or Boton.B
         }
-        // Lo asignado a mano reemplaza a lo que reconoció el sistema.
-        for (d in a.codigos.keys) if (d != Destino.MENU) r = r and d.bit.inv()
+        // Un botón asignado a mano reemplaza al que reconoció el sistema. Las direcciones se suman:
+        // la cruz y la palanca sirven a la vez, y lo que se asignó ya no significa lo de antes.
+        for (d in a.codigos.keys) if (d != Destino.MENU && d.bit and Fisico.CRUZ == 0) r = r and d.bit.inv()
         for ((d, codigo) in a.codigos) {
             if (d != Destino.MENU && codigo in m.crudo && !(retener && codigo in m.crudoRetenido)) r = r or d.bit
         }
         return r
     }
 }
+
+/**
+ * Lo que recibe el juego de cada jugador. En la NES casi todos los juegos miran Start y Select
+ * solo en el primer mando: con `compartir`, los del segundo también cuentan como del primero.
+ */
+fun repartir(uno: Int, dos: Int, compartir: Boolean): Pair<Int, Int> =
+    (if (compartir) uno or (dos and (Boton.START or Boton.SELECT)) else uno) to dos

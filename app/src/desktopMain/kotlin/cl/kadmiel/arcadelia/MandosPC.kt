@@ -11,7 +11,7 @@ private object MandosNativo {
     external fun leer(destino: IntArray): Int
     /** Cambia cuando se conecta, se desconecta o falla alguno. */
     external fun serie(): Int
-    /** dato: 0 nombre, 1 modelo, 2 fallo, 3 diagnóstico de todos. */
+    /** dato: 0 nombre, 1 modelo, 2 fallo, 3 diagnóstico de todos, 4 recorrido de los ejes. */
     external fun texto(cual: Int, dato: Int): ByteArray
 }
 
@@ -19,8 +19,9 @@ private object MandosNativo {
 class MandosPC(private val consola: Consola) {
     /** Solo se escucha con la ventana al frente: el joystick puede ser de otro programa. */
     @Volatile var alFrente = false
-    @Volatile var diagnostico = ""
-        private set
+    @Volatile private var detalle = ""
+    @Volatile private var ejes = ""
+    val diagnostico get() = detalle + ejes
 
     fun iniciar() {
         // Se lee cada 4 ms en su propio hilo, para que el botón llegue en el cuadro siguiente.
@@ -38,15 +39,17 @@ class MandosPC(private val consola: Consola) {
         val datos = IntArray(5 * 16)
         var antes = emptyMap<Int, Leido>()
         var serie = -1
+        var vuelta = 0
         while (true) {
             val n = MandosNativo.leer(datos)
             MandosNativo.serie().let {
                 if (it == serie) return@let
                 serie = it
                 val nuevo = texto(0, 3)
-                if (nuevo != diagnostico) print(nuevo)
-                diagnostico = nuevo
+                if (nuevo != detalle) print(nuevo)
+                detalle = nuevo
             }
+            if (consola.ajustes.abierto && vuelta++ % 50 == 0) ejes = texto(0, 4)
             val escucha = alFrente || consola.ajustes.enSegundoPlano
             val ahora = LinkedHashMap<Int, Leido>()
             for (i in 0 until n) {
@@ -89,6 +92,8 @@ class MandosPC(private val consola: Consola) {
 /** Los códigos de `Mando.crudo` en mandos.h. Los botones se cuentan desde 1, como en Windows. */
 internal fun nombreEntradaPC(codigo: Int) = when {
     codigo < 32 -> "Botón ${codigo + 1}"
+    // En casi todos, los dos primeros ejes son la palanca.
+    codigo < 36 -> "Palanca " + listOf("izquierda", "derecha", "arriba", "abajo")[codigo - 32]
     codigo < 48 -> "Eje ${(codigo - 32) / 2 + 1} " + if (codigo % 2 == 0) "-" else "+"
     else -> "Cruz " + listOf("arriba", "derecha", "abajo", "izquierda")[(codigo - 48) % 4]
 }

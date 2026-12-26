@@ -77,7 +77,7 @@ Las primeras consolas serán NES, SNES, Mega Drive, Game Boy y Game Boy Advance.
 2. En cada teléfono, conectado al mismo Wi-Fi, escanéalo con la cámara. O abre la app y toca **Conectar a una sala**.
 3. Elige el juego con la cruz y **A**. El botón **Pausa** abre el menú.
 
-¿Tienes un joystick? Conéctalo a la pantalla por USB o Bluetooth y aprieta un botón: tomas el primer puesto libre, y el otro puede ser un teléfono. **Start y Select juntos**, o Start apretado un segundo, abren el menú. Si algún botón no responde como esperas, entra a **Opciones → Controles**: ahí puedes probarlo y asignar cada botón. En un PC también sirve el teclado: flechas, X, Z, Enter y Mayúscula.
+¿Tienes un joystick? Conéctalo a la pantalla por USB o Bluetooth y aprieta un botón: tomas el primer puesto libre, y el otro puede ser un teléfono. La palanca analógica mueve igual que la cruz. **Start y Select juntos**, o Start apretado un segundo, abren el menú, y los dos sirven desde cualquier jugador. Si algún botón no responde como esperas, entra a **Opciones → Controles**: ahí puedes probarlo y asignar cada botón. En un PC también sirve el teclado: flechas, X, Z, Enter y Mayúscula.
 
 ¿No hay TV? En un teléfono o tableta toca **Crear sala** y los demás se conectan a él.
 

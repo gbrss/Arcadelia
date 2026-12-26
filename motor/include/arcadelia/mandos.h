@@ -23,6 +23,11 @@ enum : uint32_t {
     MANDO_OESTE = 1u << 18,
     MANDO_NORTE = 1u << 19,
     MANDO_MENU = 1u << 21,
+    // La palanca va aparte de la cruz: así asignar una a mano no apaga la otra.
+    MANDO_PALANCA_ARRIBA = 1u << 22,
+    MANDO_PALANCA_ABAJO = 1u << 23,
+    MANDO_PALANCA_IZQUIERDA = 1u << 24,
+    MANDO_PALANCA_DERECHA = 1u << 25,
 };
 
 struct Mando {
@@ -49,6 +54,8 @@ public:
     int serie() const { return serie_; }
     // Lo que ve SDL, en texto, para pedir ayuda.
     const std::string& diagnostico() const { return diagnostico_; }
+    // Hasta dónde se ha movido cada eje, para saber si una palanca responde.
+    std::string recorridos() const;
     // Lo último que se leyó.
     const std::vector<Mando>& estado() const { return estado_; }
 
@@ -58,6 +65,8 @@ private:
         uint32_t id;
         SDL_Gamepad* conocido;
         SDL_Joystick* generico;
+        bool palanca;  // está inclinada
+        int16_t minimo[8], maximo[8];
     };
     void revisar();
     std::vector<Abierto> abiertos_;

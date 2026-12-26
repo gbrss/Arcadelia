@@ -269,8 +269,9 @@ class Consola(private val p: Plataforma) {
         startApretado = juego != null && !menu && todos and Boton.START != 0
         if (ajustes.captura) return
         if (juego != null && !menu) {
-            p.motor.botones(0, uno)
-            p.motor.botones(1, dos)
+            val (primero, segundo) = repartir(uno, dos, ajustes.startDeTodos)
+            p.motor.botones(0, primero)
+            p.motor.botones(1, segundo)
             // Start y Select juntos abren el menú en joysticks sin botón propio.
             val ambos = Boton.START or Boton.SELECT
             if (todos and ambos == ambos && nuevos and ambos != 0) abrirMenu()

@@ -44,6 +44,9 @@ class Ajustes(private val p: Plataforma, private val mandos: MandosLocales, priv
 
     var menuConStart by mutableStateOf(p.preferencia("menuConStart") != "no")
         private set
+    /** Start y Select del jugador 2 también son del 1: casi ningún juego de NES mira los del segundo mando. */
+    var startDeTodos by mutableStateOf(p.preferencia("startDeTodos") != "no")
+        private set
     var enSegundoPlano by mutableStateOf(p.preferencia("segundoPlano") == "si")
         private set
 
@@ -92,6 +95,7 @@ class Ajustes(private val p: Plataforma, private val mandos: MandosLocales, priv
                 if (todos.isEmpty()) add(Fila("No se detecta ningún joystick. Conéctalo por USB o Bluetooth y aparecerá aquí."))
                 todos.forEach { m -> add(Fila(m.nombre, situacion(m), true) { entrar(Pagina.Joystick(m.id, m.nombre)) }) }
                 add(Fila("Mantener Start abre el menú", siNo(menuConStart)) { menuConStart = !menuConStart; recordar("menuConStart", menuConStart) })
+                add(Fila("Start y Select también del jugador 2", siNo(startDeTodos)) { startDeTodos = !startDeTodos; recordar("startDeTodos", startDeTodos) })
                 if (p.tieneVentana) add(Fila("Usar el joystick con otra ventana al frente", siNo(enSegundoPlano)) {
                     enSegundoPlano = !enSegundoPlano
                     recordar("segundoPlano", enSegundoPlano)
@@ -109,7 +113,10 @@ class Ajustes(private val p: Plataforma, private val mandos: MandosLocales, priv
                     }
                     add(Fila("Jugador", situacion(m)) { mandos.rotarPuesto(m.id); c.puestosCambiaron(); pulso++ })
                     add(Fila("Probar los botones", entra = true) { entrar(Pagina.Probar(m.id)) })
-                    add(Fila("Asignar todos los botones", entra = true) { asignar(m, Destino.entries, Asignacion()) })
+                    add(Fila("Asignar todos los botones", entra = true) { asignar(m, Destino.entries, Asignacion(palanca = m.asignacion.palanca)) })
+                    add(Fila("Palanca analógica", if (m.asignacion.palanca) "Mueve como la cruz" else "Desactivada") {
+                        guardar(m.modelo, m.asignacion.copy(palanca = !m.asignacion.palanca))
+                    })
                     Destino.entries.forEach { d ->
                         add(Fila(d.nombre, m.asignacion.codigos[d]?.let(p::nombreEntrada) ?: "Automático") { asignar(m, listOf(d), m.asignacion) })
                     }
@@ -167,11 +174,14 @@ class Ajustes(private val p: Plataforma, private val mandos: MandosLocales, priv
         pulso++
         val q = pagina as? Pagina.Asignar ?: return
         val m = mandos.mando(id)?.takeIf { it.id == q.id } ?: return
-        val significaba = m.botones and antes.inv()
-        antes = m.botones
+        antes = antes and m.botones  // lo que ya venía apretado, hasta soltarlo
         ignorados = ignorados intersect m.crudo
         val nuevo = (m.crudo - ignorados).firstOrNull() ?: return
         ignorados = m.crudo
+        var significaba = m.botones and antes.inv()
+        antes = m.botones
+        // Una palanca en diagonal no dice cuál de sus dos direcciones se quiso asignar.
+        if (Integer.bitCount(significaba and Fisico.PALANCA) > 1) significaba = significaba and Fisico.PALANCA.inv()
         val usado = borrador.codigos.entries.firstOrNull { it.value == nuevo }?.key
         if (usado != null && usado in q.destinos.take(paso)) {
             c.aviso = "Ese botón ya es ${usado.nombre}"
