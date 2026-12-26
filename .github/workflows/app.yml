@@ -118,9 +118,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 23, gpu: swiftshader_indirect }  # la más antigua que se admite
-          - { api: 30, gpu: swiftshader_indirect }
-          - { api: 35, gpu: swangle_indirect }
+          - { api: 23, gpu: swiftshader_indirect, ram: 2048M, nucleos: 2 }  # la más antigua que se admite
+          - { api: 30, gpu: swiftshader_indirect, ram: 4096M, nucleos: 4 }
+          - { api: 35, gpu: swangle_indirect, ram: 4096M, nucleos: 4 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -134,12 +134,13 @@ jobs:
           sudo udevadm trigger --name-match=kvm
           pip install --quiet pillow
       - uses: reactivecircus/android-emulator-runner@v2
+        timeout-minutes: 20
         with:
           api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
-          ram-size: 4096M
-          cores: 4
+          ram-size: ${{ matrix.ram }}
+          cores: ${{ matrix.nucleos }}
           disable-animations: true
           emulator-options: -no-window -gpu ${{ matrix.gpu }} -skin 720x1600 -dpi-device 280 -no-snapshot -no-boot-anim -camera-back none
           script: python3 herramientas/prueba_android.py apk/*.apk viejo/*.apk fotos

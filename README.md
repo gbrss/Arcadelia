@@ -120,7 +120,7 @@ Teléfono o joystick ──UDP──▶ Pantalla ◀──WebRTC, solo botones�
 
 Cuando el teléfono es la consola, el control y el motor están en el mismo equipo y los botones no pasan por la red.
 
-**Versiones nuevas.** Cada publicación incluye un `version.properties` con el tamaño y la huella SHA-256 de cada paquete. La app lo consulta por HTTPS en GitHub y solo instala si la descarga coincide. En Windows y Linux, la versión nueva se abre primero desde una carpeta aparte y después reemplaza a la anterior, con vuelta atrás si algo falla. La versión se cambia en `gradle.properties`.
+**Versiones nuevas.** Cada publicación incluye un `version.properties` con el tamaño y la huella SHA-256 de cada paquete. La app lo consulta por HTTPS en GitHub y solo instala si la descarga coincide. En Windows y Linux, la versión nueva se abre primero desde una carpeta aparte y después reemplaza a la anterior, con vuelta atrás si algo falla. La versión se cambia en `gradle.properties`. Los Android anteriores al 10 usan la lista de certificados raíz de Mozilla incluida en la app, porque la suya ya no reconoce a GitHub.
 
 ## ⚖️ Juegos y derechos
 
@@ -141,5 +141,7 @@ cmake -S motor -B build/motor && cmake --build build/motor && ctest --test-dir b
 ```
 
 Los juegos incluidos se compilan desde su código fuente con `herramientas/juegos.sh` (necesita cc65).
+
+Los certificados raíz vienen de [certifi](https://github.com/certifi/python-certifi) (MPL-2.0).
 
 Incluye [FCEUmm](https://github.com/libretro/libretro-fceumm) (GPL-2.0 o posterior), [miniaudio](https://miniaud.io) y los juegos [Thwaite](https://github.com/pinobatch/thwaite-nes) y [Concentration Room](https://github.com/pinobatch/croom-nes) de Damian Yerrick (GPL-3.0).

@@ -3,6 +3,7 @@ package cl.kadmiel.arcadelia
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import java.io.File
+import javax.net.ssl.SSLSocketFactory
 
 /** El motor del juego (C++). Cada sistema carga su propia biblioteca. */
 interface Motor {
@@ -47,6 +48,8 @@ interface Plataforma {
     val sistema: String
     /** El nivel de Android, para no ofrecer una versión que no se puede instalar. */
     val nivel: Int get() = Int.MAX_VALUE
+    /** Certificados propios si los del sistema son demasiado antiguos. */
+    fun conexion(): SSLSocketFactory? = null
     val carpetaVersion: File
     /** Qué va a pasar al instalar, para la tarjeta. */
     val ayudaInstalar: String

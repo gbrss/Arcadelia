@@ -38,6 +38,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import cl.kadmiel.arcadelia.red.FalloVersion
+import cl.kadmiel.arcadelia.red.conexionSegura
 import java.io.File
 
 class MainActivity : ComponentActivity(), Plataforma {
@@ -154,6 +155,8 @@ class MainActivity : ComponentActivity(), Plataforma {
     override val ayudaInstalar get() =
         if (nivel >= 26) "Descarga lista. Confirma la instalación cuando Android lo pida; la primera vez hay que permitir instalar desde Arcadelia."
         else "Descarga lista. Confirma la instalación. Si Android la bloquea, activa «Orígenes desconocidos» en Seguridad, vuelve aquí y toca Instalar."
+    override fun conexion() =
+        if (nivel < 29) conexionSegura(assets.open("certificados.pem").bufferedReader().use { it.readText() }) else null
     override val carpetaVersion by lazy { File(cacheDir, "version") }
 
     /** Abre el instalador de Android, que comprueba la firma y pide confirmar. */

@@ -7,6 +7,8 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
 import java.util.Properties
+import javax.net.ssl.HttpsURLConnection
+import javax.net.ssl.SSLSocketFactory
 
 /** Una versión publicada y el archivo que le toca a este equipo. */
 class Publicada(val version: String, val resumen: String, val archivo: String, val bytes: Long, val sha256: String)
@@ -37,7 +39,11 @@ class Versiones(
     private val carpeta: File,
     /** El nivel de Android. Una versión que pide uno mayor no se ofrece. */
     private val nivel: Int = Int.MAX_VALUE,
+    /** Certificados propios, si los del sistema son demasiado antiguos (ver [conexionSegura]). */
+    private val segura: () -> SSLSocketFactory? = { null },
 ) {
+
+    private val seguraUna by lazy { segura() }
 
     /** La última versión publicada, o null si `actual` ya está al día. */
     fun buscar(actual: String): Publicada? {
@@ -122,6 +128,7 @@ class Versiones(
     }
 
     private fun conectar(direccion: String) = (URL(direccion).openConnection() as HttpURLConnection).apply {
+        if (this is HttpsURLConnection) seguraUna?.let { sslSocketFactory = it }
         connectTimeout = 15_000
         readTimeout = 30_000
         setRequestProperty("Accept-Encoding", "identity")

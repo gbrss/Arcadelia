@@ -37,7 +37,7 @@ class Novedad(
     /** Falso al ejecutar desde el código fuente: ahí no hay nada que actualizar. */
     val disponible = p.version.isNotEmpty() && p.fuente.isNotEmpty()
 
-    private val versiones = Versiones(p.fuente, p.sistema, p.carpetaVersion, p.nivel)
+    private val versiones = Versiones(p.fuente, p.sistema, p.carpetaVersion, p.nivel, p::conexion)
     private val hilo = Executors.newSingleThreadExecutor { r -> Thread(r, "version").apply { isDaemon = true } }
     private var paquete: File? = null
     private var revisada = 0L
@@ -64,7 +64,7 @@ class Novedad(
         revisada = System.currentTimeMillis()
         hilo.execute {
             val r = runCatching { versiones.buscar(p.version) }
-            println("Versión ${p.version}: " + r.fold({ if (it == null) "al día" else "hay una nueva, ${it.version}" }, { "${it.message}" }))
+            println("Versión ${p.version}: " + r.fold({ if (it == null) "al día" else "hay una nueva, ${it.version}" }, { "${it.message}" + (it.cause?.let { c -> " [$c]" } ?: "") }))
             System.out.flush()
             p.enPrincipal {
                 buscando = false

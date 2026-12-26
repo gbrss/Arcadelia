@@ -39,6 +39,7 @@ kotlin {
         val desktopMain by getting {
             dependsOn(jvmComun)
             resources.srcDir("src/androidMain/assets")  // los mismos juegos
+            resources.exclude("certificados.pem")
             dependencies {
                 implementation(compose.desktop.currentOs)
                 implementation("org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.10.2")
