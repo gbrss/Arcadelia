@@ -275,12 +275,10 @@ def actualizacion():
             foto(f"{16 + len(pasos)}-{paso.split()[0]}")
             tocar(*t[paso])
             if paso.startswith("allow"):
-                time.sleep(2.5)
-                foto("18b-permitido")
-                adb("shell", "input", "keyevent", "KEYCODE_BACK")
-        elif paso and paso.startswith("allow"):
-            anotar("sigue en la pantalla del permiso: atrás otra vez")
-            adb("shell", "input", "keyevent", "KEYCODE_BACK")
+                # Android 15 muestra la confirmación de inmediato; los anteriores, al volver atrás.
+                time.sleep(4)
+                if not {"update", "install"} & set(textos()):
+                    adb("shell", "input", "keyevent", "KEYCODE_BACK")
         time.sleep(1.5)
     anotar(f"pasos en Android: {pasos}; pedidos: {fuente.pedidos}")
     comprobar(listo, "Android instala la actualización")
