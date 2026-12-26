@@ -80,6 +80,12 @@ Las primeras consolas serán NES, SNES, Mega Drive, Game Boy y Game Boy Advance.
 
 ¿No hay TV? En un teléfono o tableta toca **Crear sala** y los demás se conectan a él.
 
+**Si un teléfono no logra entrar**
+
+- **Sin Wi-Fi en casa:** comparte internet desde un Android (zona Wi-Fi) y conecta ahí la TV o el PC. Ese mismo teléfono puede ser un control. Jugar casi no gasta datos: los botones no pasan por internet.
+- **Windows:** marca la red como privada y permite Arcadelia cuando el firewall pregunte. Si la red queda como pública, puede bloquear a los teléfonos.
+- **Segundo teléfono:** algunos Android no dejan que los equipos conectados a su zona Wi-Fi se vean entre sí. Entra el que comparte y el otro no. Prueba compartiendo desde el otro teléfono, o usa un Wi-Fi normal.
+
 **Actualizar**
 
 1. Cuando hay una versión nueva, aparece en el inicio. Elige **Actualizar**.
