@@ -1,0 +1,31 @@
+name: Rapida
+on: { push: { branches: [prueba-23] } }
+permissions: { contents: write }
+jobs:
+  win:
+    runs-on: windows-latest
+    defaults: { run: { shell: bash } }
+    env: { VGAMEPAD_SKIP_VIGEMBUS_INSTALL: "true" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { submodules: true }
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13" }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 17 }
+      - run: |
+          mkdir fotos
+          pip download --quiet --no-deps --no-binary :all: vgamepad==0.2.0 -d vg || true
+          tar xzf vg/vgamepad-0.2.0.tar.gz -C vg
+          MSYS_NO_PATHCONV=1 msiexec /i "$(cygpath -w vg/vgamepad-0.2.0/vgamepad/win/vigem/install/x64/ViGEmBusSetup_x64.msi)" /qn
+          sleep 5
+          pip install --quiet pillow vgamepad==0.2.0
+          curl -sL -o a.zip https://github.com/gbrss/Arcadelia/releases/download/v0.2.3/Arcadelia-Windows.zip && 7z x -bso0 a.zip
+          cmake -S motor -B b -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ > /dev/null 2>&1
+          cmake --build b --target ver_mandos 2>&1 | tail -2
+          export SDL_JOYSTICK_HIDAPI=0
+          { echo "=== lector directo"; python herramientas/ver.py b/ver_mandos.exe
+            echo "=== app 0.2.3 por DirectInput"; python herramientas/prueba_joystick.py Arcadelia/Arcadelia.exe fotos; } 2>&1 | tee fotos/informe.txt || true
+      - if: always()
+        env: { GH_PUSH_TOKEN: "${{ github.token }}" }
+        run: sh herramientas/subir_rama.sh r23-default fotos/*
