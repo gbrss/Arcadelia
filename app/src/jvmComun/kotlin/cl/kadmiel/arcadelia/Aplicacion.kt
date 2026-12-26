@@ -37,6 +37,11 @@ fun Aplicacion(c: Consola, p: Plataforma) {
                 imagen = { p.Imagen(it) },
             )
         }
+        LaunchedEffect(c.startApretado) {
+            // Muchos joysticks no tienen Select ni un botón para el menú.
+            if (c.startApretado && c.ajustes.menuConStart) { delay(1000); c.abrirMenu() }
+        }
+        OpcionesPantalla(c, p)
         LaunchedEffect(c.aviso) { if (c.aviso != null) { delay(2200); c.aviso = null } }
         AnimatedVisibility(
             c.aviso != null, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 64.dp),

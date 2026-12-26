@@ -29,6 +29,8 @@ import org.jetbrains.skia.ColorType
 import org.jetbrains.skia.ImageInfo
 import cl.kadmiel.arcadelia.red.FalloVersion
 import cl.kadmiel.arcadelia.red.Relevo
+import java.awt.Toolkit
+import java.awt.datatransfer.StringSelection
 import java.awt.event.WindowEvent
 import java.awt.event.WindowFocusListener
 import java.io.File
@@ -91,6 +93,13 @@ class Computador : Plataforma {
     override fun vibrar() {}
     override fun inmersivo(activo: Boolean) {}
     override fun pantallaCompleta() { completa = !completa }
+    override val enPantallaCompleta get() = completa
+    override val tieneVentana = true
+    override fun nombreEntrada(codigo: Int) = nombreEntradaPC(codigo)
+    var joysticks: () -> String = { "" }
+    override fun diagnostico() = "Arcadelia $version\n${System.getProperty("os.name")} ${System.getProperty("os.version")}\n" +
+        joysticks().ifEmpty { "Sin joysticks\n" }
+    override fun copiar(texto: String) = Toolkit.getDefaultToolkit().systemClipboard.setContents(StringSelection(texto), null)
 
     // ---- Versión nueva ----
 
@@ -178,6 +187,7 @@ fun main(argumentos: Array<String>) {
     val consola = Consola(computador)
     computador.alCerrar = consola::terminar
     val mandos = MandosPC(consola).apply { iniciar() }
+    computador.joysticks = { mandos.diagnostico }
     var teclado = 0
     application {
         val estado = rememberWindowState(width = 1180.dp, height = 760.dp)

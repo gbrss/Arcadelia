@@ -2,6 +2,8 @@ package cl.kadmiel.arcadelia
 
 import android.app.UiModeManager
 import android.content.ActivityNotFoundException
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
@@ -43,7 +45,7 @@ import java.io.File
 
 class MainActivity : ComponentActivity(), Plataforma {
     private lateinit var consola: Consola
-    private val mandos = MandosFisicos { id, nombre, botones, juega -> consola.apretado(id, botones, nombre, juega) }
+    private val mandos = MandosFisicos { m -> consola.apretado(m.id, m.botones, m.crudo, m.nombre, m.modelo, m.juega) }
 
     // La NES dibuja 256 x 240; las 8 líneas de arriba y de abajo quedaban fuera de la pantalla.
     private val mapa = Bitmap.createBitmap(256, 240, Bitmap.Config.ARGB_8888)
@@ -143,6 +145,11 @@ class MainActivity : ComponentActivity(), Plataforma {
     override fun enPrincipal(accion: () -> Unit) = runOnUiThread(accion)
     override fun vibrar() { window.decorView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP) }
 
+    override fun nombreEntrada(codigo: Int) = mandos.nombreEntrada(codigo)
+    override fun diagnostico() = "Arcadelia $version\nAndroid ${Build.VERSION.RELEASE} (${Build.VERSION.SDK_INT}), ${Build.MANUFACTURER} ${Build.MODEL}\n" + mandos.diagnostico()
+    override fun copiar(texto: String) =
+        (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Arcadelia", texto))
+
     // ---- Versión nueva ----
 
     override val version: String by lazy { packageManager.getPackageInfo(packageName, 0).versionName.orEmpty() }
@@ -185,10 +192,6 @@ class MainActivity : ComponentActivity(), Plataforma {
     override fun dispatchKeyEvent(e: KeyEvent): Boolean {
         if (e.keyCode == KeyEvent.KEYCODE_BACK || !mandos.esDeMando(e.source)) return super.dispatchKeyEvent(e)
         if (!esPantalla) consola.conMando = true
-        if (e.keyCode == KeyEvent.KEYCODE_BUTTON_MODE || e.keyCode == KeyEvent.KEYCODE_BUTTON_THUMBL) {
-            if (e.action == KeyEvent.ACTION_DOWN && e.repeatCount == 0) consola.alternarMenu()
-            return true
-        }
         return mandos.tecla(e) || super.dispatchKeyEvent(e)
     }
 

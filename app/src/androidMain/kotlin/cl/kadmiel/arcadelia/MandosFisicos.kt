@@ -6,11 +6,14 @@ import android.view.MotionEvent
 
 /** Traduce los eventos de Android (joysticks Bluetooth o USB y controles remotos) para [MandosLocales]. */
 class MandosFisicos(
-    /** Un joystick, su nombre, los botones que tiene apretados y si es de juego o un control remoto. */
-    private val alApretar: (id: Int, nombre: String, botones: Int, esJoystick: Boolean) -> Unit,
+    private val alApretar: (Estado) -> Unit,
 ) {
-    private val teclas = mutableMapOf<Int, Int>()
+    /** `juega` es falso para el control remoto de una TV. En `crudo`, cada tecla o eje con su número. */
+    class Estado(val id: Int, val nombre: String, val modelo: String, val botones: Int, val crudo: Set<Int>, val juega: Boolean)
+
+    private val teclas = mutableMapOf<Int, Set<Int>>()
     private val palancas = mutableMapOf<Int, Int>()
+    private val ejes = mutableMapOf<Int, Set<Int>>()
 
     fun esDeMando(origen: Int) =
         origen and InputDevice.SOURCE_GAMEPAD == InputDevice.SOURCE_GAMEPAD ||
@@ -22,8 +25,8 @@ class MandosFisicos(
         !d.isVirtual && d.sources and InputDevice.SOURCE_GAMEPAD == InputDevice.SOURCE_GAMEPAD
     }
 
-    fun olvidar(id: Int) { teclas.remove(id); palancas.remove(id) }
-    fun soltarTodo() { teclas.clear(); palancas.clear() }
+    fun olvidar(id: Int) { teclas.remove(id); palancas.remove(id); ejes.remove(id) }
+    fun soltarTodo() { teclas.clear(); palancas.clear(); ejes.clear() }
 
     private fun bit(tecla: Int) = when (tecla) {
         KeyEvent.KEYCODE_BUTTON_A -> Fisico.SUR
@@ -31,6 +34,7 @@ class MandosFisicos(
         KeyEvent.KEYCODE_BUTTON_X -> Fisico.OESTE
         KeyEvent.KEYCODE_BUTTON_Y -> Fisico.NORTE
         KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> Fisico.CENTRO
+        KeyEvent.KEYCODE_BUTTON_MODE, KeyEvent.KEYCODE_BUTTON_THUMBL -> Fisico.MENU
         KeyEvent.KEYCODE_BUTTON_START -> Boton.START
         KeyEvent.KEYCODE_BUTTON_SELECT -> Boton.SELECT
         KeyEvent.KEYCODE_DPAD_UP -> Boton.ARRIBA
@@ -46,16 +50,40 @@ class MandosFisicos(
         // El control remoto de una TV también tiene cruz, pero nadie juega con él.
         val esJoystick = fuentes and InputDevice.SOURCE_GAMEPAD == InputDevice.SOURCE_GAMEPAD ||
             fuentes and InputDevice.SOURCE_JOYSTICK == InputDevice.SOURCE_JOYSTICK
-        alApretar(id, d?.name?.takeIf { it.isNotBlank() } ?: "Joystick", (teclas[id] ?: 0) or (palancas[id] ?: 0), esJoystick)
+        val apretadas = teclas[id].orEmpty()
+        alApretar(Estado(
+            id, d?.name?.takeIf { it.isNotBlank() } ?: "Joystick",
+            d?.let { "%04x-%04x".format(it.vendorId, it.productId) + "-" + it.name.filter { c -> c.isLetterOrDigit() } } ?: "joystick",
+            apretadas.fold(palancas[id] ?: 0) { a, t -> a or bit(t) }, apretadas + ejes[id].orEmpty(), esJoystick,
+        ))
     }
 
     fun tecla(e: KeyEvent): Boolean {
-        val b = bit(e.keyCode)
-        if (b == 0 || !esDeMando(e.source)) return false
-        val antes = teclas[e.deviceId] ?: 0
-        teclas[e.deviceId] = if (e.action == KeyEvent.ACTION_DOWN) antes or b else antes and b.inv()
+        if (!esDeMando(e.source)) return false
+        // Los botones que no se reconocen también se siguen: se pueden asignar a mano.
+        if (bit(e.keyCode) == 0 && !KeyEvent.isGamepadButton(e.keyCode)) return false
+        val antes = teclas[e.deviceId].orEmpty()
+        teclas[e.deviceId] = if (e.action == KeyEvent.ACTION_DOWN) antes + e.keyCode else antes - e.keyCode
         avisar(e.deviceId, e.source)
         return true
+    }
+
+    fun nombreEntrada(codigo: Int): String {
+        if (codigo >= EJE) return MotionEvent.axisToString((codigo - EJE) / 2).removePrefix("AXIS_") + if (codigo % 2 == 0) " -" else " +"
+        return KeyEvent.keyCodeToString(codigo).removePrefix("KEYCODE_").removePrefix("BUTTON_").replace('_', ' ')
+    }
+
+    fun diagnostico() = InputDevice.getDeviceIds().mapNotNull { InputDevice.getDevice(it) }
+        .filter { !it.isVirtual && esDeMando(it.sources) }
+        .joinToString("") { "%s [%04x:%04x], fuentes %x, %d ejes\n".format(it.name, it.vendorId, it.productId, it.sources, it.motionRanges.size) }
+
+    private companion object {
+        /** Los ejes se numeran desde aquí: dos códigos por cada uno, hacia - y hacia +. */
+        const val EJE = 1000
+        val EJES = intArrayOf(
+            MotionEvent.AXIS_X, MotionEvent.AXIS_Y, MotionEvent.AXIS_HAT_X, MotionEvent.AXIS_HAT_Y, MotionEvent.AXIS_Z, MotionEvent.AXIS_RZ,
+            MotionEvent.AXIS_RX, MotionEvent.AXIS_RY, MotionEvent.AXIS_LTRIGGER, MotionEvent.AXIS_RTRIGGER, MotionEvent.AXIS_GAS, MotionEvent.AXIS_BRAKE,
+        )
     }
 
     fun movimiento(e: MotionEvent): Boolean {
@@ -69,6 +97,10 @@ class MandosFisicos(
         if (y < -.5f) m = m or Boton.ARRIBA
         if (y > .5f) m = m or Boton.ABAJO
         palancas[e.deviceId] = m
+        ejes[e.deviceId] = EJES.flatMap { a ->
+            val v = e.getAxisValue(a)
+            if (v < -.6f) listOf(EJE + a * 2) else if (v > .6f) listOf(EJE + a * 2 + 1) else emptyList()
+        }.toSet()
         avisar(e.deviceId, e.source)
         return true
     }

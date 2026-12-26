@@ -5,6 +5,7 @@
 #include <SDL3/SDL_main.h>
 
 #include <algorithm>
+#include <cstdlib>
 
 namespace arcadelia {
 
@@ -49,6 +50,44 @@ uint32_t leer_generico(SDL_Joystick* j) {
     if (SDL_GetNumJoystickAxes(j) >= 2) m |= cruz(SDL_GetJoystickAxis(j, 0), SDL_GetJoystickAxis(j, 1));
     return m;
 }
+
+void cerrar_uno(SDL_Gamepad* conocido, SDL_Joystick* generico) {
+    if (conocido) SDL_CloseGamepad(conocido);
+    if (generico) SDL_CloseJoystick(generico);
+}
+
+uint64_t leer_crudo(SDL_Joystick* j) {
+    uint64_t m = 0;
+    for (int i = 0, n = std::min(SDL_GetNumJoystickButtons(j), 32); i < n; ++i)
+        if (SDL_GetJoystickButton(j, i)) m |= uint64_t(1) << i;
+    for (int i = 0, n = std::min(SDL_GetNumJoystickAxes(j), 8); i < n; ++i) {
+        // Un gatillo descansa en un extremo, no al centro.
+        Sint16 reposo = 0;
+        if (!SDL_GetJoystickAxisInitialState(j, i, &reposo) || std::abs(int(reposo)) < 32767) reposo = 0;
+        const int v = SDL_GetJoystickAxis(j, i) - reposo;
+        if (v < -CENTRO) m |= uint64_t(1) << (32 + i * 2);
+        if (v > CENTRO) m |= uint64_t(1) << (33 + i * 2);
+    }
+    for (int i = 0, n = std::min(SDL_GetNumJoystickHats(j), 2); i < n; ++i)
+        m |= uint64_t(SDL_GetJoystickHat(j, i) & 0xf) << (48 + i * 4);
+    return m;
+}
+
+std::string describir(SDL_JoystickID id, SDL_Joystick* j, const std::string& fallo) {
+    char t[256];
+    SDL_snprintf(t, sizeof t, "%s [%04x:%04x v%04x] %s", SDL_GetJoystickNameForID(id) ? SDL_GetJoystickNameForID(id) : "?",
+                 SDL_GetJoystickVendorForID(id), SDL_GetJoystickProductForID(id), SDL_GetJoystickProductVersionForID(id),
+                 SDL_IsGamepad(id) ? "conocido" : "generico");
+    std::string s = t;
+    if (j) {
+        SDL_snprintf(t, sizeof t, ", %d botones, %d ejes, %d cruces", SDL_GetNumJoystickButtons(j), SDL_GetNumJoystickAxes(j), SDL_GetNumJoystickHats(j));
+        s += t;
+    }
+    if (!fallo.empty()) s += "\n  fallo: " + fallo;
+    if (const char* r = SDL_GetJoystickPathForID(id)) s += std::string("\n  ruta: ") + r;
+    if (char* m = SDL_GetGamepadMappingForID(id)) { s += std::string("\n  mapa: ") + m; SDL_free(m); }
+    return s + "\n";
+}
 }  // namespace
 
 bool Mandos::abrir() {
@@ -64,7 +103,7 @@ bool Mandos::abrir() {
 
 void Mandos::cerrar() {
     if (!listo_) return;
-    for (auto& a : abiertos_) a.conocido ? SDL_CloseGamepad(a.conocido) : SDL_CloseJoystick(a.generico);
+    for (auto& a : abiertos_) cerrar_uno(a.conocido, a.generico);
     abiertos_.clear();
     estado_.clear();
     SDL_Quit();
@@ -78,45 +117,65 @@ void Mandos::revisar() {
     for (size_t i = abiertos_.size(); i-- > 0;) {
         if (std::find(ids, ids + n, abiertos_[i].id) != ids + n) continue;
         auto& a = abiertos_[i];
-        a.conocido ? SDL_CloseGamepad(a.conocido) : SDL_CloseJoystick(a.generico);
+        cerrar_uno(a.conocido, a.generico);
         abiertos_.erase(abiertos_.begin() + i);
         estado_.erase(estado_.begin() + i);
     }
+    diagnostico_.clear();
     for (int i = 0; i < n; ++i) {
         const SDL_JoystickID id = ids[i];
-        if (std::any_of(abiertos_.begin(), abiertos_.end(), [&](const Abierto& a) { return a.id == id; })) continue;
-        Abierto a{id, nullptr, nullptr};
-        Mando m;
-        m.id = static_cast<int>(id);
-        if (SDL_IsGamepad(id)) {
-            if (!(a.conocido = SDL_OpenGamepad(id))) continue;
-            m.a_al_este = SDL_GetGamepadButtonLabel(a.conocido, SDL_GAMEPAD_BUTTON_EAST) == SDL_GAMEPAD_BUTTON_LABEL_A;
-            if (const char* s = SDL_GetGamepadName(a.conocido)) m.nombre = s;
-        } else {
-            if (!(a.generico = SDL_OpenJoystick(id))) continue;
-            // Algunos teclados y ratones se anuncian como joystick.
-            if (SDL_GetNumJoystickButtons(a.generico) < 2 ||
-                (SDL_GetNumJoystickAxes(a.generico) < 2 && SDL_GetNumJoystickHats(a.generico) < 1)) {
+        const auto ya = std::find_if(abiertos_.begin(), abiertos_.end(), [&](const Abierto& a) { return a.id == id; });
+        const bool nuevo = ya == abiertos_.end();
+        const size_t donde = nuevo ? abiertos_.size() : size_t(ya - abiertos_.begin());
+        Abierto a = nuevo ? Abierto{id, nullptr, nullptr} : *ya;
+        Mando m = nuevo ? Mando{} : estado_[donde];
+        SDL_Joystick* j = a.conocido ? SDL_GetGamepadJoystick(a.conocido) : a.generico;
+        if (!j) {
+            m.id = static_cast<int>(id);
+            if (const char* s = SDL_GetJoystickNameForID(id)) m.nombre = s;
+            char guid[33];
+            SDL_GUIDToString(SDL_GetJoystickGUIDForID(id), guid, sizeof guid);
+            m.modelo = guid;
+            SDL_ClearError();
+            if (SDL_IsGamepad(id)) a.conocido = SDL_OpenGamepad(id);
+            // Si falla como mando conocido, todavía puede servir con los botones asignados a mano.
+            if (!a.conocido) a.generico = SDL_OpenJoystick(id);
+            j = a.conocido ? SDL_GetGamepadJoystick(a.conocido) : a.generico;
+            m.fallo = j ? "" : (*SDL_GetError() ? SDL_GetError() : "no se pudo abrir");
+            if (a.conocido) {
+                m.a_al_este = SDL_GetGamepadButtonLabel(a.conocido, SDL_GAMEPAD_BUTTON_EAST) == SDL_GAMEPAD_BUTTON_LABEL_A;
+                if (const char* s = SDL_GetGamepadName(a.conocido)) m.nombre = s;
+            } else if (j && SDL_GetNumJoystickButtons(j) < 2) {
+                // Algunos teclados y ratones se anuncian como joystick.
+                diagnostico_ += describir(id, j, "ignorado");
                 SDL_CloseJoystick(a.generico);
                 continue;
             }
-            if (const char* s = SDL_GetJoystickName(a.generico)) m.nombre = s;
         }
-        abiertos_.push_back(a);
-        estado_.push_back(m);
+        diagnostico_ += describir(id, j, m.fallo);
+        if (nuevo) { abiertos_.push_back(a); estado_.push_back(m); }
+        else { abiertos_[donde] = a; estado_[donde] = m; }
     }
     SDL_free(ids);
+    ++serie_;
 }
 
 const std::vector<Mando>& Mandos::leer() {
     if (!listo_) return estado_;
     SDL_Delay(4);
     SDL_Event e;
-    bool cambio = estado_.empty();
+    bool cambio = serie_ == 0;
     while (SDL_PollEvent(&e)) cambio |= e.type == SDL_EVENT_JOYSTICK_ADDED || e.type == SDL_EVENT_JOYSTICK_REMOVED;
+    // Uno que no abrió puede estar ocupado por otro programa: se insiste cada tanto.
+    const bool falta = std::any_of(estado_.begin(), estado_.end(), [](const Mando& m) { return !m.fallo.empty(); });
+    if (falta && SDL_GetTicks() > reintento_) { cambio = true; reintento_ = SDL_GetTicks() + 3000; }
     if (cambio) revisar();
-    for (size_t i = 0; i < abiertos_.size(); ++i)
-        estado_[i].botones = abiertos_[i].conocido ? leer_conocido(abiertos_[i].conocido) : leer_generico(abiertos_[i].generico);
+    for (size_t i = 0; i < abiertos_.size(); ++i) {
+        const auto& a = abiertos_[i];
+        estado_[i].botones = a.conocido ? leer_conocido(a.conocido) : a.generico ? leer_generico(a.generico) : 0;
+        SDL_Joystick* j = a.conocido ? SDL_GetGamepadJoystick(a.conocido) : a.generico;
+        estado_[i].crudo = j ? leer_crudo(j) : 0;
+    }
     return estado_;
 }
 

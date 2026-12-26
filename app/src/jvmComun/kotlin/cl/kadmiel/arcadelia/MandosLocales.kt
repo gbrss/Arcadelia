@@ -13,10 +13,44 @@ object Fisico {
     const val CRUZ = Boton.ARRIBA or Boton.ABAJO or Boton.IZQUIERDA or Boton.DERECHA
 }
 
+/** Lo que se puede asignar a mano, en el orden en que se pregunta. */
+enum class Destino(val bit: Int, val nombre: String) {
+    ARRIBA(Boton.ARRIBA, "Arriba"),
+    ABAJO(Boton.ABAJO, "Abajo"),
+    IZQUIERDA(Boton.IZQUIERDA, "Izquierda"),
+    DERECHA(Boton.DERECHA, "Derecha"),
+    A(Boton.A, "A"),
+    B(Boton.B, "B"),
+    SELECT(Boton.SELECT, "Select"),
+    START(Boton.START, "Start"),
+    MENU(Fisico.MENU, "Abrir el menú"),
+}
+
+/**
+ * Botones elegidos por la persona. `codigos` dice qué entrada del joystick es cada destino, y
+ * `anula`, qué significaban antes esas entradas, para que un botón no haga dos cosas.
+ * Lo que no está asignado sigue como lo reconoce el sistema.
+ */
+data class Asignacion(val codigos: Map<Destino, Int> = emptyMap(), val anula: Int = 0) {
+    fun con(d: Destino, codigo: Int, antes: Int) =
+        Asignacion(codigos.filterValues { it != codigo } + (d to codigo), anula or antes)
+
+    fun escrita() = codigos.entries.joinToString(" ") { "${it.key.name}=${it.value}" } + " anula=$anula"
+
+    companion object {
+        fun leer(texto: String?): Asignacion {
+            val pares = texto.orEmpty().split(' ').mapNotNull { p ->
+                p.substringAfter('=', "").toIntOrNull()?.let { p.substringBefore('=') to it }
+            }.toMap()
+            return Asignacion(Destino.entries.mapNotNull { d -> pares[d.name]?.let { d to it } }.toMap(), pares["anula"] ?: 0)
+        }
+    }
+}
+
 /**
  * Los joysticks conectados a este equipo, con las mismas reglas en todos los sistemas:
  * quien aprieta un botón toma el primer puesto de jugador libre y lo conserva hasta
- * desconectarse. Android y SDL solo informan qué botones están apretados.
+ * desconectarse. Android y SDL solo informan qué está apretado.
  */
 class MandosLocales(
     /** Se está jugando: los botones van al juego y no al menú. */
@@ -24,33 +58,50 @@ class MandosLocales(
     /** Ese puesto (desde 0) lo tiene un teléfono de la sala. */
     private val ocupado: (Int) -> Boolean,
 ) {
-    private class Mando(val nombre: String, val aAlEste: Boolean, val juega: Boolean) {
-        var botones = 0
+    class Mando internal constructor(val id: Int, val nombre: String, val modelo: String, val fallo: String?, internal val aAlEste: Boolean, val juega: Boolean) {
+        var asignacion = Asignacion()
+            internal set
+        var activo = true
+            internal set
+        /** Interpretados por el sistema, con los bits de [Fisico]. */
+        internal var botones = 0
+        /** Las entradas apretadas, sin interpretar. */
+        var crudo: Set<Int> = emptySet()
+            internal set
         /** Seguían apretados al cambiar entre menú y juego: no cuentan hasta soltarlos. */
-        var retenidos = 0
+        internal var retenidos = 0
+        internal var crudoRetenido: Set<Int> = emptySet()
     }
 
     private val mandos = linkedMapOf<Int, Mando>()
     private val puestos = arrayOfNulls<Int>(2)
     private var jugando = false
 
-    fun conocido(id: Int) = id in mandos
+    fun todos(): List<Mando> = mandos.values.filter { it.juega }
+    fun mando(id: Int) = mandos[id]
 
-    /** `juega` es falso para un control remoto: sirve para elegir, pero no ocupa un puesto. */
-    fun conectar(id: Int, nombre: String, aAlEste: Boolean = false, juega: Boolean = true) {
-        mandos[id] = Mando(nombre, aAlEste, juega)
+    fun conectar(
+        id: Int, nombre: String, aAlEste: Boolean = false, juega: Boolean = true,
+        modelo: String = nombre, fallo: String? = null, asignacion: Asignacion = Asignacion(),
+    ) {
+        mandos[id] = Mando(id, nombre, modelo, fallo, aAlEste, juega).also { it.asignacion = asignacion }
     }
+
+    /** Vale para todos los joysticks del mismo modelo. */
+    fun asignar(modelo: String, a: Asignacion) = mandos.values.filter { it.modelo == modelo }.forEach { it.asignacion = a }
 
     enum class Cambio { NADA, TOMA_PUESTO, SIN_PUESTO }
 
     /** Informa lo que tiene apretado ahora. */
-    fun apretar(id: Int, botones: Int): Cambio {
+    fun apretar(id: Int, botones: Int, crudo: Set<Int> = emptySet()): Cambio {
         val m = mandos[id] ?: return Cambio.NADA
         ponerAlDia()
-        val nuevos = botones and m.botones.inv()
+        val nuevos = botones and m.botones.inv() != 0 || (crudo - m.crudo).isNotEmpty()
         m.botones = botones
+        m.crudo = crudo
         m.retenidos = m.retenidos and botones
-        if (nuevos == 0 || !m.juega || id in puestos) return Cambio.NADA
+        m.crudoRetenido = m.crudoRetenido intersect crudo
+        if (!nuevos || !m.juega || !m.activo || id in puestos) return Cambio.NADA
         val libre = puestos.indices.firstOrNull { puestos[it] == null && !ocupado(it) } ?: return Cambio.SIN_PUESTO
         puestos[libre] = id
         return Cambio.TOMA_PUESTO
@@ -59,12 +110,33 @@ class MandosLocales(
     /** Se desconectó. Devuelve true si estaba jugando. */
     fun olvidar(id: Int): Boolean {
         mandos.remove(id)
+        return dejarPuesto(id)
+    }
+
+    private fun dejarPuesto(id: Int): Boolean {
         val i = puestos.indexOf(id)
         if (i >= 0) puestos[i] = null
         return i >= 0
     }
 
-    fun soltarTodo() { mandos.values.forEach { it.botones = 0; it.retenidos = 0 } }
+    /** Pasa al siguiente: jugador 1, jugador 2, desactivado. Si hay otro joystick en ese puesto, lo cambian. */
+    fun rotarPuesto(id: Int) {
+        val m = mandos[id] ?: return
+        val aqui = puestos.indexOf(id)
+        val sigue = (aqui + 1 until puestos.size).firstOrNull { !ocupado(it) }
+        if (sigue == null && m.activo) {
+            dejarPuesto(id)
+            m.activo = false
+            return
+        }
+        m.activo = true
+        if (sigue == null) return
+        val otro = puestos[sigue]
+        if (aqui >= 0) puestos[aqui] = otro
+        puestos[sigue] = id
+    }
+
+    fun soltarTodo() { mandos.values.forEach { it.botones = 0; it.crudo = emptySet(); it.retenidos = 0; it.crudoRetenido = emptySet() } }
 
     fun puesto(id: Int) = puestos.indexOf(id)
     fun nombre(id: Int) = mandos[id]?.nombre.orEmpty()
@@ -75,25 +147,42 @@ class MandosLocales(
 
     fun mascara(puesto: Int): Int {
         ponerAlDia()
-        return puestos[puesto]?.let { mandos[it] }?.let(::traducir) ?: 0
+        return puestos[puesto]?.let { mandos[it] }?.let { traducir(it, jugando) } ?: 0
     }
 
     /** Los que no alcanzaron puesto igual pueden moverse por el menú. */
     fun sinPuesto(): Int {
         ponerAlDia()
-        return if (jugando) 0 else mandos.filterKeys { it !in puestos }.values.fold(0) { a, m -> a or traducir(m) }
+        return if (jugando) 0 else mandos.values.filter { it.id !in puestos && it.activo }.fold(0) { a, m -> a or traducir(m, false) }
     }
 
-    /** El botón que eligió en el menú no puede disparar en el juego, ni al revés. */
+    /** Tiene apretado el botón que abre el menú. */
+    fun pideMenu(id: Int): Boolean {
+        val m = mandos[id]?.takeIf { it.activo } ?: return false
+        return m.asignacion.codigos[Destino.MENU]?.let { it in m.crudo && it !in m.crudoRetenido }
+            ?: (m.botones and m.asignacion.anula.inv() and m.retenidos.inv() and Fisico.MENU != 0)
+    }
+
+    /** Cómo se vería en el juego lo que aprieta ahora, para probarlo. */
+    fun enPrueba(id: Int): Int = mandos[id]?.let { traducir(it, true, retener = false) or if (pideMenu(id)) Fisico.MENU else 0 } ?: 0
+
+    /** Lo que está apretado no cuenta hasta soltarlo: el botón que eligió en el menú no dispara en el juego, ni al revés. */
+    fun retener() = mandos.values.forEach { m ->
+        m.retenidos = m.botones and Fisico.CRUZ.inv()
+        val cruz = m.asignacion.codigos.filterKeys { it.bit and Fisico.CRUZ != 0 }.values
+        m.crudoRetenido = m.crudo - cruz.toSet()
+    }
+
     private fun ponerAlDia() {
         val ahora = enJuego()
         if (ahora == jugando) return
         jugando = ahora
-        mandos.values.forEach { it.retenidos = it.botones and Fisico.CRUZ.inv() }
+        retener()
     }
 
-    private fun traducir(m: Mando): Int {
-        val b = m.botones and m.retenidos.inv()
+    private fun traducir(m: Mando, jugando: Boolean, retener: Boolean = true): Int {
+        val a = m.asignacion
+        val b = m.botones and a.anula.inv() and (if (retener) m.retenidos.inv() else -1)
         fun hay(bits: Int) = b and bits != 0
         var r = b and (Fisico.CRUZ or Boton.START or Boton.SELECT)
         if (jugando) {
@@ -102,9 +191,14 @@ class MandosLocales(
             if (hay(Fisico.SUR or Fisico.OESTE)) r = r or Boton.B
         } else {
             // En el menú confirma el botón que dice A: abajo, o a la derecha en los de Nintendo.
-            val (a, atras) = if (m.aAlEste) Fisico.ESTE to Fisico.SUR else Fisico.SUR to Fisico.ESTE
-            if (hay(a or Fisico.CENTRO)) r = r or Boton.A
+            val (si, atras) = if (m.aAlEste) Fisico.ESTE to Fisico.SUR else Fisico.SUR to Fisico.ESTE
+            if (hay(si or Fisico.CENTRO)) r = r or Boton.A
             if (hay(atras)) r = r or Boton.B
+        }
+        // Lo asignado a mano reemplaza a lo que reconoció el sistema.
+        for (d in a.codigos.keys) if (d != Destino.MENU) r = r and d.bit.inv()
+        for ((d, codigo) in a.codigos) {
+            if (d != Destino.MENU && codigo in m.crudo && !(retener && codigo in m.crudoRetenido)) r = r or d.bit
         }
         return r
     }

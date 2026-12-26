@@ -73,4 +73,47 @@ class MandosLocalesTest {
         m.apretar(1, Fisico.SUR)
         assertEquals(Boton.A, m.mascara(0), "el primer toque en el menú cuenta")
     }
+
+    @Test fun loAsignadoReemplazaALoReconocido() {
+        // El sistema cree que el botón 0 es el de abajo y el 1 el de la derecha; la persona los invierte.
+        val a = Asignacion().con(Destino.A, 0, Fisico.SUR).con(Destino.B, 1, Fisico.ESTE).con(Destino.MENU, 7, 0)
+        assertEquals(a, Asignacion.leer(a.escrita()))
+        m.conectar(1, "Raro", asignacion = a)
+        jugando = true
+        m.apretar(1, Fisico.SUR, setOf(0)); assertEquals(Boton.A, m.mascara(0))
+        m.apretar(1, Fisico.ESTE, setOf(1)); assertEquals(Boton.B, m.mascara(0))
+        m.apretar(1, Boton.ARRIBA, setOf(48)); assertEquals(Boton.ARRIBA, m.mascara(0), "lo no asignado sigue igual")
+        assertFalse(m.pideMenu(1))
+        m.apretar(1, 0, setOf(7)); assertTrue(m.pideMenu(1)); assertEquals(0, m.mascara(0))
+        m.apretar(1, 0, emptySet())
+        jugando = false
+        m.apretar(1, Fisico.SUR, setOf(0)); assertEquals(Boton.A, m.mascara(0), "en el menú confirma el mismo A")
+        jugando = true
+        assertEquals(0, m.mascara(0), "y no pasa al juego hasta soltarlo")
+    }
+
+    @Test fun unJoystickQueNadieReconoceTambienJuega() {
+        m.conectar(1, "Sin mapa")
+        assertEquals(Cambio.TOMA_PUESTO, m.apretar(1, 0, setOf(20)))
+        m.asignar("Sin mapa", Asignacion().con(Destino.START, 20, 0))
+        jugando = true
+        m.apretar(1, 0, emptySet()); m.apretar(1, 0, setOf(20))
+        assertEquals(Boton.START, m.mascara(0))
+    }
+
+    @Test fun rotarPuestos() {
+        m.conectar(1, "Uno"); m.conectar(2, "Dos")
+        m.apretar(1, Boton.START); m.apretar(2, Boton.START)
+        m.rotarPuesto(1)
+        assertEquals(listOf<String?>("Dos", "Uno"), m.jugadores(), "se cambian")
+        m.rotarPuesto(1)
+        assertEquals(listOf<String?>("Dos", null), m.jugadores())
+        m.apretar(1, 0); assertEquals(Cambio.NADA, m.apretar(1, Boton.START), "desactivado no juega")
+        assertEquals(0, m.sinPuesto())
+        m.rotarPuesto(1)
+        assertEquals(listOf<String?>("Uno", null), m.jugadores())
+        telefonos += 1
+        m.rotarPuesto(1)
+        assertEquals(listOf<String?>(null, null), m.jugadores(), "el 2 es de un teléfono")
+    }
 }

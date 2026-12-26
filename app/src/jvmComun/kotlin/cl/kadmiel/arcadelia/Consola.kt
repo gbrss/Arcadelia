@@ -29,14 +29,16 @@ class Consola(private val p: Plataforma) {
         private set
     var elegida by mutableIntStateOf(0)
         private set
-    var foco by mutableIntStateOf(0)
+    /** En el inicio, el 0 es el botón de opciones y después vienen los juegos. */
+    var foco by mutableIntStateOf(1)
         private set
     /** Se está usando joystick, control remoto o teléfono: se marca lo elegido. */
     var navegando by mutableStateOf(p.esPantalla)
         private set
     var aviso by mutableStateOf<String?>(null)
     var conMando by mutableStateOf(false)
-    private var vibracion by mutableStateOf(p.preferencia("vibrar") != "no")
+    var vibracion by mutableStateOf(p.preferencia("vibrar") != "no")
+        private set
     private var cambios by mutableIntStateOf(0)
 
     var sala by mutableStateOf<Sala?>(null)
@@ -59,6 +61,10 @@ class Consola(private val p: Plataforma) {
     var joysticks by mutableStateOf<List<String?>>(listOf(null, null))
         private set
     private var anterior = 0
+    val ajustes = Ajustes(p, mandos, this)
+    /** Start sigue apretado en el juego: si dura un segundo, abre el menú. */
+    var startApretado by mutableStateOf(false)
+        private set
 
     /** Sin botones táctiles: hay joystick, o el juego lo manejan los teléfonos de la sala. */
     val sinTactil get() = p.esPantalla || conMando || jugadores.isNotEmpty()
@@ -110,7 +116,12 @@ class Consola(private val p: Plataforma) {
         entradas()
     }
 
-    fun alternarMenu() { if (menu) cerrarMenu() else abrirMenu() }
+    fun alternarVibracion() {
+        vibracion = !vibracion
+        p.recordar("vibrar", if (vibracion) "si" else "no")
+    }
+
+    fun alternarMenu() { if (ajustes.abierto) ajustes.cerrar() else if (menu) cerrarMenu() else abrirMenu() }
 
     /** La app deja de verse: queda en pausa y con la partida guardada. */
     fun alOcultar() {
@@ -122,6 +133,7 @@ class Consola(private val p: Plataforma) {
     /** El botón "atrás". Devuelve false si no queda nada que cerrar. */
     fun atras(): Boolean {
         when {
+            ajustes.abierto -> ajustes.volver()
             control != null -> salirDeControl()
             juego == null -> return false
             else -> alternarMenu()
@@ -149,16 +161,14 @@ class Consola(private val p: Plataforma) {
                 cerrarMenu()
             },
             OpcionMenu("Reiniciar juego") { p.motor.reiniciar(); cerrarMenu() },
-            if (p.puedeSerControl) OpcionMenu(if (vibracion) "Vibración: sí" else "Vibración: no") {
-                vibracion = !vibracion
-                p.recordar("vibrar", if (vibracion) "si" else "no")
-            } else OpcionMenu("Pantalla completa") { p.pantallaCompleta() },
+            OpcionMenu("Opciones") { ajustes.abrir() },
             OpcionMenu("Salir al inicio") { salirDelJuego() },
         )
     }
 
     /** Lo que se puede elegir en el inicio, en el orden en que se recorre con el joystick. */
     fun elementos(): List<Pair<String, () -> Unit>> = buildList {
+        add("opciones" to { ajustes.abrir() })
         if (novedad.nueva != null) add("actualizar" to { novedad.seguir() })
         JUEGOS.forEach { j ->
             if (hayPartida(j)) add("continuar:${j.id}" to { jugar(j, true) })
@@ -188,33 +198,35 @@ class Consola(private val p: Plataforma) {
 
     // ---- Joysticks de este equipo ----
 
-    fun conectado(id: Int, nombre: String, aAlEste: Boolean) {
-        mandos.conectar(id, nombre, aAlEste)
-        aviso = "$nombre conectado: aprieta un botón para jugar"
-        anotar("$nombre conectado")
+    fun conectado(id: Int, nombre: String, aAlEste: Boolean, modelo: String, fallo: String?) {
+        mandos.conectar(id, nombre, aAlEste, modelo = modelo, fallo = fallo, asignacion = ajustes.guardada(modelo))
+        aviso = if (fallo == null) "$nombre conectado: aprieta un botón para jugar" else "$nombre no responde. Revisa Opciones, Controles"
+        anotar(if (fallo == null) "$nombre conectado" else "$nombre falla: $fallo")
+        ajustes.pulso++
     }
 
-    /** Lo que tiene apretado un joystick, con los bits de [Fisico]. */
-    fun apretado(id: Int, botones: Int, nombre: String = "Joystick", juega: Boolean = true) {
-        if (!mandos.conocido(id)) mandos.conectar(id, nombre, juega = juega)
+    /** Lo que tiene apretado un joystick: interpretado, con los bits de [Fisico], y tal cual. */
+    fun apretado(id: Int, botones: Int, crudo: Set<Int>, nombre: String = "Joystick", modelo: String = nombre, juega: Boolean = true) {
+        if (mandos.mando(id) == null) mandos.conectar(id, nombre, juega = juega, modelo = modelo, asignacion = ajustes.guardada(modelo))
+        val cambio = mandos.apretar(id, botones, crudo)
+        if (cambio == MandosLocales.Cambio.TOMA_PUESTO) {
+            puestosCambiaron()
+            anotar("${mandos.nombre(id)} es el jugador ${mandos.puesto(id) + 1}")
+            if (control == null) aviso = "${mandos.nombre(id)} es el jugador ${mandos.puesto(id) + 1}"
+        } else if (cambio == MandosLocales.Cambio.SIN_PUESTO && enJuego) aviso = "Ya hay dos jugadores"
         val menuAntes = id in conMenu
-        if (botones and Fisico.MENU != 0) conMenu.add(id) else conMenu.remove(id)
-        when (mandos.apretar(id, botones)) {
-            MandosLocales.Cambio.TOMA_PUESTO -> {
-                puestosCambiaron()
-                anotar("${mandos.nombre(id)} es el jugador ${mandos.puesto(id) + 1}")
-                if (control == null) aviso = "${mandos.nombre(id)} es el jugador ${mandos.puesto(id) + 1}"
-            }
-            MandosLocales.Cambio.SIN_PUESTO -> if (enJuego) aviso = "Ya hay dos jugadores"
-            MandosLocales.Cambio.NADA -> {}
+        val pide = mandos.pideMenu(id)
+        if (pide) conMenu.add(id) else conMenu.remove(id)
+        if (ajustes.captura) ajustes.recibir(id)
+        else {
+            if (ajustes.abierto) ajustes.pulso++
+            if (pide && !menuAntes) alternarMenu()
         }
-        if (id in conMenu && !menuAntes) alternarMenu()
         entradas()
     }
 
     fun desconectado(id: Int) {
-        if (!mandos.conocido(id)) return
-        val nombre = mandos.nombre(id)
+        val nombre = mandos.mando(id)?.nombre ?: return
         conMenu.remove(id)
         if (mandos.olvidar(id)) {
             puestosCambiaron()
@@ -222,6 +234,8 @@ class Consola(private val p: Plataforma) {
             abrirMenu()  // pausa hasta que vuelva
         }
         anotar("$nombre se desconectó")
+        if (ajustes.captura) ajustes.volver()
+        ajustes.pulso++
         entradas()
     }
 
@@ -236,7 +250,7 @@ class Consola(private val p: Plataforma) {
 
     private val conMenu = mutableSetOf<Int>()
 
-    private fun puestosCambiaron() {
+    fun puestosCambiaron() {
         joysticks = mandos.jugadores()
         sala?.reservados = mandos.reservados()
     }
@@ -249,6 +263,8 @@ class Consola(private val p: Plataforma) {
         val todos = uno or dos or mandos.sinPuesto()
         val nuevos = todos and anterior.inv()
         anterior = todos
+        startApretado = juego != null && !menu && todos and Boton.START != 0
+        if (ajustes.captura) return
         if (juego != null && !menu) {
             p.motor.botones(0, uno)
             p.motor.botones(1, dos)
@@ -260,6 +276,7 @@ class Consola(private val p: Plataforma) {
 
     private fun navegar(nuevos: Int) {
         navegando = true
+        if (ajustes.abierto) return ajustes.navegar(nuevos)
         val mueve = nuevos and (Fisico.CRUZ or Boton.SELECT) != 0
         val aceptar = nuevos and (Boton.A or Boton.START) != 0
         if (menu) {

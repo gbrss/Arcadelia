@@ -181,6 +181,7 @@ def recorrido():
             time.sleep(1.5)
             pulsar("Salir al inicio")
 
+    menu_de_opciones()
     sala_con_control()
     como_control()
     actualizacion()
@@ -195,6 +196,31 @@ def leer_pantalla(patron, intentos=8):
                 return m.group(1)
         adb("shell", "input", "swipe", "360", "1200", "360", "600", "300")
     return None
+
+
+def menu_de_opciones():
+    """Se abre con un toque, sus páginas entran y el botón atrás las cierra una a una."""
+    for _ in range(4):
+        adb("shell", "input", "swipe", "360", "500", "360", "1400", "150")
+    time.sleep(1)
+    comprobar(pulsar("Opciones"), "se abre el menú de opciones")
+    time.sleep(1)
+    foto("10b-opciones")
+    comprobar(pulsar("Ayuda para conectar teléfonos"), "entra a la ayuda")
+    time.sleep(1)
+    foto("10c-ayuda")
+    comprobar(buscar("El segundo teléfono") is not None, "muestra los consejos")
+    adb("shell", "input", "keyevent", "KEYCODE_BACK")
+    time.sleep(1)
+    pulsar("Controles")
+    time.sleep(1)
+    foto("10d-controles")
+    comprobar(buscar("Mantener Start abre el menú") is not None, "muestra los controles")
+    for _ in range(2):
+        adb("shell", "input", "keyevent", "KEYCODE_BACK")
+        time.sleep(1)
+    comprobar(buscar("Juegos incluidos") is not None, "atrás vuelve al inicio")
+    viva("opciones")
 
 
 def sala_con_control():

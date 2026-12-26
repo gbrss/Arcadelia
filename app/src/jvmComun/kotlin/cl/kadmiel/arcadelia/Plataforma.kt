@@ -38,6 +38,15 @@ interface Plataforma {
     /** Permiso para escuchar búsquedas en la red mientras la sala está abierta. */
     fun redVisible(activa: Boolean) {}
     fun pantallaCompleta(): Unit = Unit
+    /** Null donde no se puede elegir (Android siempre la usa entera). */
+    val enPantallaCompleta: Boolean? get() = null
+    /** Corre en una ventana, junto a otros programas. */
+    val tieneVentana: Boolean get() = false
+    /** Cómo se llama una entrada del joystick, según el código que entrega este sistema. */
+    fun nombreEntrada(codigo: Int): String
+    /** Datos del equipo y de los joysticks, para pedir ayuda. */
+    fun diagnostico(): String
+    fun copiar(texto: String)
 
     // ---- Versión nueva ----
     /** La versión instalada; vacía si no viene de un paquete publicado. */

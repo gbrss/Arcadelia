@@ -43,7 +43,7 @@ import kotlin.math.sin
 /** Al recorrer con un joystick, la lista se desplaza hasta lo elegido. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun aLaVista(elegido: Boolean): Modifier {
+fun aLaVista(elegido: Boolean): Modifier {
     val vista = remember { BringIntoViewRequester() }
     LaunchedEffect(elegido) { if (elegido) vista.bringIntoView() }
     return Modifier.bringIntoViewRequester(vista)

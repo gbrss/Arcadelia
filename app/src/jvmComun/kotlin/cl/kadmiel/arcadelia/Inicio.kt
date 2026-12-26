@@ -76,6 +76,7 @@ private fun Lista(c: Consola, p: Plataforma, ancha: Boolean, modifier: Modifier)
                 Texto("ARCADELIA", 40.sp, titulo = true)
                 Texto(if (p.esPantalla) "Tu pantalla, tus teléfonos como control" else "Tu teléfono es la consola", 15.sp, Ambar)
             }
+            BotonOpciones(elegido == "opciones", Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(14.dp)) { c.ajustes.abrir() }
             Box(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(70.dp)
                     .background(Brush.verticalGradient(listOf(Noche.copy(alpha = 0f), Noche))),

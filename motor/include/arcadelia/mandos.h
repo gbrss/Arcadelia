@@ -29,7 +29,12 @@ struct Mando {
     int id = 0;
     uint32_t botones = 0;
     bool a_al_este = false;  // como los de Nintendo: la A está a la derecha
+    // Lo mismo sin interpretar, para poder asignar botones a mano:
+    // bits 0-31 botones, 32-47 ejes (- y + de cada uno), 48-55 cruces (arriba, derecha, abajo, izquierda).
+    uint64_t crudo = 0;
     std::string nombre;
+    std::string modelo;  // igual para dos joysticks iguales
+    std::string fallo;   // por qué no se pudo abrir, o vacío
 };
 
 // Todo se llama desde un mismo hilo.
@@ -40,11 +45,15 @@ public:
     void cerrar();
     // Espera unos milisegundos y devuelve cómo está cada uno.
     const std::vector<Mando>& leer();
+    // Cambia cada vez que se conecta, se desconecta o falla alguno.
+    int serie() const { return serie_; }
+    // Lo que ve SDL, en texto, para pedir ayuda.
+    const std::string& diagnostico() const { return diagnostico_; }
     // Lo último que se leyó.
     const std::vector<Mando>& estado() const { return estado_; }
 
 private:
-    // Uno de los dos: si SDL sabe qué botón es cuál, o si solo los numera.
+    // Uno de los dos: si SDL sabe qué botón es cuál, o si solo los numera. Ninguno si no abrió.
     struct Abierto {
         uint32_t id;
         SDL_Gamepad* conocido;
@@ -53,6 +62,9 @@ private:
     void revisar();
     std::vector<Abierto> abiertos_;
     std::vector<Mando> estado_;
+    std::string diagnostico_;
+    int serie_ = 0;
+    uint64_t reintento_ = 0;
     bool listo_ = false;
 };
 

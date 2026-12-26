@@ -54,6 +54,7 @@ int main() {
     SDL_SetJoystickVirtualAxis(ja, SDL_GAMEPAD_AXIS_LEFTX, -32000);
     SDL_SetJoystickVirtualAxis(ja, SDL_GAMEPAD_AXIS_LEFTY, 32000);
     comprobar(leer().back().botones == (MANDO_IZQUIERDA | MANDO_ABAJO), "la palanca sirve de cruz, también en diagonal");
+    comprobar(m.leer().back().crudo == ((1ull << 32) | (1ull << 35)), "los ejes sin interpretar");
     SDL_SetJoystickVirtualAxis(ja, SDL_GAMEPAD_AXIS_LEFTX, 6000);
     SDL_SetJoystickVirtualAxis(ja, SDL_GAMEPAD_AXIS_LEFTY, -6000);
     comprobar(leer().back().botones == 0, "una palanca algo corrida no mueve nada");
@@ -68,6 +69,9 @@ int main() {
     if (!SDL_IsGamepad(b))
         comprobar(leer().back().botones == (MANDO_ESTE | MANDO_START | MANDO_ARRIBA | MANDO_DERECHA), "el genérico también se entiende");
     comprobar(m.leer()[base].botones == 0, "no se mezclan entre ellos");
+    comprobar(m.leer().back().crudo == ((1ull << 1) | (1ull << 9) | (3ull << 48)), "los botones sin interpretar");
+    comprobar(m.leer().back().modelo.size() == 32 && m.leer().back().modelo != m.leer()[base].modelo, "cada modelo se distingue");
+    std::printf("%s", m.diagnostico().c_str());
 
     const auto c = conectar(SDL_JOYSTICK_TYPE_THROTTLE, "Otra cosa", 1, 0, 0);
     comprobar(leer().size() == base + 2, "ignora lo que no es un joystick");

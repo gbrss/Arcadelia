@@ -47,10 +47,14 @@ def foto(nombre):
     return im.crop((0, 0, im.width, im.height - 60))
 
 
-def distinta(a, b):
-    """Cambió una parte apreciable de la pantalla, no solo una animación pequeña."""
+def cambio(a, b):
+    """Qué parte de la pantalla cambió. El cielo del inicio se mueve siempre un poco."""
     d = ImageChops.difference(a, b).convert("L").point(lambda v: 255 if v > 40 else 0)
-    return d.histogram()[255] / (d.width * d.height) > 0.02
+    return d.histogram()[255] / (d.width * d.height)
+
+
+def distinta(a, b):
+    return cambio(a, b) > 0.02
 
 
 def al_frente():
@@ -70,7 +74,8 @@ class Xbox:
     def __init__(self):
         self.m, b = vg.VX360Gamepad(), vg.XUSB_BUTTON
         self.botones = {"sur": b.XUSB_GAMEPAD_A, "este": b.XUSB_GAMEPAD_B, "start": b.XUSB_GAMEPAD_START,
-                        "select": b.XUSB_GAMEPAD_BACK, "abajo": b.XUSB_GAMEPAD_DPAD_DOWN}
+                        "select": b.XUSB_GAMEPAD_BACK, "l1": b.XUSB_GAMEPAD_LEFT_SHOULDER, "abajo": b.XUSB_GAMEPAD_DPAD_DOWN,
+                        "arriba": b.XUSB_GAMEPAD_DPAD_UP, "izquierda": b.XUSB_GAMEPAD_DPAD_LEFT, "derecha": b.XUSB_GAMEPAD_DPAD_RIGHT}
         self.hacia_abajo = -1.0
 
     def boton(self, cual, baja):
@@ -81,13 +86,15 @@ class Play4:
     def __init__(self):
         self.m, b = vg.VDS4Gamepad(), vg.DS4_BUTTONS
         self.botones = {"sur": b.DS4_BUTTON_CROSS, "este": b.DS4_BUTTON_CIRCLE, "start": b.DS4_BUTTON_OPTIONS,
-                        "select": b.DS4_BUTTON_SHARE}
+                        "select": b.DS4_BUTTON_SHARE, "l1": b.DS4_BUTTON_SHOULDER_LEFT}
         self.hacia_abajo = 1.0
 
     def boton(self, cual, baja):
         d = vg.DS4_DPAD_DIRECTIONS
-        if cual == "abajo":
-            self.m.directional_pad(d.DS4_BUTTON_DPAD_SOUTH if baja else d.DS4_BUTTON_DPAD_NONE)
+        cruz = {"arriba": d.DS4_BUTTON_DPAD_NORTH, "abajo": d.DS4_BUTTON_DPAD_SOUTH,
+                "izquierda": d.DS4_BUTTON_DPAD_WEST, "derecha": d.DS4_BUTTON_DPAD_EAST}
+        if cual in cruz:
+            self.m.directional_pad(cruz[cual] if baja else d.DS4_BUTTON_DPAD_NONE)
         else:
             (self.m.press_button if baja else self.m.release_button)(self.botones[cual])
 
@@ -99,6 +106,15 @@ def pulsar(mando, *botones, espera=1.0):
         mando.m.update()
         time.sleep(0.12)
     time.sleep(espera)
+
+
+def mantener(mando, boton, segundos):
+    mando.boton(boton, True)
+    mando.m.update()
+    time.sleep(segundos)
+    mando.boton(boton, False)
+    mando.m.update()
+    time.sleep(1)
 
 
 def palanca(mando, x, y):
@@ -168,6 +184,53 @@ try:
     pulsar(dos, "sur", espera=2)
     foto("12-al-inicio")
     comprobar(os.path.exists(os.path.join(carpeta, "partidas", "thwaite.auto")), "la cruz baja por el menú y sale al inicio")
+
+    # Opciones: probar el joystick y asignar sus botones.
+    def preferencias():
+        return open(os.path.join(carpeta, "preferencias"), encoding="utf8", errors="replace").read()
+    inicio = foto("13-inicio")
+    pulsar(dos, "arriba", espera=0.5)
+    pulsar(dos, "sur")
+    abre = cambio(inicio, foto("14-opciones"))
+    comprobar(abre > 0.12, f"abre Opciones con el joystick ({abre:.3f})")
+    pulsar(dos, "sur")
+    foto("15-controles")
+    pulsar(dos, "sur")
+    foto("16-joystick")
+    pulsar(dos, "abajo", espera=0.5)
+    pulsar(dos, "sur")
+    dos.boton("este", True)
+    dos.m.update()
+    time.sleep(1)
+    foto("17-probando")
+    dos.boton("este", False)
+    dos.m.update()
+    time.sleep(0.5)
+    mantener(dos, "este", 2.6)  # mantener cualquiera sale de la prueba
+    foto("18-despues-de-probar")
+    pulsar(dos, "abajo", espera=0.5)
+    pulsar(dos, "sur")
+    for n, b in enumerate(["arriba", "abajo", "izquierda", "derecha", "este", "este", "sur", "select", "start", "l1"]):
+        if n == 5:
+            foto("19-asignando")
+        pulsar(dos, b, espera=0.5)  # el segundo «este» se rechaza: ya es A
+    time.sleep(1)
+    foto("20-asignado")
+    guardado = re.search(r"mando.*?=(.*)", preferencias())
+    comprobar(guardado is not None and all(d in guardado.group(1) for d in ("ARRIBA", "DERECHA", "A\\=", "B\\=", "START", "MENU")), f"guarda la asignación ({guardado and guardado.group(0)})")
+    for _ in range(3):
+        pulsar(dos, "sur", espera=0.6)  # ahora es B: vuelve
+    de_vuelta = cambio(inicio, foto("21-de-vuelta"))
+    comprobar(de_vuelta < 0.12, f"B vuelve al inicio ({de_vuelta:.3f})")
+    pulsar(dos, "abajo", espera=0.5)
+    pulsar(dos, "este", espera=3)  # ahora es A: continúa la partida
+    juego = foto("22-juega-con-lo-asignado")
+    comprobar(distinta(inicio, juego), "A abre el juego")
+    mantener(dos, "start", 1.4)
+    menu = foto("23-start-mantenido")
+    comprobar(distinta(juego, menu), "mantener Start abre el menú")
+    pulsar(dos, "l1")
+    comprobar(distinta(menu, foto("24-boton-de-menu")), "el botón asignado cierra el menú")
     comprobar(app.poll() is None, "la app sigue abierta")
 except Exception:
     print(traceback.format_exc())

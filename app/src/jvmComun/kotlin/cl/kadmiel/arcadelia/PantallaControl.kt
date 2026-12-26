@@ -89,6 +89,7 @@ private fun Elegir(c: Consola, m: ModoControl) {
     }
     val flota by rememberInfiniteTransition().animateFloat(-1f, 1f, infiniteRepeatable(tween(1600), RepeatMode.Reverse))
     val estado = m.estado
+    var tarda by remember { mutableStateOf(false) }
 
     fun entrar(donde: String, puerto: Int) {
         if (codigo.length == 4) c.conectar(donde, puerto, codigo) else c.aviso = "Escribe los 4 números de la pantalla"
@@ -110,6 +111,9 @@ private fun Elegir(c: Consola, m: ModoControl) {
             Campo(codigo, "0000", 30) { t -> codigo = t.filter { it.isDigit() }.take(4) }
             if (estado == Control.Estado.Conectando) Texto("Conectando…", 14.sp, Cian)
             if (estado is Control.Estado.Fuera) Texto(estado.motivo, 14.sp, Coral)
+            // Si no entra o no aparece ninguna sala en un rato, qué revisar.
+            LaunchedEffect(salas.isEmpty()) { if (salas.isEmpty()) { delay(7000); tarda = true } else tarda = false }
+            if (tarda || estado is Control.Estado.Fuera) Consejos()
             Texto("Salas en tu red", 18.sp, titulo = true)
             if (salas.isEmpty()) Texto("Buscando… La pantalla y este teléfono deben estar en el mismo Wi-Fi.", 14.sp, Crema.copy(alpha = .6f))
             salas.forEach { s -> BotonArcade("Entrar a ${s.nombre}", Modifier.fillMaxWidth(), principal = true) { entrar(s.direccion, s.puerto) } }
