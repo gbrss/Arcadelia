@@ -1,14 +1,16 @@
-## Arcadelia 0.2.3: joystick en el computador
+## Arcadelia 0.2.4: menú de opciones
 
-Conecta tu joystick USB o Bluetooth en Windows y Linux, y juega con él o junto a los teléfonos.
+Un menú de Opciones para ver tus joysticks, probarlos y elegir qué hace cada botón.
 
-- **Reconoce los de Xbox, PlayStation, Nintendo y muchos genéricos** al conectarlos, sin configurar nada.
-- **Hasta dos jugadores, en cualquier combinación:** dos joysticks, dos teléfonos, o uno y uno. Quien aprieta primero es el jugador 1.
-- Con el joystick también se recorre el inicio y el menú. **Start y Select juntos** lo abren, y la cruz se mueve tal como se ve en la pantalla. Si el joystick se desconecta, el juego queda en pausa.
-- **Linux:** los juegos ahora abren también en Ubuntu 22.04, Debian 12 y Linux Mint 21.
-- **Android:** un joystick ya no comparte puesto con un teléfono que entró antes, el control remoto de la TV no ocupa un puesto de jugador, y el botón con que eliges un juego ya no queda apretado dentro.
+- **Controles:** la lista de joysticks detectados, qué jugador es cada uno y cómo cambiarlo o desactivarlo.
+- **Prueba en vivo:** aprietas un botón y se ilumina en la pantalla.
+- **Asignar botones:** la app pregunta uno por uno y lo recuerda para ese modelo. Sirve también con joysticks que no se reconocen solos.
+- **Mantener Start un segundo abre el menú**, para los joysticks sin Select.
+- **Avisos claros:** si Arcadelia no está al frente o el sistema no deja usar el joystick, lo dice.
+- **Ayuda para conectar teléfonos**, en Opciones y cuando un teléfono no logra entrar.
+- Pantalla completa, vibración y actualizaciones, en el mismo menú. Se abre desde el inicio y desde la pausa.
 
-Si tienes la 0.2.1 o la 0.2.2, esta versión te llega dentro de la app.
+Si tienes la 0.2.1 o una posterior, esta versión te llega dentro de la app.
 
 **Instalar**
 

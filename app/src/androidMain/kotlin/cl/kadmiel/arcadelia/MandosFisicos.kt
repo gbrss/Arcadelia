@@ -73,7 +73,7 @@ class MandosFisicos(
         return KeyEvent.keyCodeToString(codigo).removePrefix("KEYCODE_").removePrefix("BUTTON_").replace('_', ' ')
     }
 
-    fun diagnostico() = InputDevice.getDeviceIds().mapNotNull { InputDevice.getDevice(it) }
+    fun diagnostico() = InputDevice.getDeviceIds().toList().mapNotNull { InputDevice.getDevice(it) }
         .filter { !it.isVirtual && esDeMando(it.sources) }
         .joinToString("") { "%s [%04x:%04x], fuentes %x, %d ejes\n".format(it.name, it.vendorId, it.productId, it.sources, it.motionRanges.size) }
 

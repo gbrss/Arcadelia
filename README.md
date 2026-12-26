@@ -52,6 +52,7 @@ Es la misma app en todas partes. En un TV o PC se abre como pantalla. En un tel�
 | --- | --- |
 | 📱 **El teléfono es una consola** | En vertical, el juego va arriba y los botones abajo. En horizontal, el juego ocupa la pantalla y los botones quedan encima |
 | 🕹️ **Joystick USB o Bluetooth** | En Android, Windows y Linux: Xbox, PlayStation, Nintendo y muchos genéricos, sin configurar. Directo a la pantalla, o conectado al teléfono, que reenvía los botones. Al conectarlo, los botones táctiles se ocultan |
+| 🎛️ **Botones a tu gusto** | Prueba el joystick en vivo y asigna cada botón. Se recuerda para cada modelo |
 | 🔗 **Conexión simple** | La app encuentra la pantalla en tu Wi-Fi, o escaneas un código QR |
 | 🌍 **Control web** | Para invitados y iPhone, sin instalar nada |
 | ⚡ **Baja latencia** | La app envía los botones por UDP y muestra el retraso medido |
@@ -76,11 +77,11 @@ Las primeras consolas serán NES, SNES, Mega Drive, Game Boy y Game Boy Advance.
 2. En cada teléfono, conectado al mismo Wi-Fi, escanéalo con la cámara. O abre la app y toca **Conectar a una sala**.
 3. Elige el juego con la cruz y **A**. El botón **Pausa** abre el menú.
 
-¿Tienes un joystick? Conéctalo a la pantalla por USB o Bluetooth y aprieta un botón: tomas el primer puesto libre, y el otro puede ser un teléfono. **Start y Select juntos** abren el menú. En un PC también sirve el teclado: flechas, X, Z, Enter y Mayúscula.
+¿Tienes un joystick? Conéctalo a la pantalla por USB o Bluetooth y aprieta un botón: tomas el primer puesto libre, y el otro puede ser un teléfono. **Start y Select juntos**, o Start apretado un segundo, abren el menú. Si algún botón no responde como esperas, entra a **Opciones → Controles**: ahí puedes probarlo y asignar cada botón. En un PC también sirve el teclado: flechas, X, Z, Enter y Mayúscula.
 
 ¿No hay TV? En un teléfono o tableta toca **Crear sala** y los demás se conectan a él.
 
-**Si un teléfono no logra entrar**
+**Si un teléfono no logra entrar** (también en Opciones → Ayuda para conectar teléfonos)
 
 - **Sin Wi-Fi en casa:** comparte internet desde un Android (zona Wi-Fi) y conecta ahí la TV o el PC. Ese mismo teléfono puede ser un control. Jugar casi no gasta datos: los botones no pasan por internet.
 - **Windows:** marca la red como privada y permite Arcadelia cuando el firewall pregunte. Si la red queda como pública, puede bloquear a los teléfonos.

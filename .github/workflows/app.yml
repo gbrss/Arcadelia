@@ -104,7 +104,7 @@ jobs:
             app/build/compose/binaries/main/app/Arcadelia/bin/Arcadelia fotos 2>&1 | tee -a compilacion-pc.txt
           exit ${PIPESTATUS[0]}
       - name: Jugar con joysticks simulados
-        timeout-minutes: 10
+        timeout-minutes: 14
         run: |
           if [ "$RUNNER_OS" = Linux ]; then
             sudo apt-get install -y -qq openbox libevdev2 "linux-modules-extra-$(uname -r)" > /dev/null || true
@@ -123,6 +123,9 @@ jobs:
             sleep 5
             pip install --quiet pillow vgamepad==0.2.0
             python herramientas/prueba_joystick.py app/build/compose/binaries/main/app/Arcadelia/Arcadelia.exe fotos 2>&1 | tee -a compilacion-pc.txt
+            # Otra vez como un USB genérico, que Windows entrega por DirectInput.
+            rm -rf "$APPDATA/Arcadelia"
+            SDL_JOYSTICK_HIDAPI=0 python herramientas/prueba_joystick.py app/build/compose/binaries/main/app/Arcadelia/Arcadelia.exe fotos/di 2>&1 | tee -a compilacion-pc.txt
           fi
         env: { VGAMEPAD_SKIP_VIGEMBUS_INSTALL: "true" }
       - name: Empaquetar
