@@ -63,11 +63,14 @@ def version_puesta():
 
 def abiertos():
     base, r = os.path.realpath(RAIZ).lower() + os.sep, []
-    for p in psutil.process_iter(["exe", "pid"]):
+    for n in psutil.pids():
+        # Un Process nuevo cada vez: psutil recuerda el programa, y el que la vuelve a abrir
+        # parte siendo «sh» y después pasa a ser Arcadelia con el mismo número.
         try:
-            if p.info["exe"] and os.path.realpath(p.info["exe"]).lower().startswith(base):
+            p = psutil.Process(n)
+            if os.path.realpath(p.exe()).lower().startswith(base):
                 r.append(p)
-        except OSError:
+        except (psutil.Error, OSError):
             pass
     return r
 
@@ -93,7 +96,9 @@ def probar():
         menu = glob.glob(os.path.join(os.environ["APPDATA"], "Microsoft", "Windows", "Start Menu", "**", "Arcadelia*.lnk"), recursive=True)
         comprobar(bool(menu), "queda en el menú Inicio")
     else:
-        comprobar(bool(glob.glob("/usr/share/applications/*rcadelia*.desktop")), "queda en el menú de aplicaciones")
+        # El sistema elige entre sus dos carpetas de aplicaciones.
+        menu = glob.glob("/usr/share/applications/*rcadelia*.desktop") + glob.glob("/usr/local/share/applications/*rcadelia*.desktop")
+        comprobar(bool(menu), f"queda en el menú de aplicaciones ({menu})")
 
     carpeta = tempfile.mkdtemp()
     shutil.copy(nuevo, os.path.join(carpeta, PAQUETES["Windows-msi" if WINDOWS else "Linux-deb"]))
@@ -121,7 +126,10 @@ def probar():
     comprobar(bool(esperar(listo, 90)), "termina la descarga")
     time.sleep(2)
     foto("instalada-2-lista")
-    c.pulsar(256)
+    try:
+        c.pulsar(256)
+    except OSError:
+        pass  # la app ya se cerró para instalar, con el botón todavía apretado
     if not comprobar(bool(esperar(lambda: p.poll() is not None, 120, 0.2)), "la versión antigua se cierra"):
         print(texto()[-3000:])
     c.cerrar()
