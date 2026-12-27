@@ -34,7 +34,8 @@ compilar() {
 
 compilar fbneo-Linux.so unix
 strip --strip-unneeded "$salida/fbneo-Linux.so"
-compilar fbneo-Windows.dll win CC=x86_64-w64-mingw32-gcc-posix CXX=x86_64-w64-mingw32-g++-posix
+# -static: sin esto pide libwinpthread-1.dll, que un Windows normal no trae.
+compilar fbneo-Windows.dll win CC="x86_64-w64-mingw32-gcc-posix -static" CXX="x86_64-w64-mingw32-g++-posix -static"
 x86_64-w64-mingw32-strip --strip-unneeded "$salida/fbneo-Windows.dll"
 
 ndk="${ANDROID_NDK_LATEST_HOME:-${ANDROID_NDK_HOME:?falta el NDK}}/toolchains/llvm/prebuilt/linux-x86_64/bin"

@@ -72,9 +72,10 @@ class Versiones(
         val version = p.getProperty("version").orEmpty().trim()
         val partes = p.getProperty(clave).orEmpty().trim().split(' ')
         val bytes = partes.getOrNull(1)?.toLongOrNull() ?: 0
-        // Los nombres terminan en una dirección y en un archivo: solo letras, números, punto y guion.
+        // Los nombres terminan en una dirección y en un archivo: solo letras, números, punto y guiones
+        // (el bajo, por "x86_64").
         if (!version.matches(Regex("\\d+(\\.\\d+){1,3}")) || partes.size != 3 ||
-            !partes[0].matches(Regex("[A-Za-z0-9][A-Za-z0-9.-]*")) || bytes !in 1..MAXIMO ||
+            !partes[0].matches(Regex("[A-Za-z0-9][A-Za-z0-9._-]*")) || bytes !in 1..MAXIMO ||
             !partes[2].matches(Regex("[0-9a-f]{64}"))
         ) throw FalloVersion("La información de versiones no es válida")
         return Publicada(version, p.getProperty("resumen").orEmpty().trim(), partes[0], bytes, partes[2])

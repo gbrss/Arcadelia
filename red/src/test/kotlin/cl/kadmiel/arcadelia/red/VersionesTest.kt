@@ -40,6 +40,11 @@ class VersionesTest {
             if (cortarEn > 0) { x.responseBody.write(servido, desde, cortarEn); x.responseBody.flush(); x.close() }
             else x.responseBody.use { it.write(servido, desde, servido.size - desde) }
         }
+        createContext("/latest/download/complementos.properties") { x ->
+            val b = "version=0.3.0\nNeoGeo-Android-x86_64=fbneo-Android-x86_64.so 7 ${"0".repeat(64)}\n".toByteArray()
+            x.sendResponseHeaders(200, b.size.toLong())
+            x.responseBody.use { it.write(b) }
+        }
         start()
     }
     private val versiones = Versiones("http://127.0.0.1:${servidor.address.port}", "Android", File(carpeta, "v"))
@@ -92,6 +97,11 @@ class VersionesTest {
             ficha = mala
             assertFailsWith<FalloVersion>(mala) { versiones.buscar("0.2.1") }
         }
+    }
+
+    @Test fun leeLosComplementosConGuionBajo() {
+        assertEquals("fbneo-Android-x86_64.so", versiones.complemento("NeoGeo-Android-x86_64").archivo)
+        assertFailsWith<FalloVersion> { versiones.complemento("NeoGeo-Linux") }
     }
 
     @Test fun bajaYComprueba() {
