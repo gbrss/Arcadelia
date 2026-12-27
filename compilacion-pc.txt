@@ -1,0 +1,2277 @@
+-- The C compiler identification is GNU 15.2.0
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/mingw64/bin/gcc.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/mingw64/bin/g++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Could NOT find PkgConfig (missing: PKG_CONFIG_EXECUTABLE) 
+-- Detecting Target CPU Architecture
+-- Detecting Target CPU Architecture - X64
+-- Performing Test HAVE_GDWARF_4
+-- Performing Test HAVE_GDWARF_4 - Success
+-- Performing Test HAVE_GCC_WALL
+-- Performing Test HAVE_GCC_WALL - Success
+-- Performing Test HAVE_GCC_WUNDEF
+-- Performing Test HAVE_GCC_WUNDEF - Success
+-- Performing Test HAVE_GCC_WFLOAT_CONVERSION
+-- Performing Test HAVE_GCC_WFLOAT_CONVERSION - Success
+-- Performing Test HAVE_GCC_NO_STRICT_ALIASING
+-- Performing Test HAVE_GCC_NO_STRICT_ALIASING - Success
+-- Performing Test HAVE_GCC_WDOCUMENTATION
+-- Performing Test HAVE_GCC_WDOCUMENTATION - Failed
+-- Performing Test HAVE_GCC_WDOCUMENTATION_UNKNOWN_COMMAND
+-- Performing Test HAVE_GCC_WDOCUMENTATION_UNKNOWN_COMMAND - Failed
+-- Performing Test HAVE_GCC_COMMENT_BLOCK_COMMANDS
+-- Performing Test HAVE_GCC_COMMENT_BLOCK_COMMANDS - Failed
+-- Performing Test HAVE_CLANG_COMMENT_BLOCK_COMMANDS
+-- Performing Test HAVE_CLANG_COMMENT_BLOCK_COMMANDS - Failed
+-- Performing Test HAVE_GCC_WSHADOW
+-- Performing Test HAVE_GCC_WSHADOW - Success
+-- Performing Test HAVE_GCC_WUNUSED_LOCAL_TYPEDEFS
+-- Performing Test HAVE_GCC_WUNUSED_LOCAL_TYPEDEFS - Success
+-- Performing Test HAVE_GCC_WIMPLICIT_FALLTHROUGH
+-- Performing Test HAVE_GCC_WIMPLICIT_FALLTHROUGH - Success
+-- Performing Test COMPILER_SUPPORTS_FDIAGNOSTICS_COLOR_ALWAYS
+-- Performing Test COMPILER_SUPPORTS_FDIAGNOSTICS_COLOR_ALWAYS - Success
+-- Looking for __GLIBC__
+-- Looking for __GLIBC__ - not found
+-- Performing Test HAVE_WL_VERSION_SCRIPT
+-- Performing Test HAVE_WL_VERSION_SCRIPT - Success
+-- Performing Test COMPILER_SUPPORTS_GCC_ATOMICS
+-- Performing Test COMPILER_SUPPORTS_GCC_ATOMICS - Success
+-- Performing Test HAVE_GCC_FVISIBILITY
+-- Performing Test HAVE_GCC_FVISIBILITY - Failed
+-- Performing Test LINKER_SUPPORTS_WL_NO_UNDEFINED
+-- Performing Test LINKER_SUPPORTS_WL_NO_UNDEFINED - Success
+-- Performing Test COMPILER_SUPPORTS_MMX
+-- Performing Test COMPILER_SUPPORTS_MMX - Success
+-- Performing Test COMPILER_SUPPORTS_SSE
+-- Performing Test COMPILER_SUPPORTS_SSE - Success
+-- Performing Test COMPILER_SUPPORTS_SSE2
+-- Performing Test COMPILER_SUPPORTS_SSE2 - Success
+-- Performing Test COMPILER_SUPPORTS_SSE3
+-- Performing Test COMPILER_SUPPORTS_SSE3 - Success
+-- Performing Test COMPILER_SUPPORTS_SSE4_1
+-- Performing Test COMPILER_SUPPORTS_SSE4_1 - Success
+-- Performing Test COMPILER_SUPPORTS_SSE4_2
+-- Performing Test COMPILER_SUPPORTS_SSE4_2 - Success
+-- Performing Test COMPILER_SUPPORTS_AVX
+-- Performing Test COMPILER_SUPPORTS_AVX - Success
+-- Performing Test COMPILER_SUPPORTS_AVX2
+-- Performing Test COMPILER_SUPPORTS_AVX2 - Success
+-- Performing Test COMPILER_SUPPORTS_AVX512F
+-- Performing Test COMPILER_SUPPORTS_AVX512F - Success
+-- Looking for alloca.h
+-- Looking for alloca.h - not found
+-- Looking for float.h
+-- Looking for float.h - found
+-- Looking for iconv.h
+-- Looking for iconv.h - found
+-- Looking for inttypes.h
+-- Looking for inttypes.h - found
+-- Looking for limits.h
+-- Looking for limits.h - found
+-- Looking for malloc.h
+-- Looking for malloc.h - found
+-- Looking for math.h
+-- Looking for math.h - found
+-- Looking for memory.h
+-- Looking for memory.h - found
+-- Looking for signal.h
+-- Looking for signal.h - found
+-- Looking for stdarg.h
+-- Looking for stdarg.h - found
+-- Looking for stdbool.h
+-- Looking for stdbool.h - found
+-- Looking for stddef.h
+-- Looking for stddef.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for stdio.h
+-- Looking for stdio.h - found
+-- Looking for stdlib.h
+-- Looking for stdlib.h - found
+-- Looking for string.h
+-- Looking for string.h - found
+-- Looking for strings.h
+-- Looking for strings.h - found
+-- Looking for sys/types.h
+-- Looking for sys/types.h - found
+-- Looking for time.h
+-- Looking for time.h - found
+-- Looking for wchar.h
+-- Looking for wchar.h - found
+-- Looking for pow in m
+-- Looking for pow in m - found
+-- Looking for abs
+-- Looking for abs - found
+-- Looking for acos
+-- Looking for acos - found
+-- Looking for acosf
+-- Looking for acosf - found
+-- Looking for asin
+-- Looking for asin - found
+-- Looking for asinf
+-- Looking for asinf - found
+-- Looking for atan
+-- Looking for atan - found
+-- Looking for atan2
+-- Looking for atan2 - found
+-- Looking for atan2f
+-- Looking for atan2f - found
+-- Looking for atanf
+-- Looking for atanf - found
+-- Looking for atof
+-- Looking for atof - found
+-- Looking for atoi
+-- Looking for atoi - found
+-- Looking for bcopy
+-- Looking for bcopy - not found
+-- Looking for ceil
+-- Looking for ceil - found
+-- Looking for ceilf
+-- Looking for ceilf - found
+-- Looking for copysign
+-- Looking for copysign - found
+-- Looking for copysignf
+-- Looking for copysignf - found
+-- Looking for cos
+-- Looking for cos - found
+-- Looking for cosf
+-- Looking for cosf - found
+-- Looking for _Exit
+-- Looking for _Exit - found
+-- Looking for exp
+-- Looking for exp - found
+-- Looking for expf
+-- Looking for expf - found
+-- Looking for fabs
+-- Looking for fabs - found
+-- Looking for fabsf
+-- Looking for fabsf - found
+-- Looking for floor
+-- Looking for floor - found
+-- Looking for floorf
+-- Looking for floorf - found
+-- Looking for fmod
+-- Looking for fmod - found
+-- Looking for fmodf
+-- Looking for fmodf - found
+-- Looking for fopen64
+-- Looking for fopen64 - found
+-- Looking for fseeko
+-- Looking for fseeko - found
+-- Looking for fseeko64
+-- Looking for fseeko64 - found
+-- Looking for getenv
+-- Looking for getenv - found
+-- Looking for _i64toa
+-- Looking for _i64toa - found
+-- Looking for index
+-- Looking for index - not found
+-- Looking for itoa
+-- Looking for itoa - found
+-- Looking for log
+-- Looking for log - found
+-- Looking for log10
+-- Looking for log10 - found
+-- Looking for log10f
+-- Looking for log10f - found
+-- Looking for logf
+-- Looking for logf - found
+-- Looking for lround
+-- Looking for lround - found
+-- Looking for lroundf
+-- Looking for lroundf - found
+-- Looking for _ltoa
+-- Looking for _ltoa - found
+-- Looking for malloc
+-- Looking for malloc - found
+-- Looking for memcmp
+-- Looking for memcmp - found
+-- Looking for memcpy
+-- Looking for memcpy - found
+-- Looking for memmove
+-- Looking for memmove - found
+-- Looking for memset
+-- Looking for memset - found
+-- Looking for modf
+-- Looking for modf - found
+-- Looking for modff
+-- Looking for modff - found
+-- Looking for pow
+-- Looking for pow - found
+-- Looking for powf
+-- Looking for powf - found
+-- Looking for putenv
+-- Looking for putenv - found
+-- Looking for rindex
+-- Looking for rindex - not found
+-- Looking for round
+-- Looking for round - found
+-- Looking for roundf
+-- Looking for roundf - found
+-- Looking for scalbn
+-- Looking for scalbn - found
+-- Looking for scalbnf
+-- Looking for scalbnf - found
+-- Looking for setenv
+-- Looking for setenv - not found
+-- Looking for sin
+-- Looking for sin - found
+-- Looking for sinf
+-- Looking for sinf - found
+-- Looking for sqr
+-- Looking for sqr - not found
+-- Looking for sqrt
+-- Looking for sqrt - found
+-- Looking for sqrtf
+-- Looking for sqrtf - found
+-- Looking for sscanf
+-- Looking for sscanf - found
+-- Looking for strchr
+-- Looking for strchr - found
+-- Looking for strcmp
+-- Looking for strcmp - found
+-- Looking for strlcat
+-- Looking for strlcat - not found
+-- Looking for strlcpy
+-- Looking for strlcpy - not found
+-- Looking for strlen
+-- Looking for strlen - found
+-- Looking for strncmp
+-- Looking for strncmp - found
+-- Looking for strnlen
+-- Looking for strnlen - found
+-- Looking for strpbrk
+-- Looking for strpbrk - found
+-- Looking for strrchr
+-- Looking for strrchr - found
+-- Looking for strstr
+-- Looking for strstr - found
+-- Looking for strnstr
+-- Looking for strnstr - not found
+-- Looking for strtod
+-- Looking for strtod - found
+-- Looking for strtok_r
+-- Looking for strtok_r - found
+-- Looking for strtol
+-- Looking for strtol - found
+-- Looking for strtoll
+-- Looking for strtoll - found
+-- Looking for strtoul
+-- Looking for strtoul - found
+-- Looking for strtoull
+-- Looking for strtoull - found
+-- Looking for tan
+-- Looking for tan - found
+-- Looking for tanf
+-- Looking for tanf - found
+-- Looking for trunc
+-- Looking for trunc - found
+-- Looking for truncf
+-- Looking for truncf - found
+-- Looking for unsetenv
+-- Looking for unsetenv - not found
+-- Looking for vsnprintf
+-- Looking for vsnprintf - found
+-- Looking for vsscanf
+-- Looking for vsscanf - found
+-- Looking for wcsnlen
+-- Looking for wcsnlen - found
+-- Looking for wcscmp
+-- Looking for wcscmp - found
+-- Looking for wcsdup
+-- Looking for wcsdup - found
+-- Looking for wcslcat
+-- Looking for wcslcat - not found
+-- Looking for wcslcpy
+-- Looking for wcslcpy - not found
+-- Looking for wcslen
+-- Looking for wcslen - found
+-- Looking for wcsncmp
+-- Looking for wcsncmp - found
+-- Looking for wcsstr
+-- Looking for wcsstr - found
+-- Looking for wcstol
+-- Looking for wcstol - found
+-- Looking for _copysign
+-- Looking for _copysign - found
+-- Looking for _fseeki64
+-- Looking for _fseeki64 - found
+-- Looking for _strrev
+-- Looking for _strrev - found
+-- Looking for _ui64toa
+-- Looking for _ui64toa - found
+-- Looking for _ultoa
+-- Looking for _ultoa - found
+-- Looking for _wcsdup
+-- Looking for _wcsdup - found
+-- Performing Test LIBC_HAS_ISINF
+-- Performing Test LIBC_HAS_ISINF - Failed
+-- Performing Test LIBC_ISINF_HANDLES_FLOAT
+-- Performing Test LIBC_ISINF_HANDLES_FLOAT - Success
+-- Performing Test LIBC_HAS_ISINFF
+-- Performing Test LIBC_HAS_ISINFF - Failed
+-- Performing Test LIBC_HAS_ISNAN
+-- Performing Test LIBC_HAS_ISNAN - Success
+-- Performing Test LIBC_ISNAN_HANDLES_FLOAT
+-- Performing Test LIBC_ISNAN_HANDLES_FLOAT - Success
+-- Performing Test LIBC_HAS_ISNANF
+-- Performing Test LIBC_HAS_ISNANF - Failed
+-- Performing Test HAVE_WIN32_CC
+-- Performing Test HAVE_WIN32_CC - Success
+-- Performing Test HAVE_D3D9_H
+-- Performing Test HAVE_D3D9_H - Success
+-- Performing Test HAVE_D3D11_H
+-- Performing Test HAVE_D3D11_H - Success
+-- Performing Test HAVE_DDRAW_H
+-- Performing Test HAVE_DDRAW_H - Success
+-- Performing Test HAVE_DSOUND_H
+-- Performing Test HAVE_DSOUND_H - Success
+-- Performing Test HAVE_DINPUT_H
+-- Performing Test HAVE_DINPUT_H - Success
+-- Looking for dxgi.h
+-- Looking for dxgi.h - found
+-- Performing Test HAVE_XINPUT_H
+-- Performing Test HAVE_XINPUT_H - Success
+-- Performing Test HAVE_WINDOWS_GAMING_INPUT_H
+-- Performing Test HAVE_WINDOWS_GAMING_INPUT_H - Success
+-- Performing Test HAVE_GAMEINPUT_H
+-- Performing Test HAVE_GAMEINPUT_H - Failed
+-- Looking for dxgi1_5.h
+-- Looking for dxgi1_5.h - found
+-- Looking for dxgi1_6.h
+-- Looking for dxgi1_6.h - found
+-- Looking for tpcshrd.h
+-- Looking for tpcshrd.h - found
+-- Looking for roapi.h
+-- Looking for roapi.h - found
+-- Looking for mmdeviceapi.h
+-- Looking for mmdeviceapi.h - found
+-- Looking for audioclient.h
+-- Looking for audioclient.h - found
+-- Looking for sensorsapi.h
+-- Looking for sensorsapi.h - found
+-- Looking for shellscalingapi.h
+-- Looking for shellscalingapi.h - found
+-- Performing Test HAVE_MFAPI_H
+-- Performing Test HAVE_MFAPI_H - Success
+-- Could NOT find LibUSB (missing: LibUSB_LIBRARY LibUSB_INCLUDE_PATH) (found version "LibUSB_VERSION-NOTFOUND")
+-- 
+-- SDL3 was configured with the following options:
+-- 
+-- Platform: Windows-10.0.26100
+-- 64-bit:   TRUE
+-- Compiler: C:/mingw64/bin/gcc.exe
+-- Revision: SDL-3.4.22-HEAD-HASH-NOTFOUND
+-- Vendor:   
+-- 
+-- Subsystems:
+--   Audio:    ON
+--   Video:    OFF
+--   GPU:      OFF
+--   Render:   OFF
+--   Camera:   OFF
+--   Joystick: ON
+--   Haptic:   ON
+--   Hidapi:   ON
+--   Power:    OFF
+--   Sensor:   OFF
+--   Dialog:   OFF
+--   Tray:     OFF
+-- 
+-- Options:
+--   SDL_ALSA                    (Wanted: OFF): OFF
+--   SDL_ALSA_SHARED             (Wanted: OFF): OFF
+--   SDL_ALTIVEC                 (Wanted: OFF): OFF
+--   SDL_ARMNEON                 (Wanted: OFF): OFF
+--   SDL_ASAN                    (Wanted: OFF): OFF
+--   SDL_ASSEMBLY                (Wanted: ON): ON
+--   SDL_ASSERTIONS              (Wanted: auto): auto
+--   SDL_AVX                     (Wanted: ON): ON
+--   SDL_AVX2                    (Wanted: ON): ON
+--   SDL_AVX512F                 (Wanted: ON): ON
+--   SDL_BACKGROUNDING_SIGNAL    (Wanted: OFF): OFF
+--   SDL_CCACHE                  (Wanted: OFF): OFF
+--   SDL_CLANG_TIDY              (Wanted: OFF): OFF
+--   SDL_CLOCK_GETTIME           (Wanted: OFF): OFF
+--   SDL_COCOA                   (Wanted: OFF): OFF
+--   SDL_DBUS                    (Wanted: OFF): OFF
+--   SDL_DEPS_SHARED             (Wanted: ON): OFF
+--   SDL_DIRECTX                 (Wanted: ON): ON
+--   SDL_DISKAUDIO               (Wanted: ON): ON
+--   SDL_DLOPEN_NOTES            (Wanted: OFF): OFF
+--   SDL_DUMMYAUDIO              (Wanted: ON): ON
+--   SDL_DUMMYCAMERA             (Wanted: OFF): OFF
+--   SDL_DUMMYVIDEO              (Wanted: OFF): OFF
+--   SDL_EXAMPLES                (Wanted: OFF): OFF
+--   SDL_EXAMPLES_LINK_SHARED    (Wanted: OFF): OFF
+--   SDL_FOREGROUNDING_SIGNAL    (Wanted: OFF): OFF
+--   SDL_FRIBIDI                 (Wanted: OFF): OFF
+--   SDL_FRIBIDI_SHARED          (Wanted: OFF): OFF
+--   SDL_GCC_ATOMICS             (Wanted: ON): ON
+--   SDL_HIDAPI                  (Wanted: ON): ON
+--   SDL_HIDAPI_JOYSTICK         (Wanted: ON): ON
+--   SDL_HIDAPI_LIBUSB           (Wanted: ON): OFF
+--   SDL_HIDAPI_LIBUSB_SHARED    (Wanted: ON): OFF
+--   SDL_IBUS                    (Wanted: OFF): OFF
+--   SDL_INSTALL                 (Wanted: OFF): OFF
+--   SDL_INSTALL_TESTS           (Wanted: OFF): OFF
+--   SDL_JACK                    (Wanted: OFF): OFF
+--   SDL_JACK_SHARED             (Wanted: OFF): OFF
+--   SDL_KMSDRM                  (Wanted: OFF): OFF
+--   SDL_KMSDRM_SHARED           (Wanted: OFF): OFF
+--   SDL_LASX                    (Wanted: OFF): OFF
+--   SDL_LIBC                    (Wanted: ON): ON
+--   SDL_LIBICONV                (Wanted: OFF): OFF
+--   SDL_LIBTHAI                 (Wanted: OFF): OFF
+--   SDL_LIBTHAI_SHARED          (Wanted: OFF): OFF
+--   SDL_LIBUDEV                 (Wanted: ON): OFF
+--   SDL_LIBURING                (Wanted: OFF): OFF
+--   SDL_LSX                     (Wanted: OFF): OFF
+--   SDL_METAL                   (Wanted: OFF): OFF
+--   SDL_MMX                     (Wanted: ON): ON
+--   SDL_OFFSCREEN               (Wanted: ON): OFF
+--   SDL_OPENGL                  (Wanted: OFF): OFF
+--   SDL_OPENGLES                (Wanted: OFF): OFF
+--   SDL_OPENVR                  (Wanted: OFF): OFF
+--   SDL_OSS                     (Wanted: OFF): OFF
+--   SDL_PIPEWIRE                (Wanted: OFF): OFF
+--   SDL_PIPEWIRE_SHARED         (Wanted: OFF): OFF
+--   SDL_PTHREADS                (Wanted: OFF): OFF
+--   SDL_PTHREADS_SEM            (Wanted: OFF): OFF
+--   SDL_PULSEAUDIO              (Wanted: OFF): OFF
+--   SDL_PULSEAUDIO_SHARED       (Wanted: OFF): OFF
+--   SDL_RENDER_D3D              (Wanted: OFF): OFF
+--   SDL_RENDER_D3D11            (Wanted: OFF): OFF
+--   SDL_RENDER_D3D12            (Wanted: OFF): OFF
+--   SDL_RENDER_GPU              (Wanted: OFF): OFF
+--   SDL_RENDER_METAL            (Wanted: OFF): OFF
+--   SDL_RENDER_VULKAN           (Wanted: OFF): OFF
+--   SDL_ROCKCHIP                (Wanted: OFF): OFF
+--   SDL_RPATH                   (Wanted: OFF): OFF
+--   SDL_RPI                     (Wanted: OFF): OFF
+--   SDL_SNDIO                   (Wanted: OFF): OFF
+--   SDL_SNDIO_SHARED            (Wanted: OFF): OFF
+--   SDL_SSE                     (Wanted: ON): ON
+--   SDL_SSE2                    (Wanted: ON): ON
+--   SDL_SSE3                    (Wanted: ON): ON
+--   SDL_SSE4_1                  (Wanted: ON): ON
+--   SDL_SSE4_2                  (Wanted: ON): ON
+--   SDL_SYSTEM_ICONV            (Wanted: OFF): OFF
+--   SDL_TESTS                   (Wanted: OFF): OFF
+--   SDL_TESTS_LINK_SHARED       (Wanted: OFF): OFF
+--   SDL_UNINSTALL               (Wanted: OFF): OFF
+--   SDL_VIRTUAL_JOYSTICK        (Wanted: ON): ON
+--   SDL_VIVANTE                 (Wanted: OFF): OFF
+--   SDL_VULKAN                  (Wanted: OFF): OFF
+--   SDL_WASAPI                  (Wanted: ON): ON
+--   SDL_WAYLAND                 (Wanted: OFF): OFF
+--   SDL_WAYLAND_LIBDECOR        (Wanted: OFF): OFF
+--   SDL_WAYLAND_LIBDECOR_SHARED (Wanted: OFF): OFF
+--   SDL_WAYLAND_SHARED          (Wanted: OFF): OFF
+--   SDL_X11                     (Wanted: OFF): OFF
+--   SDL_X11_SHARED              (Wanted: OFF): OFF
+--   SDL_X11_XCURSOR             (Wanted: OFF): OFF
+--   SDL_X11_XDBE                (Wanted: OFF): OFF
+--   SDL_X11_XFIXES              (Wanted: OFF): OFF
+--   SDL_X11_XINPUT              (Wanted: OFF): OFF
+--   SDL_X11_XRANDR              (Wanted: OFF): OFF
+--   SDL_X11_XSCRNSAVER          (Wanted: OFF): OFF
+--   SDL_X11_XSHAPE              (Wanted: OFF): OFF
+--   SDL_X11_XSYNC               (Wanted: OFF): OFF
+--   SDL_X11_XTEST               (Wanted: OFF): OFF
+--   SDL_XINPUT                  (Wanted: ON): ON
+-- 
+--  Build Shared Library: OFF
+--  Build Static Library: ON
+-- 
+-- Enabled backends:
+--   Video drivers: dummy
+--   Render drivers: 
+--   GPU drivers: disabled
+--   Audio drivers: disk dsound dummy wasapi
+--   Joystick drivers: dinput hidapi rawinput virtual wgi xinput
+--   Camera drivers: dummy
+-- 
+-- Could NOT find PkgConfig (missing: PKG_CONFIG_EXECUTABLE) 
+-- Looking for strdup
+-- Looking for strdup - found
+-- Looking for strlcpy
+-- Looking for strlcpy - not found
+-- Looking for strndup
+-- Looking for strndup - not found
+-- Looking for vasprintf
+-- Looking for vasprintf - found
+-- Looking for freelocale
+-- Looking for freelocale - not found
+-- Looking for newlocale
+-- Looking for newlocale - not found
+-- Looking for setlocale
+-- Looking for setlocale - found
+-- Looking for snprintf_l
+-- Looking for snprintf_l - not found
+-- Looking for uselocale
+-- Looking for uselocale - not found
+-- Looking for popcount32
+-- Looking for popcount32 - not found
+-- Looking for futimens
+-- Looking for futimens - not found
+-- Looking for futimes
+-- Looking for futimes - not found
+-- Looking for localtime_r
+-- Looking for localtime_r - not found
+-- Looking for realpath
+-- Looking for realpath - not found
+-- Looking for strtof_l
+-- Looking for strtof_l - not found
+-- Looking for include file xlocale.h
+-- Looking for include file xlocale.h - not found
+-- Looking for crc32
+-- Looking for crc32 - not found
+-- Looking for PATH_MAX
+-- Looking for PATH_MAX - found
+CMake Warning (policy) at D:/a/Arcadelia/Arcadelia/terceros/mgba/CMakeLists.txt:1229 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+CMake Warning (policy) at D:/a/Arcadelia/Arcadelia/terceros/mgba/CMakeLists.txt:1230 (install):
+  Policy CMP0177 is not set: install() DESTINATION paths are normalized.  Run
+  "cmake --help-policy CMP0177" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+-- Build type: Release
+-- Platforms:
+-- 	Game Boy Advance: ON
+-- 	Game Boy: ON
+-- Features:
+-- 	Debuggers: OFF
+-- 	GDB stub: OFF
+-- 	GIF/Video recording: OFF
+-- 	Screenshot/advanced savestate support: OFF
+-- 	ZIP support: OFF
+-- 	7-Zip support: ON
+-- 	SQLite3 game database: OFF
+-- 	ELF loading support: OFF
+-- 	Discord Rich Presence support: OFF
+-- 	OpenGL support: OFF
+-- Scripting support: OFF
+-- Frontends:
+-- 	Qt: OFF
+-- 	SDL (): OFF
+-- 	Headless: OFF
+-- 	Python bindings: OFF
+-- 	Examples: OFF
+-- Test tools:
+-- 	Profiling: OFF
+-- 	Test harness: OFF
+-- 	Test suite: OFF
+-- 	Video test suite: OFF
+-- Cores:
+-- 	Libretro core: ON
+-- Libraries:
+-- 	Static: OFF
+-- 	Shared: OFF
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Found JNI: C:/hostedtoolcache/windows/Java_Temurin-Hotspot_jdk/17.0.21-100000002/x64/include  found components: AWT JVM
+-- Configuring done (98.4s)
+-- Generating done (0.4s)
+-- Build files have been written to: D:/a/Arcadelia/Arcadelia/build/motor
+[0/2] Re-checking globbed directories...
+[1/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/09-034a.c.obj
+[2/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/103.c.obj
+[3/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/104.c.obj
+[4/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/106.c.obj
+[5/1279] C:\Windows\system32\cmd.exe /C "cd /D D:\a\Arcadelia\Arcadelia\terceros\mgba && "C:\Program Files\CMake\bin\cmake.exe" -DBINARY_NAME=mgba -DCONFIG_FILE=D:/a/Arcadelia/Arcadelia/terceros/mgba/src/core/version.c.in -DOUT_FILE=D:/a/Arcadelia/Arcadelia/build/motor/mgba/version.c -P D:/a/Arcadelia/Arcadelia/terceros/mgba/version.cmake"
+[6/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/108.c.obj
+[7/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/112.c.obj
+[8/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/116.c.obj
+[9/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/117.c.obj
+[10/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/120.c.obj
+[11/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/122.c.obj
+[12/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/121.c.obj
+[13/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/128.c.obj
+[14/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/12in1.c.obj
+[15/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/126_422_534.c.obj
+[16/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/134.c.obj
+[17/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/14.c.obj
+[18/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/15.c.obj
+[19/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/151.c.obj
+[20/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/156.c.obj
+[21/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/162.c.obj
+[22/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/cmake_pch.h.gch
+[23/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/163.c.obj
+[24/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/164.c.obj
+[25/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/168.c.obj
+[26/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/SDL_error.c.obj
+[27/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/SDL_guid.c.obj
+[28/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/SDL_assert.c.obj
+[29/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/SDL.c.obj
+[30/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/SDL_list.c.obj
+[31/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/SDL_hashtable.c.obj
+[32/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/SDL_hints.c.obj
+[33/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/atomic/SDL_atomic.c.obj
+[34/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/SDL_log.c.obj
+[35/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/SDL_utils.c.obj
+[36/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/SDL_properties.c.obj
+[37/1279] Building CXX object sdl/CMakeFiles/SDL3-static.dir/cmake_pch.hxx.gch
+[38/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/audio/SDL_audiodev.c.obj
+[39/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/atomic/SDL_spinlock.c.obj
+[40/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/audio/SDL_audioqueue.c.obj
+[41/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/audio/SDL_audioresample.c.obj
+[42/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/audio/SDL_mixer.c.obj
+[43/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/audio/SDL_audiotypecvt.c.obj
+[44/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/audio/SDL_audio.c.obj
+[45/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/core/SDL_core_unsupported.c.obj
+[46/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_categories.c.obj
+[47/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/cpuinfo/SDL_cpuinfo.c.obj
+[48/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/audio/SDL_wave.c.obj
+[49/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_clipboardevents.c.obj
+[50/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/audio/SDL_audiocvt.c.obj
+[51/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/camera/SDL_camera.c.obj
+[52/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_displayevents.c.obj
+[53/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_dropevents.c.obj
+[54/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_eventwatch.c.obj
+[55/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_keysym_to_keycode.c.obj
+[56/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_keysym_to_scancode.c.obj
+[57/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_keymap.c.obj
+[58/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_quit.c.obj
+[59/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_keyboard.c.obj
+[60/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_pen.c.obj
+[61/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_scancode_tables.c.obj
+[62/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_events.c.obj
+[63/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/imKStoUCS.c.obj
+[64/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_windowevents.c.obj
+[65/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_touch.c.obj
+[66/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/filesystem/SDL_filesystem.c.obj
+[67/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_mouse.c.obj
+[68/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/haptic/SDL_haptic.c.obj
+[69/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/io/SDL_asyncio.c.obj
+[70/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/io/generic/SDL_asyncio_generic.c.obj
+[71/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/io/SDL_iostream.c.obj
+[72/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/gpu/SDL_gpu.c.obj
+[73/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/controller_type.c.obj
+[74/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/SDL_steam_virtual_gamepad.c.obj
+[75/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/hidapi/SDL_hidapi.c.obj
+[76/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/main/SDL_main_callbacks.c.obj
+[77/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/locale/SDL_locale.c.obj
+[78/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/main/SDL_runapp.c.obj
+[79/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/misc/SDL_libusb.c.obj
+[80/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/misc/SDL_url.c.obj
+[81/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/power/SDL_power.c.obj
+[82/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/SDL_render_unsupported.c.obj
+[83/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/SDL_gamepad.c.obj
+[84/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/direct3d/SDL_render_d3d.c.obj
+[85/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/direct3d/SDL_shaders_d3d.c.obj
+[86/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/SDL_yuv_sw.c.obj
+[87/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/direct3d11/SDL_render_d3d11.c.obj
+[88/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/direct3d11/SDL_shaders_d3d11.c.obj
+[89/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/direct3d12/SDL_render_d3d12.c.obj
+[90/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/direct3d12/SDL_shaders_d3d12.c.obj
+[91/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/gpu/SDL_pipeline_gpu.c.obj
+[92/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/gpu/SDL_render_gpu.c.obj
+[93/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/gpu/SDL_shaders_gpu.c.obj
+[94/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/SDL_joystick.c.obj
+[95/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/ngage/SDL_render_ngage.c.obj
+[96/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/opengl/SDL_render_gl.c.obj
+[97/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/opengl/SDL_shaders_gl.c.obj
+[98/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/opengles2/SDL_render_gles2.c.obj
+[99/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/opengles2/SDL_shaders_gles2.c.obj
+[100/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/psp/SDL_render_psp.c.obj
+[101/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/ps2/SDL_render_ps2.c.obj
+[102/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/software/SDL_blendfillrect.c.obj
+[103/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/software/SDL_blendline.c.obj
+[104/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/software/SDL_drawline.c.obj
+[105/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/software/SDL_blendpoint.c.obj
+[106/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/software/SDL_drawpoint.c.obj
+[107/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/software/SDL_triangle.c.obj
+[108/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/software/SDL_render_sw.c.obj
+[109/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/vitagxm/SDL_render_vita_gxm.c.obj
+[110/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/vitagxm/SDL_render_vita_gxm_memory.c.obj
+[111/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/dynapi/SDL_dynapi.c.obj
+[112/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/vitagxm/SDL_render_vita_gxm_tools.c.obj
+[113/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/vulkan/SDL_render_vulkan.c.obj
+[114/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/vulkan/SDL_shaders_vulkan.c.obj
+[115/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_crc32.c.obj
+[116/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_crc16.c.obj
+[117/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_iconv.c.obj
+[118/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_memcpy.c.obj
+[119/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_malloc.c.obj
+[120/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/sensor/SDL_sensor.c.obj
+[121/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_getenv.c.obj
+[122/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_memmove.c.obj
+[123/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_memset.c.obj
+[124/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_mslibc.c.obj
+[125/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_murmur3.c.obj
+[126/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_random.c.obj
+[127/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_stdlib.c.obj
+[128/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_strtokr.c.obj
+[129/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/storage/SDL_storage.c.obj
+[130/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_qsort.c.obj
+[131/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_string.c.obj
+[132/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/time/SDL_time.c.obj
+[133/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/SDL_render.c.obj
+[134/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/thread/SDL_thread.c.obj
+[135/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_blit.c.obj
+[136/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/timer/SDL_timer.c.obj
+[137/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_RLEaccel.c.obj
+[138/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_blit_0.c.obj
+[139/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_blit_copy.c.obj
+[140/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_blit_1.c.obj
+[141/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_bmp.c.obj
+[142/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_clipboard.c.obj
+[143/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_egl.c.obj
+[144/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_fillrect.c.obj
+[145/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_blit_slow.c.obj
+[146/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_blit_N.c.obj
+[147/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_pixels.c.obj
+[148/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_rotate.c.obj
+[149/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_rect.c.obj
+[150/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_blit_A.c.obj
+[151/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_stretch.c.obj
+[152/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_video_unsupported.c.obj
+[153/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_vulkan_utils.c.obj
+[154/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/yuv2rgb/yuv_rgb_lsx.c.obj
+[155/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_surface.c.obj
+[156/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_video.c.obj
+[157/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/e_atan2.c.obj
+[158/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/yuv2rgb/yuv_rgb_sse.c.obj
+[159/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/e_exp.c.obj
+[160/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/e_fmod.c.obj
+[161/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/e_log.c.obj
+[162/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/e_log10.c.obj
+[163/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/e_pow.c.obj
+[164/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/e_rem_pio2.c.obj
+[165/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/yuv2rgb/yuv_rgb_std.c.obj
+[166/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/e_sqrt.c.obj
+[167/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/k_cos.c.obj
+[168/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/k_sin.c.obj
+[169/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/k_tan.c.obj
+[170/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/k_rem_pio2.c.obj
+[171/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_atan.c.obj
+[172/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_copysign.c.obj
+[173/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_cos.c.obj
+[174/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_fabs.c.obj
+[175/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_floor.c.obj
+[176/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_yuv.c.obj
+[177/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_isinf.c.obj
+[178/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_isinff.c.obj
+[179/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_isnan.c.obj
+[180/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_isnanf.c.obj
+[181/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_modf.c.obj
+[182/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_scalbn.c.obj
+[183/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_tan.c.obj
+[184/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_sin.c.obj
+[185/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/audio/dummy/SDL_dummyaudio.c.obj
+[186/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/audio/disk/SDL_diskaudio.c.obj
+[187/1279] Building CXX object sdl/CMakeFiles/SDL3-static.dir/src/core/windows/SDL_gameinput.cpp.obj
+[188/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/virtual/SDL_virtualjoystick.c.obj
+[189/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/core/windows/SDL_hid.c.obj
+[190/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_stb.c.obj
+[191/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/core/windows/pch.c.obj
+[192/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/core/windows/SDL_xinput.c.obj
+[193/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/core/windows/SDL_immdevice.c.obj
+[194/1279] Building CXX object sdl/CMakeFiles/SDL3-static.dir/src/core/windows/pch_cpp.cpp.obj
+[195/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/core/windows/SDL_windows.c.obj
+[196/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/io/windows/SDL_asyncio_windows_ioring.c.obj
+[197/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/main/windows/SDL_sysmain_runapp.c.obj
+[198/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/thread/generic/SDL_syscond.c.obj
+[199/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/misc/windows/SDL_sysurl.c.obj
+[200/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/thread/generic/SDL_sysrwlock.c.obj
+[201/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/thread/windows/SDL_syscond_cv.c.obj
+[202/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/thread/windows/SDL_sysmutex.c.obj
+[203/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/thread/windows/SDL_sysrwlock_srw.c.obj
+[204/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/audio/directsound/SDL_directsound.c.obj
+[205/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/audio/wasapi/SDL_wasapi.c.obj
+[206/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/thread/windows/SDL_syssem.c.obj
+[207/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/thread/windows/SDL_systhread.c.obj
+[208/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/thread/windows/SDL_systls.c.obj
+[209/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/locale/windows/SDL_syslocale.c.obj
+[210/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/storage/generic/SDL_genericstorage.c.obj
+[211/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/storage/steam/SDL_steamstorage.c.obj
+[212/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/filesystem/windows/SDL_sysfsops.c.obj
+[213/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/time/windows/SDL_systime.c.obj
+[214/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/loadso/windows/SDL_sysloadso.c.obj
+[215/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/timer/windows/SDL_systimer.c.obj
+[216/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_8bitdo.c.obj
+[217/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/filesystem/windows/SDL_sysfilesystem.c.obj
+[218/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_combined.c.obj
+[219/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_gamecube.c.obj
+[220/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_luna.c.obj
+[221/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_flydigi.c.obj
+[222/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_lg4ff.c.obj
+[223/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_ps3.c.obj
+[224/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_ps4.c.obj
+[225/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_ps5.c.obj
+[226/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_rumble.c.obj
+[227/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_gip.c.obj
+[228/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_stadia.c.obj
+[229/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_shield.c.obj
+[230/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_steam_hori.c.obj
+[231/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_sinput.c.obj
+[232/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_switch2.c.obj
+[233/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_steamdeck.c.obj
+[234/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_steam.c.obj
+[235/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_steam_triton.c.obj
+[236/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360.c.obj
+[237/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360w.c.obj
+[238/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_wii.c.obj
+[239/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_xboxone.c.obj
+[240/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_zuiki.c.obj
+[241/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/haptic/hidapi/SDL_hidapihaptic.c.obj
+[242/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_report_descriptor.c.obj
+[243/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_switch.c.obj
+[244/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapijoystick.c.obj
+[245/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/haptic/hidapi/SDL_hidapihaptic_lg4ff.c.obj
+[246/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/windows/SDL_dinputjoystick.c.obj
+[247/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/windows/SDL_windowsjoystick.c.obj
+[248/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/windows/SDL_windows_gaming_input.c.obj
+[249/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/windows/SDL_rawinputjoystick.c.obj
+[250/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/dialog/SDL_dialog.c.obj
+[251/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/windows/SDL_xinputjoystick.c.obj
+[252/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/process/SDL_process.c.obj
+[253/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/tray/SDL_tray_utils.c.obj
+[254/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/haptic/windows/SDL_windowshaptic.c.obj
+[255/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/dummy/SDL_nullevents.c.obj
+[256/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/haptic/windows/SDL_dinputhaptic.c.obj
+[257/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/dummy/SDL_nullframebuffer.c.obj
+[258/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/process/windows/SDL_windowsprocess.c.obj
+[259/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/dummy/SDL_nullvideo.c.obj
+[260/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/sensor/dummy/SDL_dummysensor.c.obj
+[261/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/dialog/dummy/SDL_dummydialog.c.obj
+[262/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/camera/dummy/SDL_camera_dummy.c.obj
+[263/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/tray/dummy/SDL_tray.c.obj
+[264/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/main/generic/SDL_sysmain_callbacks.c.obj
+[265/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/170.c.obj
+[266/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/174.c.obj
+[267/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/175.c.obj
+[268/1279] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_blit_auto.c.obj
+[269/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/177.c.obj
+[270/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/182.c.obj
+[271/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/18.c.obj
+[272/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/183.c.obj
+[273/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/185.c.obj
+[274/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/186.c.obj
+[275/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/178.c.obj
+[276/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/187.c.obj
+[277/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/189.c.obj
+[278/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/190.c.obj
+[279/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/191.c.obj
+[280/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/193.c.obj
+[281/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/195.c.obj
+[282/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/196.c.obj
+[283/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/199.c.obj
+[284/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/218.c.obj
+[285/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/206_486.c.obj
+[286/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/213.c.obj
+[287/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/205.c.obj
+[288/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/208.c.obj
+[289/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/21_22_23_25.c.obj
+[290/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/225.c.obj
+[291/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/222.c.obj
+[292/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/228.c.obj
+[293/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/230.c.obj
+[294/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/232.c.obj
+[295/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/237.c.obj
+[296/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/233.c.obj
+[297/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/236.c.obj
+[298/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/239.c.obj
+[299/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/235.c.obj
+[300/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/234.c.obj
+[301/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/244.c.obj
+[302/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/246.c.obj
+[303/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/242.c.obj
+[304/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/252_253.c.obj
+[305/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/265.c.obj
+[306/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/266.c.obj
+[307/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/267.c.obj
+[308/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/269.c.obj
+[309/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/273.c.obj
+[310/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/272.c.obj
+[311/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/277.c.obj
+[312/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/268.c.obj
+[313/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/283.c.obj
+[314/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/280.c.obj
+[315/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/28.c.obj
+[316/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/298.c.obj
+[317/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/293.c.obj
+[318/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/301.c.obj
+[319/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/294.c.obj
+[320/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/291.c.obj
+[321/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/285.c.obj
+[322/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/308.c.obj
+[323/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/31.c.obj
+[324/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/310.c.obj
+[325/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/319.c.obj
+[326/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/321.c.obj
+[327/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/32.c.obj
+[328/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/326.c.obj
+[329/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/33.c.obj
+[330/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/334.c.obj
+[331/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/330.c.obj
+[332/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/34.c.obj
+[333/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/340.c.obj
+[334/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/341.c.obj
+[335/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/352.c.obj
+[336/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/343.c.obj
+[337/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/351.c.obj
+[338/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/353.c.obj
+[339/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/354.c.obj
+[340/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/356.c.obj
+[341/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/355.c.obj
+[342/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/357.c.obj
+[343/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/360.c.obj
+[344/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/361.c.obj
+[345/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/362.c.obj
+[346/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/359.c.obj
+[347/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/363.c.obj
+[348/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/366.c.obj
+[349/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/364.c.obj
+[350/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/367.c.obj
+[351/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/368.c.obj
+[352/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/370.c.obj
+[353/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/372.c.obj
+[354/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/369.c.obj
+[355/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/375.c.obj
+[356/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/376.c.obj
+[357/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/377.c.obj
+[358/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/379.c.obj
+[359/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/378.c.obj
+[360/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/382.c.obj
+[361/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/384.c.obj
+[362/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/380.c.obj
+[363/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/383.c.obj
+[364/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/390.c.obj
+[365/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/389.c.obj
+[366/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/395.c.obj
+[367/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/391.c.obj
+[368/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/393.c.obj
+[369/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/396.c.obj
+[370/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/398.c.obj
+[371/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/40.c.obj
+[372/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/399.c.obj
+[373/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/400.c.obj
+[374/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/403.c.obj
+[375/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/401.c.obj
+[376/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/41.c.obj
+[377/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/406.c.obj
+[378/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/410.c.obj
+[379/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/411120-c.c.obj
+[380/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/411.c.obj
+[381/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/412.c.obj
+[382/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/413.c.obj
+[383/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/414.c.obj
+[384/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/416.c.obj
+[385/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/418.c.obj
+[386/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/417.c.obj
+[387/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/42.c.obj
+[388/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/428.c.obj
+[389/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/420.c.obj
+[390/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/43.c.obj
+[391/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/430.c.obj
+[392/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/431.c.obj
+[393/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/432.c.obj
+[394/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/433.c.obj
+[395/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/434.c.obj
+[396/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/437.c.obj
+[397/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/439.c.obj
+[398/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/438.c.obj
+[399/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/441.c.obj
+[400/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/443.c.obj
+[401/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/444.c.obj
+[402/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/445.c.obj
+[403/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/447.c.obj
+[404/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/449.c.obj
+[405/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/448.c.obj
+[406/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/450.c.obj
+[407/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/446.c.obj
+[408/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/451.c.obj
+[409/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/452.c.obj
+[410/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/453.c.obj
+[411/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/454.c.obj
+[412/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/455.c.obj
+[413/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/456.c.obj
+[414/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/457.c.obj
+[415/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/458.c.obj
+[416/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/46.c.obj
+[417/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/460.c.obj
+[418/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/461.c.obj
+[419/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/463.c.obj
+[420/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/465.c.obj
+[421/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/467.c.obj
+[422/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/466.c.obj
+[423/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/471.c.obj
+[424/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/473.c.obj
+[425/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/474.c.obj
+[426/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/475.c.obj
+[427/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/476.c.obj
+[428/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/478.c.obj
+[429/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/482.c.obj
+[430/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/480.c.obj
+[431/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/483.c.obj
+[432/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/468.c.obj
+[433/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/484.c.obj
+[434/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/485.c.obj
+[435/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/489.c.obj
+[436/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/487.c.obj
+[437/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/491.c.obj
+[438/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/492.c.obj
+[439/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/490.c.obj
+[440/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/493.c.obj
+[441/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/494.c.obj
+[442/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/495.c.obj
+[443/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/499.c.obj
+[444/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/498.c.obj
+[445/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/50.c.obj
+[446/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/500.c.obj
+[447/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/501.c.obj
+[448/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/502.c.obj
+[449/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/503.c.obj
+[450/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/505.c.obj
+[451/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/504.c.obj
+[452/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/508.c.obj
+[453/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/506.c.obj
+[454/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/507.c.obj
+[455/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/509.c.obj
+[456/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/510.c.obj
+[457/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/51.c.obj
+[458/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/511.c.obj
+[459/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/512.c.obj
+[460/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/514.c.obj
+[461/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/516.c.obj
+[462/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/520.c.obj
+[463/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/518.c.obj
+[464/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/524.c.obj
+[465/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/525.c.obj
+[466/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/527.c.obj
+[467/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/529.c.obj
+[468/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/528.c.obj
+[469/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/530.c.obj
+[470/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/533.c.obj
+[471/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/536.c.obj
+[472/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/537.c.obj
+[473/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/542.c.obj
+[474/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/539.c.obj
+[475/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/544.c.obj
+[476/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/546.c.obj
+[477/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/545.c.obj
+[478/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/549.c.obj
+[479/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/548.c.obj
+[480/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/554.c.obj
+[481/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/556.c.obj
+[482/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/557.c.obj
+[483/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/563.c.obj
+[484/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/559.c.obj
+[485/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/558.c.obj
+[486/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/564.c.obj
+[487/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/565.c.obj
+[488/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/566.c.obj
+[489/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/567.c.obj
+[490/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/568.c.obj
+[491/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/57.c.obj
+[492/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/569.c.obj
+[493/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/570.c.obj
+[494/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/571.c.obj
+[495/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/572.c.obj
+[496/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/573.c.obj
+[497/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/574.c.obj
+[498/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/576.c.obj
+[499/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/575.c.obj
+[500/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/578.c.obj
+[501/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/577.c.obj
+[502/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/579.c.obj
+[503/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/580.c.obj
+[504/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/581.c.obj
+[505/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/582.c.obj
+[506/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/583.c.obj
+[507/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/584.c.obj
+[508/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/585.c.obj
+[509/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/586.c.obj
+[510/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/587.c.obj
+[511/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/590.c.obj
+[512/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/588.c.obj
+[513/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/589.c.obj
+[514/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/591.c.obj
+[515/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/592.c.obj
+[516/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/596.c.obj
+[517/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/595.c.obj
+[518/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/594.c.obj
+[519/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/597.c.obj
+[520/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/598.c.obj
+[521/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/599.c.obj
+[522/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/603-5052.c.obj
+[523/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/60.c.obj
+[524/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/603.c.obj
+[525/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/605.c.obj
+[526/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/606.c.obj
+[527/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/607.c.obj
+[528/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/608.c.obj
+[529/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/609.c.obj
+[530/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/610.c.obj
+[531/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/611.c.obj
+[532/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/612.c.obj
+[533/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/613.c.obj
+[534/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/614.c.obj
+[535/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/615.c.obj
+[536/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/616.c.obj
+[537/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/617.c.obj
+[538/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/618.c.obj
+[539/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/619.c.obj
+[540/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/62.c.obj
+[541/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/620.c.obj
+[542/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/621.c.obj
+[543/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/622.c.obj
+[544/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/623.c.obj
+[545/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/624.c.obj
+[546/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/626.c.obj
+[547/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/625.c.obj
+[548/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/627.c.obj
+[549/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/628.c.obj
+[550/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/629.c.obj
+[551/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/630.c.obj
+[552/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/632.c.obj
+[553/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/631.c.obj
+[554/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/633.c.obj
+[555/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/634.c.obj
+[556/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/635.c.obj
+[557/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/636.c.obj
+[558/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/637.c.obj
+[559/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/638.c.obj
+[560/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/639.c.obj
+[561/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/640.c.obj
+[562/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/65.c.obj
+[563/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/67.c.obj
+[564/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/71.c.obj
+[565/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/68.c.obj
+[566/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/72.c.obj
+[567/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/69.c.obj
+[568/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/77.c.obj
+[569/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/79.c.obj
+[570/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/81.c.obj
+[571/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/6_8_12_17_561_562.c.obj
+[572/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/80.c.obj
+[573/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/8237.c.obj
+[574/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/830118C.c.obj
+[575/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/82_552.c.obj
+[576/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/830134C.c.obj
+[577/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/88.c.obj
+[578/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/8in1.c.obj
+[579/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/91.c.obj
+[580/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/96.c.obj
+[581/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/83_264.c.obj
+[582/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/99.c.obj
+[583/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/BMW8544.c.obj
+[584/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/KG256.c.obj
+[585/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/KS7012.c.obj
+[586/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/KS7013.c.obj
+[587/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/KS7016.c.obj
+[588/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/KS7017.c.obj
+[589/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/KS7031.c.obj
+[590/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/KS7030.c.obj
+[591/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/KS7032.c.obj
+[592/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/KS7037.c.obj
+[593/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/__serial.c.obj
+[594/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/__dummy_mapper.c.obj
+[595/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/KS7057.c.obj
+[596/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/SA-9602B.c.obj
+[597/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/ac-08.c.obj
+[598/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/a9746.c.obj
+[599/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_fme7.c.obj
+[600/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_h3001.c.obj
+[601/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_latch.c.obj
+[602/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_mmc2and4.c.obj
+[603/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_mmc1.c.obj
+[604/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_n118.c.obj
+[605/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_mmc3.c.obj
+[606/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_pt8154.c.obj
+[607/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_qj.c.obj
+[608/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_tc3294.c.obj
+[609/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/addrlatch.c.obj
+[610/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_vrc1.c.obj
+[611/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_vrc2and4.c.obj
+[612/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_vrc3.c.obj
+[613/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_vrc7.c.obj
+[614/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_vrc6.c.obj
+[615/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bb.c.obj
+[616/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bmc42in1r.c.obj
+[617/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bj56.c.obj
+[618/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bmc60311c.c.obj
+[619/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bmc64in1nr.c.obj
+[620/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bmc830425C4391t.c.obj
+[621/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bmc80013b.c.obj
+[622/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bmcctc09.c.obj
+[623/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bandai.c.obj
+[624/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bmcgamecard.c.obj
+[625/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bmck3006.c.obj
+[626/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bmcl6in1.c.obj
+[627/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bmck3033.c.obj
+[628/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bonza.c.obj
+[629/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bs-5.c.obj
+[630/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/cartram.c.obj
+[631/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/cheapocabra.c.obj
+[632/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/dream.c.obj
+[633/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/edu2000.c.obj
+[634/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/eeprom_24C0x.c.obj
+[635/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/eeprom_93Cx6.c.obj
+[636/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/eh8813a.c.obj
+[637/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/datalatch.c.obj
+[638/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/et-100.c.obj
+[639/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/et-4320.c.obj
+[640/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/f-15.c.obj
+[641/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/famicombox.c.obj
+[642/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/faridunrom.c.obj
+[643/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/fifo.c.obj
+[644/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/flashrom.c.obj
+[645/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/gn26.c.obj
+[646/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/fk23c.c.obj
+[647/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/h2288.c.obj
+[648/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/hp898f.c.obj
+[649/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/hp10xx_hp20xx.c.obj
+[650/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/inx007t.c.obj
+[651/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/karaoke.c.obj
+[652/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/kof97.c.obj
+[653/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/latch.c.obj
+[654/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/le05.c.obj
+[655/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/emu2413.c.obj
+[656/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/lh32.c.obj
+[657/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/lh51.c.obj
+[658/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/malee.c.obj
+[659/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/jyasic.c.obj
+[660/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/mihunche.c.obj
+[661/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/lh53.c.obj
+[662/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/mmc2and4.c.obj
+[663/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/msm6585.c.obj
+[664/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/n625092.c.obj
+[665/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/mmc5.c.obj
+[666/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/mmc1.c.obj
+[667/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/n106.c.obj
+[668/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/novel.c.obj
+[669/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/pec-586.c.obj
+[670/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/resetnromxin1.c.obj
+[671/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/resettxrom.c.obj
+[672/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/onebus.c.obj
+[673/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/rt-01.c.obj
+[674/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/mmc3.c.obj
+[675/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/sheroes.c.obj
+[676/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/sachen.c.obj
+[677/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/subor.c.obj
+[678/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/super40in1.c.obj
+[679/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/supervision.c.obj
+[680/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/t-227-1.c.obj
+[681/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/t-262.c.obj
+[682/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/tengen.c.obj
+[683/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/coolgirl.c.obj
+[684/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/transformer.c.obj
+[685/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/vrc1.c.obj
+[686/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/unrom512.c.obj
+[687/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/txcchip.c.obj
+[688/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/vrc3.c.obj
+[689/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/vrcirq.c.obj
+[690/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/vrc7p.c.obj
+[691/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/vrc7.c.obj
+[692/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/input/arkanoid.c.obj
+[693/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/input/bbox.c.obj
+[694/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/pic16c5x.c.obj
+[695/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/input/bworld.c.obj
+[696/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/input/fkb.c.obj
+[697/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/boards/vrc6.c.obj
+[698/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/input/ftrainer.c.obj
+[699/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/input/cursor.c.obj
+[700/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/input/hypershot.c.obj
+[701/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/input/mahjong.c.obj
+[702/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/input/mouse.c.obj
+[703/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/input/oekakids.c.obj
+[704/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/input/pec586kb.c.obj
+[705/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/input/powerpad.c.obj
+[706/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/input/quiz.c.obj
+[707/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/input/suborkb.c.obj
+[708/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/input/toprider.c.obj
+[709/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/input/shadow.c.obj
+[710/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/fceu-endian.c.obj
+[711/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/input/zapper.c.obj
+[712/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/crc32.c.obj
+[713/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/fceu-memory.c.obj
+[714/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/file.c.obj
+[715/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/fds.c.obj
+[716/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/cheat.c.obj
+[717/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/fds_apu.c.obj
+[718/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/cart.c.obj
+[719/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/fceu.c.obj
+[720/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/general.c.obj
+[721/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/md5.c.obj
+[722/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/input.c.obj
+[723/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/filter.c.obj
+[724/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/palette.c.obj
+[725/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/nsf.c.obj
+[726/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/video.c.obj
+[727/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/vsuni.c.obj
+[728/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/state.c.obj
+[729/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/ines.c.obj
+[730/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/sound.c.obj
+[731/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/unif.c.obj
+[732/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/compat/compat_snprintf.c.obj
+[733/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/compat/compat_posix_string.c.obj
+[734/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro_dipswitch.c.obj
+[735/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/compat/compat_strl.c.obj
+[736/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/compat/compat_strcasestr.c.obj
+[737/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/ppu.c.obj
+[738/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro.c.obj
+[739/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/encodings/encoding_crc32.c.obj
+[740/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/compat/fopen_utf8.c.obj
+[741/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/encodings/encoding_utf.c.obj
+[742/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/features/features_cpu.c.obj
+[743/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/file/file_path_io.c.obj
+[744/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/x6502.c.obj
+[745/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/file/file_path.c.obj
+[746/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/string/stdstring.c.obj
+[747/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/string/rstrtod.c.obj
+[748/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/bootloader.cpp.obj
+[749/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/streams/file_stream.c.obj
+[750/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/time/rtime.c.obj
+[751/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/initstate.cpp.obj
+[752/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/gambatte-memory.cpp.obj
+[753/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/gambatte.cpp.obj
+[754/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/interrupter.cpp.obj
+[755/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/interruptrequester.cpp.obj
+[756/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/mem/huc3.cpp.obj
+[757/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/mem/memptrs.cpp.obj
+[758/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/mem/rtc.cpp.obj
+[759/1279] Building C object CMakeFiles/fceumm.dir/D_/a/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/vfs/vfs_implementation.c.obj
+[760/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/mem/cartridge_libretro.cpp.obj
+[761/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/sound.cpp.obj
+[762/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/sound/channel2.cpp.obj
+[763/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/sound/channel1.cpp.obj
+[764/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/cpu.cpp.obj
+[765/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/sound/channel3.cpp.obj
+[766/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/sound/envelope_unit.cpp.obj
+[767/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/mem/cartridge.cpp.obj
+[768/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/sound/duty_unit.cpp.obj
+[769/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/sound/channel4.cpp.obj
+[770/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/video/ly_counter.cpp.obj
+[771/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/sound/length_counter.cpp.obj
+[772/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/tima.cpp.obj
+[773/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/video/lyc_irq.cpp.obj
+[774/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/video/next_m0_time.cpp.obj
+[775/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/video/sprite_mapper.cpp.obj
+[776/1279] Building C object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro/gambatte_log.c.obj
+[777/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/video_libretro.cpp.obj
+[778/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/video.cpp.obj
+[779/1279] Building C object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro/cc_resampler.c.obj
+[780/1279] Building C object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro/blipper.c.obj
+[781/1279] Building C object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/compat/compat_snprintf.c.obj
+[782/1279] Building C object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/compat/compat_posix_string.c.obj
+[783/1279] Building C object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/compat/compat_strcasestr.c.obj
+[784/1279] Building C object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/compat/compat_strl.c.obj
+[785/1279] Building C object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/compat/fopen_utf8.c.obj
+[786/1279] Building C object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/file/file_path_io.c.obj
+[787/1279] Building C object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/encodings/encoding_utf.c.obj
+[788/1279] Building C object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/file/file_path.c.obj
+[789/1279] Building C object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/streams/file_stream_transforms.c.obj
+[790/1279] Building C object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/streams/file_stream.c.obj
+[791/1279] Building C object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/time/rtime.c.obj
+[792/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/video/ppu.cpp.obj
+[793/1279] Building C object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/string/stdstring.c.obj
+[794/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/general.c.obj
+[795/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/cdstream.c.obj
+[796/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro/libretro.cpp.obj
+[797/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/okiadpcm.c.obj
+[798/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/file.c.obj
+[799/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/settings.c.obj
+[800/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/mempatcher.c.obj
+[801/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/mednafen-endian.c.obj
+[802/1279] Building CXX object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/statesaver.cpp.obj
+[803/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/state.c.obj
+[804/1279] Building C object CMakeFiles/gambatte.dir/D_/a/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/vfs/vfs_implementation.c.obj
+[805/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/hw_misc/arcade_card/arcade_card.c.obj
+[806/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/pce_fast/input.c.obj
+[807/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/pce_fast/pcecd.c.obj
+[808/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/pce_fast/pcecd_drive.c.obj
+[809/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/pce_fast/psg.c.obj
+[810/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/cdrom/CDAccess.c.obj
+[811/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/sound/Blip_Buffer.c.obj
+[812/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/cdrom/audioreader.c.obj
+[813/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/libretro.c.obj
+[814/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/pce_fast/vdc.c.obj
+[815/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/cdrom/lec.c.obj
+[816/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/cdrom/CDUtility.c.obj
+[817/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/cdrom/CDAccess_CCD.c.obj
+[818/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/cdrom/cdromif.c.obj
+[819/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/cdrom/edc_crc32.c.obj
+[820/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/cdrom/galois.c.obj
+[821/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/pce_fast/huc6280.c.obj
+[822/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/cdrom/recover-raw.c.obj
+[823/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/cdrom/CDAccess_Image.c.obj
+[824/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/bitwise.c.obj
+[825/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/block.c.obj
+[826/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/floor1.c.obj
+[827/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/floor0.c.obj
+[828/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/codebook.c.obj
+[829/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/info.c.obj
+[830/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/registry.c.obj
+[831/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/mapping0.c.obj
+[832/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/synthesis.c.obj
+[833/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/res012.c.obj
+[834/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/framing.c.obj
+[835/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/cdrom/l-ec.c.obj
+[836/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/sharedbook.c.obj
+[837/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/mdct.c.obj
+[838/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/window.c.obj
+[839/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/streams/file_stream_transforms.c.obj
+[840/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/file/retro_dirent.c.obj
+[841/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/streams/file_stream.c.obj
+[842/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/compat/compat_snprintf.c.obj
+[843/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/compat/compat_strl.c.obj
+[844/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/lists/string_list.c.obj
+[845/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/compat/compat_posix_string.c.obj
+[846/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/vorbisfile.c.obj
+[847/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/compat/compat_strcasestr.c.obj
+[848/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/compat/fopen_utf8.c.obj
+[849/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/memmap/memalign.c.obj
+[850/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/encodings/encoding_crc32.c.obj
+[851/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/time/rtime.c.obj
+[852/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/string/stdstring.c.obj
+[853/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/file/file_path.c.obj
+[854/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/lists/dir_list.c.obj
+[855/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/common/Base.cxx.obj
+[856/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/encodings/encoding_utf.c.obj
+[857/1279] Building C object CMakeFiles/pcefast.dir/D_/a/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/vfs/vfs_implementation.c.obj
+[858/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/AtariVox.cxx.obj
+[859/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Booster.cxx.obj
+[860/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/common/Sound.cxx.obj
+[861/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartARM.cxx.obj
+[862/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Cart0840.cxx.obj
+[863/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Cart0FA0.cxx.obj
+[864/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Cart03E0.cxx.obj
+[865/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartWD.cxx.obj
+[866/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Cart2K.cxx.obj
+[867/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Cart.cxx.obj
+[868/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Cart3EX.cxx.obj
+[869/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Cart3E.cxx.obj
+[870/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Cart3EPlus.cxx.obj
+[871/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Cart3F.cxx.obj
+[872/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Cart4K.cxx.obj
+[873/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartBF.cxx.obj
+[874/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Cart4KSC.cxx.obj
+[875/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Cart4A50.cxx.obj
+[876/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartAR.cxx.obj
+[877/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartBFSC.cxx.obj
+[878/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartCM.cxx.obj
+[879/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartCV.cxx.obj
+[880/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartCTY.cxx.obj
+[881/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartCDF.cxx.obj
+[882/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartBUS.cxx.obj
+[883/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartDF.cxx.obj
+[884/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartDFSC.cxx.obj
+[885/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartE0.cxx.obj
+[886/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartDPC.cxx.obj
+[887/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartDPCPlus.cxx.obj
+[888/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartE7.cxx.obj
+[889/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartEF.cxx.obj
+[890/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartEFSC.cxx.obj
+[891/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartF0.cxx.obj
+[892/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartEnhanced.cxx.obj
+[893/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartF4.cxx.obj
+[894/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartF4SC.cxx.obj
+[895/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartF6.cxx.obj
+[896/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartF6SC.cxx.obj
+[897/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartF8SC.cxx.obj
+[898/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartF8.cxx.obj
+[899/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartFA.cxx.obj
+[900/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartFA2.cxx.obj
+[901/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartFC.cxx.obj
+[902/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartGL.cxx.obj
+[903/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartFE.cxx.obj
+[904/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartMC.cxx.obj
+[905/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartMDM.cxx.obj
+[906/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartTVBoy.cxx.obj
+[907/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartSB.cxx.obj
+[908/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartUA.cxx.obj
+[909/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartMVC.cxx.obj
+[910/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartX07.cxx.obj
+[911/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CompuMate.cxx.obj
+[912/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Driving.cxx.obj
+[913/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Control.cxx.obj
+[914/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Genesis.cxx.obj
+[915/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Joystick.cxx.obj
+[916/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Keyboard.cxx.obj
+[917/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Console.cxx.obj
+[918/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/KidVid.cxx.obj
+[919/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/M6532.cxx.obj
+[920/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/MD5.cxx.obj
+[921/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/MindLink.cxx.obj
+[922/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/NullDev.cxx.obj
+[923/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/MT24LC256.cxx.obj
+[924/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Paddles.cxx.obj
+[925/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/QuadTari.cxx.obj
+[926/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Props.cxx.obj
+[927/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Random.cxx.obj
+[928/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/SaveKey.cxx.obj
+[929/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/PropsSet.cxx.obj
+[930/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Serializer.cxx.obj
+[931/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/StateManager.cxx.obj
+[932/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Switches.cxx.obj
+[933/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/M6502.cxx.obj
+[934/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Settings.cxx.obj
+[935/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/System.cxx.obj
+[936/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/TrackBall.cxx.obj
+[937/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/TIASnd.cxx.obj
+[938/1279] Building C object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Thumbulator.c.obj
+[939/1279] Building C object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/compat/compat_posix_string.c.obj
+[940/1279] Building C object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/compat/compat_snprintf.c.obj
+[941/1279] Building C object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/compat/compat_strcasestr.c.obj
+[942/1279] Building C object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/compat/compat_strl.c.obj
+[943/1279] Building C object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/compat/fopen_utf8.c.obj
+[944/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/TIATables.cxx.obj
+[945/1279] Building C object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/time/rtime.c.obj
+[946/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/TIA.cxx.obj
+[947/1279] Building C object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/streams/file_stream_transforms.c.obj
+[948/1279] Building C object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/file/file_path_io.c.obj
+[949/1279] Building C object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/streams/file_stream.c.obj
+[950/1279] Building CXX object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/libretro.cxx.obj
+[951/1279] Building C object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/encodings/encoding_utf.c.obj
+[952/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/core/Bios.c.obj
+[953/1279] Building C object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/file/file_path.c.obj
+[954/1279] Building C object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/string/stdstring.c.obj
+[955/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/core/Database.c.obj
+[956/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/core/BupChip.c.obj
+[957/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/core/libretro.c.obj
+[958/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/core/Hash.c.obj
+[959/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/core/Cartridge.c.obj
+[960/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/core/Palette.c.obj
+[961/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/core/Memory.c.obj
+[962/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/core/Region.c.obj
+[963/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/core/Riot.c.obj
+[964/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/core/Pokey.c.obj
+[965/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/core/Maria.c.obj
+[966/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/core/Tia.c.obj
+[967/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/core/ProSystem.c.obj
+[968/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/bupboop/coretone/coretone.c.obj
+[969/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/bupboop/coretone/channel.c.obj
+[970/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/bupboop/coretone/sample.c.obj
+[971/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/bupboop/coretone/music.c.obj
+[972/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/core/Sally.c.obj
+[973/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/compat/compat_snprintf.c.obj
+[974/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/compat/compat_strcasestr.c.obj
+[975/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/compat/compat_posix_string.c.obj
+[976/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/compat/compat_strl.c.obj
+[977/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/compat/fopen_utf8.c.obj
+[978/1279] Building C object CMakeFiles/stella.dir/D_/a/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/vfs/vfs_implementation.c.obj
+[979/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/streams/file_stream_transforms.c.obj
+[980/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/streams/file_stream.c.obj
+[981/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/string/stdstring.c.obj
+[982/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/time/rtime.c.obj
+[983/1279] Building CXX object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/lynx/lynxdec.cpp.obj
+[984/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/file/file_path_io.c.obj
+[985/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/encodings/encoding_utf.c.obj
+[986/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/file/file_path.c.obj
+[987/1279] Building C object CMakeFiles/prosystem.dir/D_/a/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/vfs/vfs_implementation.c.obj
+[988/1279] Building CXX object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/lynx/cart.cpp.obj
+[989/1279] Building CXX object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/lynx/memmap.cpp.obj
+[990/1279] Building CXX object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/lynx/ram.cpp.obj
+[991/1279] Building CXX object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/lynx/rom.cpp.obj
+[992/1279] Building CXX object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/blip/Blip_Buffer.cpp.obj
+[993/1279] Building CXX object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/blip/Stereo_Buffer.cpp.obj
+[994/1279] Building C object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/libretro-common/compat/compat_posix_string.c.obj
+[995/1279] Building CXX object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/lynx/mikie.cpp.obj
+[996/1279] Building C object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/libretro-common/compat/compat_snprintf.c.obj
+[997/1279] Building C object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/libretro-common/compat/compat_strcasestr.c.obj
+[998/1279] Building CXX object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/lynx/susie.cpp.obj
+[999/1279] Building C object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/libretro-common/compat/compat_strl.c.obj
+[1000/1279] Building C object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/libretro-common/compat/fopen_utf8.c.obj
+[1001/1279] Building CXX object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/lynx/eeprom.cpp.obj
+[1002/1279] Building CXX object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/lynx/system.cpp.obj
+[1003/1279] Building C object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/libretro-common/streams/file_stream.c.obj
+[1004/1279] Building C object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/libretro-common/streams/file_stream_transforms.c.obj
+[1005/1279] Building C object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/libretro-common/time/rtime.c.obj
+[1006/1279] Building C object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/libretro-common/file/file_path_io.c.obj
+[1007/1279] Building C object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/libretro-common/string/stdstring.c.obj
+[1008/1279] Building C object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/libretro-common/encodings/encoding_utf.c.obj
+[1009/1279] Building CXX object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/sound.cpp.obj
+[1010/1279] Building C object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/libretro-common/file/file_path.c.obj
+[1011/1279] Building CXX object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/sound/Stereo_Buffer.cpp.obj
+[1012/1279] Building CXX object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/T6W28_Apu.cpp.obj
+[1013/1279] Building CXX object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/sound/Blip_Buffer.cpp.obj
+[1014/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/bios.c.obj
+[1015/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/biosHLE.c.obj
+[1016/1279] Building CXX object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/mempatcher.cpp.obj
+[1017/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/dma.c.obj
+[1018/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/flash.c.obj
+[1019/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/rom.c.obj
+[1020/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/interrupt.c.obj
+[1021/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/system.c.obj
+[1022/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/mem.c.obj
+[1023/1279] Building C object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/libretro-common/vfs/vfs_implementation.c.obj
+[1024/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/TLCS-900h/TLCS900h_interpret_dst.c.obj
+[1025/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/TLCS-900h/TLCS900h_interpret_single.c.obj
+[1026/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/TLCS-900h/TLCS900h_interpret.c.obj
+[1027/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/gfx.c.obj
+[1028/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/TLCS-900h/TLCS900h_registers.c.obj
+[1029/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/hw_cpu/z80-fuse/z80.c.obj
+[1030/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/rtc.c.obj
+[1031/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/Z80_interface.c.obj
+[1032/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/TLCS-900h/TLCS900h_interpret_src.c.obj
+[1033/1279] Building CXX object CMakeFiles/handy.dir/D_/a/Arcadelia/Arcadelia/terceros/handy/libretro/libretro.cpp.obj
+[1034/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/state.c.obj
+[1035/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/libretro.c.obj
+[1036/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/libretro-common/compat/fopen_utf8.c.obj
+[1037/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/libretro-common/compat/compat_strl.c.obj
+[1038/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/libretro-common/streams/file_stream.c.obj
+[1039/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/libretro-common/compat/compat_snprintf.c.obj
+[1040/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/libretro-common/time/rtime.c.obj
+[1041/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/TLCS-900h/TLCS900h_interpret_reg.c.obj
+[1042/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/libretro-common/string/stdstring.c.obj
+[1043/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/libretro-common/compat/compat_posix_string.c.obj
+[1044/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/settings.c.obj
+[1045/1279] Building C object CMakeFiles/cygne.dir/D_/a/Arcadelia/Arcadelia/terceros/wswan/mednafen/wswan/interrupt.c.obj
+[1046/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/libretro-common/vfs/vfs_implementation.c.obj
+[1047/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/libretro-common/file/file_path.c.obj
+[1048/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/libretro-common/encodings/encoding_utf.c.obj
+[1049/1279] Building C object CMakeFiles/cygne.dir/D_/a/Arcadelia/Arcadelia/terceros/wswan/mednafen/wswan/sound.c.obj
+[1050/1279] Building C object CMakeFiles/cygne.dir/D_/a/Arcadelia/Arcadelia/terceros/wswan/mednafen/wswan/comm.c.obj
+[1051/1279] Building C object CMakeFiles/cygne.dir/D_/a/Arcadelia/Arcadelia/terceros/wswan/mednafen/wswan/rtc.c.obj
+[1052/1279] Building C object CMakeFiles/cygne.dir/D_/a/Arcadelia/Arcadelia/terceros/wswan/mednafen/wswan/wswan-memory.c.obj
+[1053/1279] Building C object CMakeFiles/cygne.dir/D_/a/Arcadelia/Arcadelia/terceros/wswan/mednafen/sound/Blip_Buffer.c.obj
+[1054/1279] Building C object CMakeFiles/cygne.dir/D_/a/Arcadelia/Arcadelia/terceros/wswan/mednafen/wswan/eeprom.c.obj
+[1055/1279] Building C object CMakeFiles/cygne.dir/D_/a/Arcadelia/Arcadelia/terceros/wswan/mednafen/settings.c.obj
+[1056/1279] Building C object CMakeFiles/cygne.dir/D_/a/Arcadelia/Arcadelia/terceros/wswan/mednafen/wswan/gfx.c.obj
+[1057/1279] Building C object CMakeFiles/cygne.dir/D_/a/Arcadelia/Arcadelia/terceros/wswan/mednafen/state.c.obj
+[1058/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/compat/compat_strl.c.obj
+[1059/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/compat/compat_posix_string.c.obj
+[1060/1279] Building C object CMakeFiles/neopop.dir/D_/a/Arcadelia/Arcadelia/terceros/ngp/mednafen/hw_cpu/z80-fuse/z80_ops.c.obj
+[1061/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/compat/fopen_utf8.c.obj
+[1062/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/libretro/libretro.c.obj
+[1063/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/file/file_path_io.c.obj
+[1064/1279] Building C object CMakeFiles/cygne.dir/D_/a/Arcadelia/Arcadelia/terceros/wswan/libretro.c.obj
+[1065/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/encodings/encoding_utf.c.obj
+[1066/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/streams/file_stream_transforms.c.obj
+[1067/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/string/stdstring.c.obj
+[1068/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/file/file_path.c.obj
+[1069/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/time/rtime.c.obj
+[1070/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/streams/file_stream.c.obj
+[1071/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/formats/libchdr/libchdr_bitstream.c.obj
+[1072/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/formats/libchdr/libchdr_cdrom.c.obj
+[1073/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/formats/libchdr/libchdr_flac_codec.c.obj
+[1074/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/vfs/vfs_implementation.c.obj
+[1075/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/formats/libchdr/libchdr_huffman.c.obj
+[1076/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/formats/libchdr/libchdr_chd.c.obj
+[1077/1279] Building C object CMakeFiles/cygne.dir/D_/a/Arcadelia/Arcadelia/terceros/wswan/mednafen/wswan/v30mz.c.obj
+[1078/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/formats/libchdr/libchdr_lzma.c.obj
+[1079/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/formats/libchdr/libchdr_zlib.c.obj
+[1080/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/formats/libchdr/libchdr_zstd.c.obj
+[1081/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/lzma/src/Alloc.c.obj
+[1082/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/lzma/src/CpuArch.c.obj
+[1083/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/lzma/src/LzmaDec.c.obj
+[1084/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/zstd/lib/common/entropy_common.c.obj
+[1085/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/speex/resample.c.obj
+[1086/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/lzma/src/LzFind.c.obj
+[1087/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/zstd/lib/common/error_private.c.obj
+[1088/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/lzma/src/LzmaEnc.c.obj
+[1089/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/zstd/lib/common/zstd_common.c.obj
+[1090/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/zstd/lib/common/xxhash.c.obj
+[1091/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/zstd/lib/common/fse_decompress.c.obj
+[1092/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/zstd/lib/decompress/zstd_ddict.c.obj
+[1093/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/formats/libchdr/libchdr_flac.c.obj
+[1094/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/src/geo.c.obj
+[1095/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/zstd/lib/decompress/zstd_decompress.c.obj
+[1096/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/src/geo_cd.c.obj
+[1097/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/src/geo_disc.c.obj
+[1098/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/src/geo_chd.c.obj
+[1099/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/src/geo_lc8951.c.obj
+[1100/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/src/geo_lspc.c.obj
+[1101/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/src/geo_m68k.c.obj
+[1102/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/src/geo_memcard.c.obj
+[1103/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/src/geo_mixer.c.obj
+[1104/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/src/geo_neo.c.obj
+[1105/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/zstd/lib/decompress/huf_decompress.c.obj
+[1106/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/src/geo_rtc.c.obj
+[1107/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/src/geo_serial.c.obj
+[1108/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/zstd/lib/decompress/zstd_decompress_block.c.obj
+[1109/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/src/geo_vfs.c.obj
+[1110/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/src/geo_ymfm.c.obj
+[1111/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/src/geo_z80.c.obj
+[1112/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/src/ymfm/ymfm_adpcm.c.obj
+[1113/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/deps/miniz/miniz.c.obj
+[1114/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/src/ymfm/ymfm_ssg.c.obj
+[1115/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/src/m68k/m68kcpu.c.obj
+[1116/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/src/ymfm/ymfm_opn.c.obj
+[1117/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/src/z80/z80.c.obj
+[1118/1279] Building CXX object CMakeFiles/motor.dir/src/nucleo.cpp.obj
+[1119/1279] Building CXX object CMakeFiles/motor.dir/src/sesion.cpp.obj
+[1120/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/src/geo_cue.c.obj
+[1121/1279] Linking CXX static library sdl\libSDL3.a
+[1122/1279] Building CXX object CMakeFiles/mandos.dir/src/mandos.cpp.obj
+[1123/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/bitmap-cache.c.obj
+[1124/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/cache-set.c.obj
+[1125/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/cheats.c.obj
+[1126/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/core.c.obj
+[1127/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/directories.c.obj
+[1128/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/config.c.obj
+[1129/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/interface.c.obj
+[1130/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/lockstep.c.obj
+[1131/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/log.c.obj
+[1132/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/map-cache.c.obj
+[1133/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/serialize.c.obj
+[1134/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/sync.c.obj
+[1135/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/thread.c.obj
+[1136/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/tile-cache.c.obj
+[1137/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/timing.c.obj
+[1138/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/sm83/decoder.c.obj
+[1139/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/sm83/sm83.c.obj
+[1140/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/sm83/isa-sm83.c.obj
+[1141/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/audio.c.obj
+[1142/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/cheats.c.obj
+[1143/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/core.c.obj
+[1144/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/gb.c.obj
+[1145/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/input.c.obj
+[1146/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/io.c.obj
+[1147/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/mbc.c.obj
+[1148/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/mbc/huc-3.c.obj
+[1149/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/mbc/licensed.c.obj
+[1150/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/mbc/mbc.c.obj
+[1151/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/mbc/pocket-cam.c.obj
+[1152/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/mbc/tama5.c.obj
+[1153/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/mbc/unlicensed.c.obj
+[1154/1279] Building C object CMakeFiles/geolith.dir/D_/a/Arcadelia/Arcadelia/terceros/geolith/src/m68k/m68kops.c.obj
+[1155/1279] Building CXX object CMakeFiles/motor.dir/src/sonido.cpp.obj
+[1156/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/memory.c.obj
+[1157/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/overrides.c.obj
+[1158/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/serialize.c.obj
+[1159/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/renderers/cache-set.c.obj
+[1160/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/sio.c.obj
+[1161/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/renderers/software.c.obj
+[1162/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/timer.c.obj
+[1163/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/arm/arm.c.obj
+[1164/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/video.c.obj
+[1165/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/arm/decoder.c.obj
+[1166/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/arm/decoder-thumb.c.obj
+[1167/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/arm/decoder-arm.c.obj
+[1168/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/arm/isa-thumb.c.obj
+[1169/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/audio.c.obj
+[1170/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/bios.c.obj
+[1171/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/cart/ereader.c.obj
+[1172/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/arm/isa-arm.c.obj
+[1173/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/cart/gpio.c.obj
+[1174/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/cart/matrix.c.obj
+[1175/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/cart/unlicensed.c.obj
+[1176/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/cart/vfame.c.obj
+[1177/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/cheats.c.obj
+[1178/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/cheats/codebreaker.c.obj
+[1179/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/cheats/gameshark.c.obj
+[1180/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/cheats/parv3.c.obj
+[1181/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/core.c.obj
+[1182/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/dma.c.obj
+[1183/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/gba.c.obj
+[1184/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/hle-bios.c.obj
+[1185/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/input.c.obj
+[1186/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/io.c.obj
+[1187/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/overrides.c.obj
+[1188/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/renderers/cache-set.c.obj
+[1189/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/memory.c.obj
+[1190/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/renderers/common.c.obj
+[1191/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/renderers/gl.c.obj
+[1192/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/renderers/software-bg.c.obj
+[1193/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/renderers/software-obj.c.obj
+[1194/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/renderers/video-software.c.obj
+[1195/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/savedata.c.obj
+[1196/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/renderers/software-mode0.c.obj
+[1197/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/serialize.c.obj
+[1198/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/sharkport.c.obj
+[1199/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/sio.c.obj
+[1200/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/sio/gbp.c.obj
+[1201/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/timer.c.obj
+[1202/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/video.c.obj
+[1203/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/circle-buffer.c.obj
+[1204/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/gbk-table.c.obj
+[1205/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/configuration.c.obj
+[1206/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/crc32.c.obj
+[1207/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/formatting.c.obj
+[1208/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/hash.c.obj
+[1209/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/md5.c.obj
+[1210/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/sha1.c.obj
+[1211/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/string.c.obj
+[1212/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/table.c.obj
+[1213/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/vector.c.obj
+[1214/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/audio-buffer.c.obj
+[1215/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/vfs.c.obj
+[1216/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/convolve.c.obj
+[1217/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/elf-read.c.obj
+[1218/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/geometry.c.obj
+[1219/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/image/export.c.obj
+[1220/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/image.c.obj
+[1221/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/image/font.c.obj
+[1222/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/image/png-io.c.obj
+[1223/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/patch.c.obj
+[1224/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/patch-fast.c.obj
+[1225/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/version.c.obj
+[1226/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/patch-ups.c.obj
+[1227/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/patch-ips.c.obj
+[1228/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/ring-fifo.c.obj
+[1229/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/sfo.c.obj
+[1230/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/text-codec.c.obj
+[1231/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/inih/ini.c.obj
+[1232/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/vfs/vfs-fifo.c.obj
+[1233/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/vfs/vfs-fd.c.obj
+[1234/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/vfs/vfs-mem.c.obj
+[1235/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/7zAlloc.c.obj
+[1236/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/7zBuf.c.obj
+[1237/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/7zCrc.c.obj
+[1238/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/7zBuf2.c.obj
+[1239/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/7zArcIn.c.obj
+[1240/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/platform/windows/memory.c.obj
+[1241/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/7zCrcOpt.c.obj
+[1242/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/CpuArch.c.obj
+[1243/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/7zDec.c.obj
+[1244/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/Delta.c.obj
+[1245/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/Lzma2Dec.c.obj
+[1246/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/Bra.c.obj
+[1247/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/Bra86.c.obj
+[1248/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/platform/windows/vfs-w32.c.obj
+[1249/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/BraIA64.c.obj
+[1250/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/LzmaDec.c.obj
+[1251/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/Bcj2.c.obj
+[1252/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/Ppmd7Dec.c.obj
+[1253/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/7zStream.c.obj
+[1254/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/Ppmd7.c.obj
+[1255/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/platform/libretro/libretro-audio.c.obj
+[1256/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/vfs/vfs-lzma.c.obj
+[1257/1279] Linking CXX shared library libgambatte.dll
+[1258/1279] Linking C shared library libpcefast.dll
+[1259/1279] Linking C shared library libfceumm.dll
+[1260/1279] Linking C shared library libprosystem.dll
+[1261/1279] Linking CXX shared library libhandy.dll
+[1262/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/platform/libretro/libretro-vfs.c.obj
+[1263/1279] Linking CXX shared library libneopop.dll
+[1264/1279] Linking C shared library libcygne.dll
+[1265/1279] Linking C shared library libgeolith.dll
+[1266/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/7zFile.c.obj
+[1267/1279] Linking CXX static library libmandos.a
+[1268/1279] Linking CXX static library libmotor.a
+[1269/1279] Linking CXX shared library libstella.dll
+[1270/1279] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/platform/libretro/libretro.c.obj
+[1271/1279] Building CXX object CMakeFiles/arcadelia.dir/src/jni_mandos.cpp.obj
+[1272/1279] Building CXX object CMakeFiles/arcadelia.dir/src/jni.cpp.obj
+[1273/1279] Building CXX object CMakeFiles/pruebas_mandos.dir/pruebas/mandos.cpp.obj
+[1274/1279] Building CXX object CMakeFiles/pruebas.dir/pruebas/pruebas.cpp.obj
+[1275/1279] Linking CXX executable pruebas_mandos.exe
+[1276/1279] Linking C shared library libmgba.dll
+lto-wrapper.exe: warning: using serial compilation of 22 LTRANS jobs
+lto-wrapper.exe: note: see the '-flto' option documentation for more information
+In function 'sha1Update',
+    inlined from 'sha1Finalize' at D:/a/Arcadelia/Arcadelia/terceros/mgba/src/util/sha1.c:211:2:
+D:/a/Arcadelia/Arcadelia/terceros/mgba/src/util/sha1.c:192:25: warning: 'sha1Transform' reading 64 bytes from a region of size 0 [-Wstringop-overread]
+  192 |                         sha1Transform(context->state, &((uint8_t*) data)[i]);
+      |                         ^
+D:/a/Arcadelia/Arcadelia/terceros/mgba/src/util/sha1.c:192:25: note: referencing argument 2 of type 'const uint8_t[64]'
+D:/a/Arcadelia/Arcadelia/terceros/mgba/src/util/sha1.c: In function 'sha1Finalize':
+D:/a/Arcadelia/Arcadelia/terceros/mgba/src/util/sha1.c:46:13: note: in a call to function 'sha1Transform'
+   46 | static void sha1Transform(uint32_t state[5], const uint8_t buffer[64]) {
+      |             ^
+In function 'sha1Update',
+    inlined from 'sha1Finalize' at D:/a/Arcadelia/Arcadelia/terceros/mgba/src/util/sha1.c:214:3:
+D:/a/Arcadelia/Arcadelia/terceros/mgba/src/util/sha1.c:192:25: warning: 'sha1Transform' reading 64 bytes from a region of size 0 [-Wstringop-overread]
+  192 |                         sha1Transform(context->state, &((uint8_t*) data)[i]);
+      |                         ^
+D:/a/Arcadelia/Arcadelia/terceros/mgba/src/util/sha1.c:192:25: note: referencing argument 2 of type 'const uint8_t[64]'
+D:/a/Arcadelia/Arcadelia/terceros/mgba/src/util/sha1.c: In function 'sha1Finalize':
+D:/a/Arcadelia/Arcadelia/terceros/mgba/src/util/sha1.c:46:13: note: in a call to function 'sha1Transform'
+   46 | static void sha1Transform(uint32_t state[5], const uint8_t buffer[64]) {
+      |             ^
+[1277/1279] Linking CXX shared library libarcadelia.dll
+[1278/1279] Linking CXX executable pruebas.exe
+Test project D:/a/Arcadelia/Arcadelia/build/motor
+    Start 1: mandos
+1/2 Test #1: mandos ...........................   Passed    0.67 sec
+    Start 2: motor
+2/2 Test #2: motor ............................   Passed    2.90 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   3.69 sec
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :app
+Checking the license for package NDK (Side by side) 27.0.12077973 in C:\Android\android-sdk\licenses
+License for package NDK (Side by side) 27.0.12077973 accepted.
+Preparing "Install NDK (Side by side) 27.0.12077973 v.27.0.12077973".
+"Install NDK (Side by side) 27.0.12077973 v.27.0.12077973" ready.
+Installing NDK (Side by side) 27.0.12077973 in C:\Android\android-sdk\ndk\27.0.12077973
+"Install NDK (Side by side) 27.0.12077973 v.27.0.12077973" complete.
+"Install NDK (Side by side) 27.0.12077973 v.27.0.12077973" finished.
+w: The Default Kotlin Hierarchy Template was not applied to 'project ':app'':
+Explicit .dependsOn() edges were configured for the following source sets:
+[androidMain, desktopMain, jvmComun]
+
+Consider removing dependsOn-calls or disabling the default template by adding
+    'kotlin.mpp.applyDefaultHierarchyTemplate=false'
+to your gradle.properties
+Please remove the dependsOn-calls or disable the default template.
+Learn more about hierarchy templates: https://kotl.in/hierarchy-template
+
+
+
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForCommonMain
+> Task :app:prepareComposeResourcesTaskForCommonMain
+> Task :app:generateResourceAccessorsForCommonMain
+> Task :app:convertXmlValueResourcesForDesktopMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForDesktopMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForDesktopMain NO-SOURCE
+> Task :app:generateResourceAccessorsForDesktopMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForJvmComun NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForJvmComun NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForJvmComun NO-SOURCE
+> Task :app:generateResourceAccessorsForJvmComun NO-SOURCE
+> Task :app:generateActualResourceCollectorsForDesktopMain
+> Task :app:generateComposeResClass
+> Task :app:generateExpectResourceCollectorsForCommonMain
+> Task :red:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :red:compileKotlin FROM-CACHE
+> Task :red:compileJava NO-SOURCE
+> Task :red:processResources
+> Task :red:classes
+> Task :red:jar
+> Task :app:compileKotlinDesktop FROM-CACHE
+> Task :app:compileDesktopMainJava NO-SOURCE
+> Task :app:assembleDesktopMainResources
+> Task :app:desktopProcessResources
+> Task :app:processDesktopMainResources SKIPPED
+> Task :app:desktopMainClasses
+> Task :app:desktopJar
+> Task :app:convertXmlValueResourcesForCommonTest NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForCommonTest NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForCommonTest NO-SOURCE
+> Task :app:generateResourceAccessorsForCommonTest NO-SOURCE
+> Task :app:convertXmlValueResourcesForDesktopTest NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForDesktopTest NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForDesktopTest NO-SOURCE
+> Task :app:generateResourceAccessorsForDesktopTest NO-SOURCE
+> Task :app:compileTestKotlinDesktop FROM-CACHE
+> Task :app:compileDesktopTestJava NO-SOURCE
+> Task :app:assembleDesktopTestResources
+> Task :app:desktopTestProcessResources
+> Task :app:processDesktopTestResources SKIPPED
+> Task :app:desktopTestClasses
+> Task :app:desktopTest FROM-CACHE
+
+> Task :downloadWix
+Download https://github.com/wixtoolset/wix3/releases/download/wix3112rtm/wix311-binaries.zip
+
+> Task :app:checkRuntime
+> Task :app:checkRuntime FROM-CACHE
+> Task :app:createRuntimeImage
+> Task :unzipWix
+> Task :app:prepareAppResources
+> Task :app:unpackDefaultComposeDesktopJvmApplicationResources
+
+> Task :app:createDistributable
+The distribution is written to D:\a\Arcadelia\Arcadelia\app\build\compose\binaries\main\app
+gradle/actions: Writing build results to D:\a\_temp\.gradle-actions\build-results\__run_4-1798355028778.json
+
+BUILD SUCCESSFUL in 1m 41s
+24 actionable tasks: 19 executed, 5 from cache
+bien  la app abre
+bien  la ventana queda al frente
+bien  descubre el joystick al conectarlo
+bien  al apretar es el jugador 1
+bien  abre un juego
+bien  Start mueve el juego
+bien  un teléfono entra como jugador 2 (['OK', '2', '-672349866'])
+bien  Start del jugador 2 también mueve el juego
+bien  Start y Select juntos abren el menú
+bien  la palanca elige y A confirma: guarda la partida
+bien  descubre un segundo joystick
+bien  toma el puesto que dejó el teléfono
+bien  nota que se desconectó
+bien  queda en pausa
+bien  la cruz baja por el menú y sale al inicio
+bien  abre Opciones con el joystick (0.328)
+bien  guarda la asignación (mando\:03008fe54c050000c405000000016800=ARRIBA\=48 ABAJO\=50 IZQUIERDA\=51 DERECHA\=49 A\=1 B\=0 X\=2 Y\=3 L\=8 R\=7 SELECT\=4 START\=6 MENU\=9 PANTALLA\=10 anula\=472842492)
+bien  B vuelve al inicio (0.028)
+bien  la palanca baja y A abre el juego
+bien  mantener Start abre el menú
+bien  el botón asignado cierra el menú
+bien  R saca la pantalla completa
+bien  R la vuelve a poner
+ratón pedido 512,384: queda en 512,384; ventana (0, 0, 1024, 768); pantalla 1024x768
+ratón pedido 40,40: queda en 40,40; ventana (0, 0, 1024, 768); pantalla 1024x768
+bien  aparece el botón para salir de pantalla completa (28-esquina-izquierda)
+ratón pedido 512,384: queda en 512,384; ventana (0, 0, 1024, 768); pantalla 1024x768
+ratón pedido 984,40: queda en 984,40; ventana (0, 0, 1024, 768); pantalla 1024x768
+bien  aparece el botón para salir de pantalla completa (29-esquina-derecha)
+ratón pedido 894,94: queda en 894,94; ventana (0, 0, 1024, 768); pantalla 1024x768
+ratón pedido 894,94: queda en 894,94; ventana (0, 0, 1024, 768); pantalla 1024x768
+ratón pedido 894,94: queda en 894,94; ventana (0, 0, 1024, 768); pantalla 1024x768
+bien  el botón de la esquina saca la pantalla completa
+bien  la ventana queda restaurada, no maximizada (737x547)
+bien  la ventana queda centrada (143,86)
+ratón pedido 511,104: queda en 511,104; ventana (143, 86, 737, 547); pantalla 1024x768
+ratón pedido 511,104: queda en 511,104; ventana (143, 86, 737, 547); pantalla 1024x768
+ratón pedido 501,112: queda en 501,112; ventana (133, 94, 737, 547); pantalla 1024x768
+ratón pedido 491,120: queda en 491,120; ventana (124, 101, 737, 547); pantalla 1024x768
+ratón pedido 481,128: queda en 481,128; ventana (113, 110, 737, 547); pantalla 1024x768
+ratón pedido 471,136: queda en 471,136; ventana (103, 118, 737, 547); pantalla 1024x768
+ratón pedido 461,144: queda en 461,144; ventana (93, 126, 737, 547); pantalla 1024x768
+ratón pedido 451,152: queda en 451,152; ventana (83, 134, 737, 547); pantalla 1024x768
+ratón pedido 451,152: queda en 451,152; ventana (83, 134, 737, 547); pantalla 1024x768
+bien  la ventana se arrastra desde su barra (143,86 a 83,134)
+ratón pedido 451,434: queda en 451,434; ventana (83, 134, 737, 547); pantalla 1024x768
+bien  vuelve a pantalla completa
+bien  la app sigue abierta
+Sala: http://172.22.0.1:47801/?c=2919
+Versi�n 0.4.0: al d�a
+PS4 Controller [054c:05c4 v0100] conocido, 12 botones, 6 ejes, 1 cruces
+  ruta: \\?\HID#VID_054C&PID_05C4&REV_0100#2&130c1e12&0&0000#{4d1e55b2-f16f-11cf-88cb-001111000030}
+  mapa: 03008fe54c050000c405000000016800,*,a:b0,b:b1,back:b4,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b5,leftshoulder:b9,leftstick:b7,lefttrigger:a4,leftx:a0,lefty:a1,rightshoulder:b10,rightstick:b8,righttrigger:a5,rightx:a2,righty:a3,start:b6,x:b2,y:b3,touchpad:b11,crc:e58f,
+Joystick: PS4 Controller conectado
+Joystick: PS4 Controller es el jugador 1
+PS4 Controller [054c:05c4 v0100] conocido, 12 botones, 6 ejes, 1 cruces
+  ruta: \\?\HID#VID_054C&PID_05C4&REV_0100#2&130c1e12&0&0000#{4d1e55b2-f16f-11cf-88cb-001111000030}
+  mapa: 03008fe54c050000c405000000016800,*,a:b0,b:b1,back:b4,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b5,leftshoulder:b9,leftstick:b7,lefttrigger:a4,leftx:a0,lefty:a1,rightshoulder:b10,rightstick:b8,righttrigger:a5,rightx:a2,righty:a3,start:b6,x:b2,y:b3,touchpad:b11,crc:e58f,
+PS4 Controller [054c:05c4 v0100] conocido, 12 botones, 6 ejes, 1 cruces
+  ruta: \\?\HID#VID_054C&PID_05C4&REV_0100#2&526d6d&0&0000#{4d1e55b2-f16f-11cf-88cb-001111000030}
+  mapa: 03008fe54c050000c405000000016800,*,a:b0,b:b1,back:b4,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b5,leftshoulder:b9,leftstick:b7,lefttrigger:a4,leftx:a0,lefty:a1,rightshoulder:b10,rightstick:b8,righttrigger:a5,rightx:a2,righty:a3,start:b6,x:b2,y:b3,touchpad:b11,crc:e58f,
+Joystick: PS4 Controller conectado
+Joystick: PS4 Controller es el jugador 2
+PS4 Controller [054c:05c4 v0100] conocido, 12 botones, 6 ejes, 1 cruces
+  ruta: \\?\HID#VID_054C&PID_05C4&REV_0100#2&526d6d&0&0000#{4d1e55b2-f16f-11cf-88cb-001111000030}
+  mapa: 03008fe54c050000c405000000016800,*,a:b0,b:b1,back:b4,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b5,leftshoulder:b9,leftstick:b7,lefttrigger:a4,leftx:a0,lefty:a1,rightshoulder:b10,rightstick:b8,righttrigger:a5,rightx:a2,righty:a3,start:b6,x:b2,y:b3,touchpad:b11,crc:e58f,
+Joystick: PS4 Controller se desconect�
+
+0 fallos
+bien  la app abre
+bien  la ventana queda al frente
+bien  descubre el joystick al conectarlo
+bien  al apretar es el jugador 1
+bien  abre un juego
+bien  Start mueve el juego
+bien  un teléfono entra como jugador 2 (['OK', '2', '1641503251'])
+bien  Start del jugador 2 también mueve el juego
+bien  Start y Select juntos abren el menú
+bien  la palanca elige y A confirma: guarda la partida
+bien  descubre un segundo joystick
+bien  toma el puesto que dejó el teléfono
+bien  nota que se desconectó
+bien  queda en pausa
+bien  la cruz baja por el menú y sale al inicio
+bien  abre Opciones con el joystick (0.327)
+bien  guarda la asignación (mando\:03009b514c050000c405000000000000=ARRIBA\=48 ABAJO\=50 IZQUIERDA\=51 DERECHA\=49 A\=2 B\=1 X\=0 Y\=3 L\=11 R\=10 SELECT\=8 START\=9 MENU\=4 PANTALLA\=5 anula\=472842492)
+bien  B vuelve al inicio (0.028)
+bien  la palanca baja y A abre el juego
+bien  mantener Start abre el menú
+bien  el botón asignado cierra el menú
+bien  R saca la pantalla completa
+bien  R la vuelve a poner
+ratón pedido 512,384: queda en 512,384; ventana (0, 0, 1024, 768); pantalla 1024x768
+ratón pedido 40,40: queda en 40,40; ventana (0, 0, 1024, 768); pantalla 1024x768
+bien  aparece el botón para salir de pantalla completa (28-esquina-izquierda)
+ratón pedido 512,384: queda en 512,384; ventana (0, 0, 1024, 768); pantalla 1024x768
+ratón pedido 984,40: queda en 984,40; ventana (0, 0, 1024, 768); pantalla 1024x768
+bien  aparece el botón para salir de pantalla completa (29-esquina-derecha)
+ratón pedido 894,94: queda en 894,94; ventana (0, 0, 1024, 768); pantalla 1024x768
+ratón pedido 894,94: queda en 894,94; ventana (0, 0, 1024, 768); pantalla 1024x768
+ratón pedido 894,94: queda en 894,94; ventana (0, 0, 1024, 768); pantalla 1024x768
+bien  el botón de la esquina saca la pantalla completa
+bien  la ventana queda restaurada, no maximizada (737x547)
+bien  la ventana queda centrada (143,86)
+ratón pedido 511,104: queda en 511,104; ventana (143, 86, 737, 547); pantalla 1024x768
+ratón pedido 511,104: queda en 511,104; ventana (143, 86, 737, 547); pantalla 1024x768
+ratón pedido 501,112: queda en 501,112; ventana (133, 94, 737, 547); pantalla 1024x768
+ratón pedido 491,120: queda en 491,120; ventana (123, 102, 737, 547); pantalla 1024x768
+ratón pedido 481,128: queda en 481,128; ventana (113, 110, 737, 547); pantalla 1024x768
+ratón pedido 471,136: queda en 471,136; ventana (103, 118, 737, 547); pantalla 1024x768
+ratón pedido 461,144: queda en 461,144; ventana (93, 126, 737, 547); pantalla 1024x768
+ratón pedido 451,152: queda en 451,152; ventana (83, 134, 737, 547); pantalla 1024x768
+ratón pedido 451,152: queda en 451,152; ventana (83, 134, 737, 547); pantalla 1024x768
+bien  la ventana se arrastra desde su barra (143,86 a 83,134)
+ratón pedido 451,434: queda en 451,434; ventana (83, 134, 737, 547); pantalla 1024x768
+bien  vuelve a pantalla completa
+bien  la app sigue abierta
+Sala: http://172.22.0.1:47801/?c=9415
+Versi�n 0.4.0: al d�a
+Wireless Controller [054c:05c4 v0000] conocido, 14 botones, 6 ejes, 1 cruces
+  ruta: \\?\HID#VID_054C&PID_05C4&REV_0100#2&130C1E12&0&0000#{4D1E55B2-F16F-11CF-88CB-001111000030}
+  mapa: 03009b514c050000c405000000000000,PS4 Controller,a:b1,b:b2,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,leftstick:b10,lefttrigger:a3,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:a4,rightx:a2,righty:a5,start:b9,touchpad:b13,x:b0,y:b3,
+Joystick: PS4 Controller conectado
+Joystick: PS4 Controller es el jugador 1
+Wireless Controller [054c:05c4 v0000] conocido, 14 botones, 6 ejes, 1 cruces
+  ruta: \\?\HID#VID_054C&PID_05C4&REV_0100#2&526D6D&0&0000#{4D1E55B2-F16F-11CF-88CB-001111000030}
+  mapa: 03009b514c050000c405000000000000,PS4 Controller,a:b1,b:b2,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,leftstick:b10,lefttrigger:a3,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:a4,rightx:a2,righty:a5,start:b9,touchpad:b13,x:b0,y:b3,
+Wireless Controller [054c:05c4 v0000] conocido, 14 botones, 6 ejes, 1 cruces
+  ruta: \\?\HID#VID_054C&PID_05C4&REV_0100#2&130C1E12&0&0000#{4D1E55B2-F16F-11CF-88CB-001111000030}
+  mapa: 03009b514c050000c405000000000000,PS4 Controller,a:b1,b:b2,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,leftstick:b10,lefttrigger:a3,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:a4,rightx:a2,righty:a5,start:b9,touchpad:b13,x:b0,y:b3,
+Joystick: PS4 Controller conectado
+Joystick: PS4 Controller es el jugador 2
+Wireless Controller [054c:05c4 v0000] conocido, 14 botones, 6 ejes, 1 cruces
+  ruta: \\?\HID#VID_054C&PID_05C4&REV_0100#2&526D6D&0&0000#{4D1E55B2-F16F-11CF-88CB-001111000030}
+  mapa: 03009b514c050000c405000000000000,PS4 Controller,a:b1,b:b2,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,leftstick:b10,lefttrigger:a3,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:a4,rightx:a2,righty:a5,start:b9,touchpad:b13,x:b0,y:b3,
+Joystick: PS4 Controller se desconect�
+
+0 fallos
+
+> Configure project :app
+w: The Default Kotlin Hierarchy Template was not applied to 'project ':app'':
+Explicit .dependsOn() edges were configured for the following source sets:
+[androidMain, desktopMain, jvmComun]
+
+Consider removing dependsOn-calls or disabling the default template by adding
+    'kotlin.mpp.applyDefaultHierarchyTemplate=false'
+to your gradle.properties
+Please remove the dependsOn-calls or disable the default template.
+Learn more about hierarchy templates: https://kotl.in/hierarchy-template
+
+
+
+> Task :downloadWix SKIPPED
+> Task :unzipWix UP-TO-DATE
+> Task :app:checkRuntime UP-TO-DATE
+> Task :app:createRuntimeImage UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForCommonMain UP-TO-DATE
+> Task :app:prepareComposeResourcesTaskForCommonMain UP-TO-DATE
+> Task :app:generateResourceAccessorsForCommonMain UP-TO-DATE
+> Task :app:convertXmlValueResourcesForDesktopMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForDesktopMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForDesktopMain NO-SOURCE
+> Task :app:generateResourceAccessorsForDesktopMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForJvmComun NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForJvmComun NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForJvmComun NO-SOURCE
+> Task :app:generateResourceAccessorsForJvmComun NO-SOURCE
+> Task :app:generateActualResourceCollectorsForDesktopMain UP-TO-DATE
+> Task :app:generateComposeResClass UP-TO-DATE
+> Task :app:generateExpectResourceCollectorsForCommonMain UP-TO-DATE
+> Task :red:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :red:compileKotlin UP-TO-DATE
+> Task :red:compileJava NO-SOURCE
+> Task :red:processResources UP-TO-DATE
+> Task :red:classes UP-TO-DATE
+> Task :red:jar UP-TO-DATE
+> Task :app:compileKotlinDesktop UP-TO-DATE
+> Task :app:compileDesktopMainJava NO-SOURCE
+> Task :app:assembleDesktopMainResources UP-TO-DATE
+> Task :app:desktopProcessResources UP-TO-DATE
+> Task :app:processDesktopMainResources SKIPPED
+> Task :app:desktopMainClasses UP-TO-DATE
+> Task :app:desktopJar UP-TO-DATE
+> Task :app:prepareAppResources UP-TO-DATE
+> Task :app:unpackDefaultComposeDesktopJvmApplicationResources UP-TO-DATE
+
+> Task :app:packageMsi
+The distribution is written to D:\a\Arcadelia\Arcadelia\app\build\compose\binaries\main\msi\Arcadelia-1.4.0.msi
+gradle/actions: Writing build results to D:\a\_temp\.gradle-actions\build-results\__run_8-1798355391930.json
+
+BUILD SUCCESSFUL in 31s
+19 actionable tasks: 1 executed, 18 up-to-date
+— Se actualiza, aunque la descarga se corte una vez
+bien  la copia antigua queda preparada
+bien  la versión antigua abre
+bien  encuentra la versión nueva
+bien  entra un control
+bien  avisa que la descarga se cortó
+bien  pide solo lo que falta ([('/latest/download/version.properties', None), ('/download/v0.4.0/Arcadelia-Windows.zip', None), ('/download/v0.4.0/Arcadelia-Windows.zip', 'bytes=28758746-')])
+bien  termina la descarga
+bien  no se reinicia sin permiso
+bien  la versión antigua se cierra
+bien  queda la versión nueva en la misma carpeta
+bien  se vuelve a abrir desde su carpeta
+bien  la versión nueva abre su sala
+bien  la app sabe que cambió de versión
+bien  borra lo que ya no sirve
+bien  las partidas siguen
+bien  no toca otros archivos de la carpeta
+bien  no sobra nada (['app', 'Arcadelia.exe', 'mis notas.txt', 'runtime'])
+bien  sigue abierta
+  carpeta de versión: []
+— La versión nueva no funciona en este equipo
+bien  se daña el motor (['C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\tmppw4euikh\\rota\\Arcadelia\\app\\resources\\libarcadelia.dll'])
+bien  la copia antigua queda preparada
+bien  la versión antigua abre
+bien  encuentra la versión nueva
+bien  entra un control
+bien  se da cuenta y lo explica
+bien  sigue abierta la versión de antes, intacta
+0 fallos
+
+> Configure project :app
+w: The Default Kotlin Hierarchy Template was not applied to 'project ':app'':
+Explicit .dependsOn() edges were configured for the following source sets:
+[androidMain, desktopMain, jvmComun]
+
+Consider removing dependsOn-calls or disabling the default template by adding
+    'kotlin.mpp.applyDefaultHierarchyTemplate=false'
+to your gradle.properties
+Please remove the dependsOn-calls or disable the default template.
+Learn more about hierarchy templates: https://kotl.in/hierarchy-template
+
+
+
+> Task :downloadWix SKIPPED
+> Task :unzipWix UP-TO-DATE
+> Task :app:checkRuntime UP-TO-DATE
+> Task :app:createRuntimeImage UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForCommonMain UP-TO-DATE
+> Task :app:prepareComposeResourcesTaskForCommonMain UP-TO-DATE
+> Task :app:generateResourceAccessorsForCommonMain UP-TO-DATE
+> Task :app:convertXmlValueResourcesForDesktopMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForDesktopMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForDesktopMain NO-SOURCE
+> Task :app:generateResourceAccessorsForDesktopMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForJvmComun NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForJvmComun NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForJvmComun NO-SOURCE
+> Task :app:generateResourceAccessorsForJvmComun NO-SOURCE
+> Task :app:generateActualResourceCollectorsForDesktopMain UP-TO-DATE
+> Task :app:generateComposeResClass UP-TO-DATE
+> Task :app:generateExpectResourceCollectorsForCommonMain UP-TO-DATE
+> Task :red:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :red:compileKotlin UP-TO-DATE
+> Task :red:compileJava NO-SOURCE
+> Task :red:processResources UP-TO-DATE
+> Task :red:classes UP-TO-DATE
+> Task :red:jar UP-TO-DATE
+> Task :app:compileKotlinDesktop UP-TO-DATE
+> Task :app:compileDesktopMainJava NO-SOURCE
+> Task :app:assembleDesktopMainResources UP-TO-DATE
+> Task :app:desktopProcessResources UP-TO-DATE
+> Task :app:processDesktopMainResources SKIPPED
+> Task :app:desktopMainClasses UP-TO-DATE
+> Task :app:desktopJar UP-TO-DATE
+> Task :app:prepareAppResources UP-TO-DATE
+> Task :app:unpackDefaultComposeDesktopJvmApplicationResources UP-TO-DATE
+
+> Task :app:packageMsi
+The distribution is written to D:\a\Arcadelia\Arcadelia\app\build\compose\binaries\main\msi\Arcadelia-1.0.9.msi
+gradle/actions: Writing build results to D:\a\_temp\.gradle-actions\build-results\__run_10-1798355577670.json
+
+BUILD SUCCESSFUL in 27s
+19 actionable tasks: 1 executed, 18 up-to-date
+bien  el instalador instala (0)
+bien  queda en C:\Users\runneradmin\AppData\Local\Arcadelia
+bien  queda en el menú Inicio
+bien  la versión instalada abre
+bien  encuentra la versión nueva
+bien  termina la descarga
+bien  la versión antigua se cierra
+bien  el instalador deja la versión nueva (0.4.0)
+bien  se vuelve a abrir sola
+bien  la versión nueva abre su sala
+bien  las partidas siguen
+0 fallos
