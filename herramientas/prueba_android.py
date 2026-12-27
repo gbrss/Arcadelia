@@ -58,7 +58,7 @@ def tocar(x, y, ms=120):
 
 def pulsar(texto, deslizar=False):
     p = buscar(texto, 3 if deslizar else 8)
-    for _ in range(3 if deslizar and not p else 0):
+    for _ in range(6 if deslizar and not p else 0):
         adb("shell", "input", "swipe", "360", "1200", "360", "700", "300")
         p = buscar(texto, 2)
         if p:
@@ -297,6 +297,10 @@ def como_control():
 
 def juegos_propios():
     """Juegos de otras consolas copiados a la carpeta de la app: aparecen en el inicio y se abren."""
+    if adb("shell", "getprop", "ro.build.version.sdk").strip() == b"30":
+        # Android 11 no deja que la app vea lo que «adb push» deja en su carpeta.
+        anotar("juegos copiados: no se pueden simular en este Android")
+        return
     destino = f"/sdcard/Android/data/{APP}/files/juegos"
     adb("shell", "am", "force-stop", APP)
     adb("shell", "mkdir", "-p", destino)

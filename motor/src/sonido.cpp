@@ -20,7 +20,9 @@ struct Sonido::Interno {
     ma_device equipo{};
     std::vector<int16_t> anillo = std::vector<int16_t>(N * 2);
     std::atomic<size_t> leido{0}, escrito{0};
-    size_t objetivo = 2400;
+    static constexpr ma_uint32 SALIDA = 48000;  // la que todos los equipos tienen
+    size_t objetivo = SALIDA / 20;  // 50 ms
+    double razon = 1.0;             // cuadros del juego por cada cuadro del equipo
     double fase = 0.0;
     int16_t previo[2] = {};
 
@@ -48,12 +50,14 @@ std::unique_ptr<Sonido> Sonido::abrir(double frecuencia) {
     ma_device_config c = ma_device_config_init(ma_device_type_playback);
     c.playback.format = ma_format_s16;
     c.playback.channels = 2;
-    c.sampleRate = static_cast<ma_uint32>(frecuencia + 0.5);
+    // Cada consola suena a su ritmo (32 a 65 kHz); pedirle al equipo uno raro tumbaba el
+    // audio de Android 6, así que se convierte aquí y se abre siempre a 48 kHz.
+    c.sampleRate = Interno::SALIDA;
+    s->i_->razon = frecuencia / Interno::SALIDA;
     c.performanceProfile = ma_performance_profile_low_latency;
     c.dataCallback = Interno::pedir;
     c.pUserData = s->i_;
     c.aaudio.usage = ma_aaudio_usage_game;
-    s->i_->objetivo = static_cast<size_t>(c.sampleRate / 20);  // 50 ms
     if (ma_device_init(nullptr, &c, &s->i_->equipo) != MA_SUCCESS) {
         delete s->i_;
         s->i_ = nullptr;
@@ -80,7 +84,7 @@ void Sonido::escribir(const int16_t* a, size_t n) {
     const size_t lleno = e - l;
     // Hasta ±0,5 %: no se percibe en el tono.
     const double desvio = std::clamp((static_cast<double>(lleno) - s.objetivo) / s.objetivo, -1.0, 1.0);
-    const double paso = 1.0 + desvio * 0.005;
+    const double paso = s.razon * (1.0 + desvio * 0.005);
     size_t libres = Interno::N - lleno;
     while (s.fase < n && libres > 0) {
         const size_t j = static_cast<size_t>(s.fase);

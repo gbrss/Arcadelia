@@ -133,7 +133,7 @@ def se_actualiza(tmp):
     p, c, texto = abrir(raiz)
     foto("actualizar-1-aviso")
     # Desde el botón del pie, que es donde se busca: tiene que aparecer cómo instalarla.
-    for b in (32, 32, 256):
+    for b in (32, 32, 32, 256):  # juegos, «Agregar juegos» y el pie
         c.pulsar(b)
         time.sleep(1)
     foto("actualizar-1a-pantalla")
