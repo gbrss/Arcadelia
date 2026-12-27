@@ -40,6 +40,9 @@ class Sala(
     /** Puestos ocupados por joysticks del propio equipo, un bit por cada uno: los teléfonos toman los otros. */
     @Volatile var reservados = 0
 
+    /** Los botones extra de la consola en juego: los teléfonos los muestran solo cuando hacen falta. */
+    @Volatile var extras = 0
+
     private val azar = SecureRandom()
     val codigo: String = "%04d".format(azar.nextInt(10000))
     var puerto = 0
@@ -195,6 +198,7 @@ class Sala(
                 numero = i + 1
             }
             enviar("OK $numero ${nuevo.clave}")
+            enviar("S $extras")
             alCambiar()
             return true
         }
@@ -203,7 +207,7 @@ class Sala(
         when (partes[0]) {
             "B" -> if (n != null) apretar(puesto, n)
             "M" -> alPedirMenu(synchronized(puestos) { puestos.indexOf(puesto) } + 1)
-            "P" -> if (n != null) enviar("R $n")
+            "P" -> if (n != null) { enviar("R $n"); enviar("S $extras") }
             "L" -> if (n != null && n in 0..9999 && puesto.latencia != n) { puesto.latencia = n; alCambiar() }
         }
         return true
@@ -211,7 +215,7 @@ class Sala(
 
     private fun apretar(p: Puesto, botones: Int) {
         p.botonesEn = System.currentTimeMillis()
-        val nuevos = botones and 0x1fd  // solo los botones que existen
+        val nuevos = botones and 0xfff  // solo los botones que existen
         if (p.botones != nuevos) { p.botones = nuevos; alCambiar() }
     }
 

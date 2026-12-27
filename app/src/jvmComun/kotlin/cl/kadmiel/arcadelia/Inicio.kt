@@ -68,6 +68,7 @@ fun Inicio(c: Consola, p: Plataforma) {
 private fun Lista(c: Consola, p: Plataforma, ancha: Boolean, modifier: Modifier) {
     // Mientras el inicio está a la vista, se fija de vez en cuando si hay una versión nueva.
     LaunchedEffect(Unit) { while (true) { c.novedad.revisar(); delay(30 * 60_000L) } }
+    LaunchedEffect(Unit) { c.revisarPropios() }
     val elegido = if (c.navegando) c.elementos().getOrNull(c.foco)?.first else null
     Column(modifier.verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.fillMaxWidth().height(if (ancha) 220.dp else 300.dp)) {
@@ -93,6 +94,7 @@ private fun Lista(c: Consola, p: Plataforma, ancha: Boolean, modifier: Modifier)
             if (ancha) Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 JUEGOS.forEach { Box(Modifier.weight(1f)) { Ficha(it, c.hayPartida(it), elegido, c::jugar) } }
             } else JUEGOS.forEach { Ficha(it, c.hayPartida(it), elegido, c::jugar) }
+            MisJuegos(c, p, elegido)
             if (!p.esPantalla) Tarjeta {
                 Texto("Jugar en grupo", 18.sp, titulo = true)
                 Texto("Abre una sala en este equipo y que otros teléfonos sean los controles.", 14.sp, Crema.copy(alpha = .7f))
@@ -108,7 +110,7 @@ private fun Lista(c: Consola, p: Plataforma, ancha: Boolean, modifier: Modifier)
             }
             PieVersion(c.novedad, p.version, elegido == "buscar")
             Texto(
-                "Juegos libres de Damian Yerrick · Núcleo FCEUmm · Arcadelia es software libre (GPL-3.0)\nKadmiel Software",
+                "Juegos incluidos de Damian Yerrick · Núcleos FCEUmm, Gambatte, mGBA y Beetle PCE\nArcadelia es software libre (GPL-3.0) · Kadmiel Software",
                 12.sp, Crema.copy(alpha = .45f), centrado = true, modifier = Modifier.fillMaxWidth(),
             )
             Spacer(Modifier.height(12.dp))
@@ -117,7 +119,7 @@ private fun Lista(c: Consola, p: Plataforma, ancha: Boolean, modifier: Modifier)
 }
 
 @Composable
-private fun Tarjeta(modifier: Modifier = Modifier, contenido: @Composable ColumnScope.() -> Unit) {
+internal fun Tarjeta(modifier: Modifier = Modifier, contenido: @Composable ColumnScope.() -> Unit) {
     val forma = RoundedCornerShape(22.dp)
     Column(
         modifier.fillMaxWidth().clip(forma).background(NocheClara.copy(alpha = .7f))
@@ -140,7 +142,7 @@ private fun Ficha(juego: Juego, hayPartida: Boolean, elegido: String?, jugar: (J
     Tarjeta(Modifier.bringIntoViewRequester(vista)) {
         Box(Modifier.fillMaxWidth().aspectRatio(1.6f).clip(RoundedCornerShape(14.dp))) {
             Image(
-                imageResource(juego.imagen), juego.nombre,
+                imageResource(juego.imagen!!), juego.nombre,
                 Modifier.fillMaxSize().graphicsLayer { scaleX = zoom; scaleY = zoom },
                 contentScale = ContentScale.Crop, filterQuality = FilterQuality.None,
             )

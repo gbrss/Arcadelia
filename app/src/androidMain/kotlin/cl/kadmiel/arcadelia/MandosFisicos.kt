@@ -33,6 +33,8 @@ class MandosFisicos(
         KeyEvent.KEYCODE_BUTTON_B -> Fisico.ESTE
         KeyEvent.KEYCODE_BUTTON_X -> Fisico.OESTE
         KeyEvent.KEYCODE_BUTTON_Y -> Fisico.NORTE
+        KeyEvent.KEYCODE_BUTTON_L1 -> Fisico.L
+        KeyEvent.KEYCODE_BUTTON_R1 -> Fisico.R
         KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> Fisico.CENTRO
         KeyEvent.KEYCODE_BUTTON_MODE, KeyEvent.KEYCODE_BUTTON_THUMBL -> Fisico.MENU
         KeyEvent.KEYCODE_BUTTON_START -> Boton.START

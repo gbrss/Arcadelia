@@ -41,13 +41,21 @@ import androidx.core.view.WindowInsetsControllerCompat
 import cl.kadmiel.arcadelia.red.FalloVersion
 import cl.kadmiel.arcadelia.red.conexionSegura
 import java.io.File
+import androidx.compose.ui.graphics.ImageBitmap
+import java.io.InputStream
+import androidx.activity.result.contract.ActivityResultContracts
+import android.provider.OpenableColumns
 
 class MainActivity : ComponentActivity(), Plataforma {
     private lateinit var consola: Consola
     private val mandos = MandosFisicos { m -> consola.apretado(m.id, m.botones, m.crudo, m.nombre, m.modelo, m.juega) }
 
-    // La NES dibuja 256 x 240; las 8 líneas de arriba y de abajo quedaban fuera de la pantalla.
-    private var mapa = Bitmap.createBitmap(256, 240, Bitmap.Config.ARGB_8888)
+    private var alElegir: ((List<Pair<String, () -> InputStream>>) -> Unit)? = null
+    private val selector = registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { elegidos ->
+        val recibir = alElegir ?: return@registerForActivityResult
+        alElegir = null
+        if (elegidos.isNotEmpty()) recibir(elegidos.map { u -> nombreDe(u) to { contentResolver.openInputStream(u)!! } })
+    }
     private var candado: WifiManager.MulticastLock? = null
 
     override val motor: Motor get() = MotorNativo
@@ -133,9 +141,22 @@ class MainActivity : ComponentActivity(), Plataforma {
         val rom = File(filesDir, "juegos/$id.nes")
         rom.parentFile?.mkdirs()
         assets.open("juegos/$id.nes").use { e -> rom.outputStream().use { e.copyTo(it) } }
-        mapa.eraseColor(android.graphics.Color.BLACK)
         return rom.path
     }
+
+    // En la memoria compartida de la app, para poder copiar juegos con un explorador de archivos o por USB.
+    override val carpetaJuegos by lazy { (getExternalFilesDir("juegos") ?: File(filesDir, "mis-juegos")).apply { mkdirs() } }
+
+    override fun elegirJuegos(recibir: (List<Pair<String, () -> InputStream>>) -> Unit): Boolean {
+        alElegir = recibir
+        // Android no conoce el tipo de las ROMs: se muestran todos los archivos.
+        return try { selector.launch(arrayOf("*/*")); true } catch (e: ActivityNotFoundException) { false }
+    }
+
+    private fun nombreDe(u: Uri): String =
+        contentResolver.query(u, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
+            if (it.moveToFirst()) it.getString(0) else null
+        } ?: u.lastPathSegment.orEmpty()
 
     override fun preferencia(clave: String): String? = getSharedPreferences("arcadelia", MODE_PRIVATE).getString(clave, null)
     override fun recordar(clave: String, valor: String) {
@@ -204,16 +225,35 @@ class MainActivity : ComponentActivity(), Plataforma {
     override fun Imagen(modifier: Modifier, graficos: Graficos) {
         var cuadro by remember { mutableIntStateOf(0) }
         val factor = graficos.calidad.factor
-        val imagen = remember(factor) {
-            if (mapa.width != 256 * factor) mapa = Bitmap.createBitmap(256 * factor, 240 * factor, Bitmap.Config.ARGB_8888)
-            mapa.asImageBitmap()
-        }
+        val lienzo = remember(factor) { Lienzo() }
         LaunchedEffect(factor) {
-            while (true) withFrameNanos { if (MotorNativo.imagen(mapa, factor)) cuadro++ }
+            while (true) withFrameNanos { if (lienzo.poner(MotorNativo.cuadro(factor))) cuadro++ }
         }
         Canvas(modifier) {
             cuadro  // leerlo aquí hace que solo se redibuje esta capa
-            dibujarCuadro(imagen, graficos, IntOffset(0, 8 * factor), IntSize(256 * factor, 224 * factor))
+            val imagen = lienzo.imagen ?: return@Canvas
+            dibujarCuadro(
+                imagen, graficos, IntOffset.Zero, IntSize(imagen.width, imagen.height),
+                lineas = imagen.height / factor, columnas = imagen.width / factor,
+            )
         }
+    }
+}
+
+/** La imagen del juego, del tamaño que entregue cada consola. */
+private class Lienzo {
+    private var mapa: Bitmap? = null
+    var imagen: ImageBitmap? = null
+        private set
+
+    fun poner(medida: Int): Boolean {
+        if (medida == 0) return false
+        val ancho = medida ushr 16
+        val alto = medida and 0xffff
+        if (mapa?.width != ancho || mapa?.height != alto) {
+            mapa = Bitmap.createBitmap(ancho, alto, Bitmap.Config.ARGB_8888)
+            imagen = mapa!!.asImageBitmap()
+        }
+        return MotorNativo.copiar(mapa!!)
     }
 }

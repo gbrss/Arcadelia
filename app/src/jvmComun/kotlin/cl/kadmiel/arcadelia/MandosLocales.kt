@@ -15,6 +15,9 @@ object Fisico {
     const val PASO = 18
     /** Pone y saca la pantalla completa, donde hay ventana. */
     const val PANTALLA = 1 shl 26
+    /** Los botones de arriba (L1 y R1). */
+    const val L = 1 shl 27
+    const val R = 1 shl 28
     const val CRUZ = Boton.ARRIBA or Boton.ABAJO or Boton.IZQUIERDA or Boton.DERECHA
 }
 
@@ -26,6 +29,10 @@ enum class Destino(val bit: Int, val nombre: String) {
     DERECHA(Boton.DERECHA, "Derecha"),
     A(Boton.A, "A"),
     B(Boton.B, "B"),
+    X(Boton.X, "X"),
+    Y(Boton.Y, "Y"),
+    L(Boton.L, "L"),
+    R(Boton.R, "R"),
     SELECT(Boton.SELECT, "Select"),
     START(Boton.START, "Start"),
     MENU(Fisico.MENU, "Abrir el menú"),
@@ -71,6 +78,8 @@ class MandosLocales(
     private val enJuego: () -> Boolean,
     /** Ese puesto (desde 0) lo tiene un teléfono de la sala. */
     private val ocupado: (Int) -> Boolean,
+    /** Los botones extra de la consola que se está jugando. */
+    private val extras: () -> Int = { 0 },
 ) {
     class Mando internal constructor(val id: Int, val nombre: String, val modelo: String, val fallo: String?, internal val aAlEste: Boolean, val juega: Boolean) {
         var asignacion = Asignacion()
@@ -173,7 +182,11 @@ class MandosLocales(
     /** Tiene apretado el botón que abre el menú. */
     fun pideMenu(id: Int) = pide(id, Destino.MENU)
     /** Tiene apretado el botón de pantalla completa. */
-    fun pidePantalla(id: Int) = pide(id, Destino.PANTALLA)
+    fun pidePantalla(id: Int): Boolean {
+        // Si la consola usa R, en el juego ese botón es del juego (salvo que se haya asignado a mano).
+        if (enJuego() && extras() and Boton.R != 0 && mandos[id]?.asignacion?.codigos?.get(Destino.PANTALLA) == null) return false
+        return pide(id, Destino.PANTALLA)
+    }
 
     private fun pide(id: Int, d: Destino): Boolean {
         val m = mandos[id]?.takeIf { it.activo } ?: return false
@@ -205,9 +218,19 @@ class MandosLocales(
         var r = b and (Fisico.CRUZ or Boton.START or Boton.SELECT)
         if (a.palanca) r = r or ((b and Fisico.PALANCA) ushr Fisico.PASO)
         if (jugando) {
+            val tiene = extras()
             // Por posición, como en la NES: A a la derecha y B abajo.
-            if (hay(Fisico.ESTE or Fisico.NORTE)) r = r or Boton.A
-            if (hay(Fisico.SUR or Fisico.OESTE)) r = r or Boton.B
+            if (tiene and Boton.DIAMANTE == 0) {
+                if (hay(Fisico.ESTE or Fisico.NORTE)) r = r or Boton.A
+                if (hay(Fisico.SUR or Fisico.OESTE)) r = r or Boton.B
+            } else {
+                if (hay(Fisico.ESTE)) r = r or Boton.A
+                if (hay(Fisico.SUR)) r = r or Boton.B
+                if (hay(Fisico.NORTE)) r = r or Boton.X
+                if (hay(Fisico.OESTE)) r = r or Boton.Y
+            }
+            if (hay(Fisico.L)) r = r or (tiene and Boton.L)
+            if (hay(Fisico.R)) r = r or (tiene and Boton.R)
         } else {
             // En el menú confirma el botón que dice A: abajo, o a la derecha en los de Nintendo.
             val (si, atras) = if (m.aAlEste) Fisico.ESTE to Fisico.SUR else Fisico.SUR to Fisico.ESTE

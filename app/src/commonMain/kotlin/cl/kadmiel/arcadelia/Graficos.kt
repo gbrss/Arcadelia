@@ -28,12 +28,19 @@ enum class Efecto(val nombre: String) {
     PORTATIL("Consola portátil"),
 }
 
-/** Ancho dividido por alto; sin valor, ocupa toda la pantalla. */
-enum class Aspecto(val nombre: String, val valor: Float?) {
-    CONSOLA("De la consola", 1.22f),
-    TV("TV clásica 4:3", 4f / 3),
-    CUADRADO("Píxel cuadrado", 256f / 224),
-    LLENAR("Llenar la pantalla", null),
+enum class Aspecto(val nombre: String) {
+    CONSOLA("De la consola"),
+    TV("TV clásica 4:3"),
+    CUADRADO("Píxel cuadrado"),
+    LLENAR("Llenar la pantalla"),
+    ;
+    /** Ancho dividido por alto; sin valor, ocupa toda la pantalla. */
+    fun de(s: Sistema): Float? = when (this) {
+        CONSOLA -> s.aspecto
+        TV -> 4f / 3
+        CUADRADO -> s.ancho.toFloat() / s.alto
+        LLENAR -> null
+    }
 }
 
 data class Graficos(
@@ -44,16 +51,17 @@ data class Graficos(
     val exacto: Boolean = false,
 )
 
-/** Las líneas visibles de un juego de NES. */
-private const val LINEAS = 224
-
 /**
  * Dibuja un cuadro del juego con la calidad y el efecto elegidos, centrado en el lienzo.
  * El lienzo ya viene con la relación de aspecto.
  */
-fun DrawScope.dibujarCuadro(imagen: ImageBitmap, g: Graficos, origen: IntOffset, medida: IntSize) {
-    val veces = (size.height / LINEAS).toInt()
-    val escala = if (g.exacto && veces >= 1) veces * LINEAS / size.height else 1f
+fun DrawScope.dibujarCuadro(
+    imagen: ImageBitmap, g: Graficos, origen: IntOffset, medida: IntSize,
+    /** Las líneas y columnas que tiene el juego, antes de agrandarlo. */
+    lineas: Int = medida.height, columnas: Int = medida.width,
+) {
+    val veces = (size.height / lineas).toInt()
+    val escala = if (g.exacto && veces >= 1) veces * lineas / size.height else 1f
     val ancho = (size.width * escala).roundToInt()
     val alto = (size.height * escala).roundToInt()
     val x = ((size.width - ancho) / 2).roundToInt()
@@ -62,15 +70,15 @@ fun DrawScope.dibujarCuadro(imagen: ImageBitmap, g: Graficos, origen: IntOffset,
         imagen, origen, medida, IntOffset(x, y), IntSize(ancho, alto),
         filterQuality = if (g.calidad.suave) FilterQuality.Low else FilterQuality.None,
     )
-    efecto(g.efecto, Offset(x.toFloat(), y.toFloat()), Size(ancho.toFloat(), alto.toFloat()))
+    efecto(g.efecto, Offset(x.toFloat(), y.toFloat()), Size(ancho.toFloat(), alto.toFloat()), lineas, columnas)
 }
 
 /** Los efectos son patrones que se repiten sobre la imagen: valen igual en todos los equipos. */
-private fun DrawScope.efecto(efecto: Efecto, desde: Offset, medida: Size) {
+private fun DrawScope.efecto(efecto: Efecto, desde: Offset, medida: Size, lineas: Int, columnas: Int) {
     if (efecto == Efecto.NINGUNO) return
     // Cada cuántos píxeles de pantalla se repite; con menos de 3 no se alcanza a ver.
-    val linea = maxOf(medida.height / LINEAS, 3f)
-    val columna = maxOf(medida.width / 256, 3f)
+    val linea = maxOf(medida.height / lineas, 3f)
+    val columna = maxOf(medida.width / columnas, 3f)
     val nada = Color.Transparent
     fun franjas(vertical: Boolean, paso: Float, parte: Float, color: Color) = drawRect(
         Brush.linearGradient(

@@ -15,6 +15,43 @@ object Boton {
     const val IZQUIERDA = 1 shl 6
     const val DERECHA = 1 shl 7
     const val A = 1 shl 8
+    const val Y = 1 shl 1
+    const val X = 1 shl 9
+    const val L = 1 shl 10
+    const val R = 1 shl 11
+    /** Los que no tienen todas las consolas. */
+    const val DE_ARRIBA = L or R
+    const val DIAMANTE = X or Y
+}
+
+/**
+ * Cada consola: su núcleo libretro, los archivos que abre y cómo se ve.
+ * `ancho` y `alto` son los píxeles que muestra; `recorte`, las líneas que se quitan arriba y abajo.
+ */
+enum class Sistema(
+    val nombre: String,
+    val nucleo: String,
+    val extensiones: List<String>,
+    val aspecto: Float,
+    val ancho: Int,
+    val alto: Int,
+    /** Botones que tiene además de la cruz, A, B, Select y Start. */
+    val extras: Int = 0,
+    val recorte: Int = 0,
+) {
+    NES("NES", "fceumm", listOf("nes"), 1.22f, 256, 224, recorte = 8),
+    GB("Game Boy", "gambatte", listOf("gb"), 160f / 144, 160, 144),
+    GBC("Game Boy Color", "gambatte", listOf("gbc"), 160f / 144, 160, 144),
+    GBA("Game Boy Advance", "mgba", listOf("gba"), 1.5f, 240, 160, extras = Boton.DE_ARRIBA),
+    PCE("PC Engine", "pcefast", listOf("pce"), 4f / 3, 256, 224),
+    ;
+    companion object {
+        fun de(archivo: String): Sistema? {
+            val e = archivo.substringAfterLast('.', "").lowercase()
+            return entries.firstOrNull { e in it.extensiones }
+        }
+        val TODAS_LAS_EXTENSIONES get() = entries.flatMap { it.extensiones }
+    }
 }
 
 data class Juego(
@@ -24,8 +61,13 @@ data class Juego(
     val resumen: String,
     val jugadores: String,
     val licencia: String,
-    val imagen: DrawableResource,
-)
+    val imagen: DrawableResource?,
+    val sistema: Sistema = Sistema.NES,
+    /** El archivo, si es un juego que agregó la persona. */
+    val archivo: String? = null,
+) {
+    val propio get() = archivo != null
+}
 
 val JUEGOS = listOf(
     Juego(

@@ -11,3 +11,15 @@
 	path = terceros/sdl
 	url = https://github.com/libsdl-org/SDL
 	shallow = true
+[submodule "terceros/gambatte"]
+	path = terceros/gambatte
+	url = https://github.com/libretro/gambatte-libretro
+	shallow = true
+[submodule "terceros/mgba"]
+	path = terceros/mgba
+	url = https://github.com/libretro/mgba
+	shallow = true
+[submodule "terceros/pcefast"]
+	path = terceros/pcefast
+	url = https://github.com/libretro/beetle-pce-fast-libretro
+	shallow = true

@@ -3,11 +3,12 @@ package cl.kadmiel.arcadelia
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import java.io.File
+import java.io.InputStream
 import javax.net.ssl.SSLSocketFactory
 
 /** El motor del juego (C++). Cada sistema carga su propia biblioteca. */
 interface Motor {
-    fun abrir(juego: String, carpeta: String): Boolean
+    fun abrir(juego: String, carpeta: String, sistema: Sistema): Boolean
     fun cerrar()
     fun botones(puerto: Int, mascara: Int)
     fun pausar(pausa: Boolean)
@@ -29,6 +30,13 @@ interface Plataforma {
 
     /** Deja el juego en un archivo y devuelve su ruta. */
     fun archivoDelJuego(id: String): String
+    /** Donde quedan los juegos que agrega la persona. */
+    val carpetaJuegos: File
+    /**
+     * Abre el selector de archivos del sistema y entrega cada elegido en el hilo principal.
+     * Devuelve false si el equipo no tiene selector.
+     */
+    fun elegirJuegos(recibir: (List<Pair<String, () -> InputStream>>) -> Unit): Boolean
     fun preferencia(clave: String): String?
     fun recordar(clave: String, valor: String)
     fun enPrincipal(accion: () -> Unit)

@@ -1,5 +1,5 @@
 """Abre la app de computador, entra a su sala como un teléfono y juega. Saca fotos."""
-import os, re, subprocess, sys, threading, time, traceback
+import os, re, shutil, subprocess, sys, threading, time, traceback
 from PIL import Image, ImageChops
 import zxingcpp
 from control import Control
@@ -25,16 +25,24 @@ def distinta(a, b):
     return ImageChops.difference(a, b).getbbox() is not None
 
 
-app = subprocess.Popen([programa], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                       env={**os.environ, "SKIKO_RENDER_API": "SOFTWARE"})
-threading.Thread(target=lambda: salida.extend(iter(app.stdout.readline, "")), daemon=True).start()
-try:
-    sala = None
+def abrir():
+    p = subprocess.Popen([programa], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                         env={**os.environ, "SKIKO_RENDER_API": "SOFTWARE"})
+    threading.Thread(target=lambda: salida.extend(iter(p.stdout.readline, "")), daemon=True).start()
+    return p
+
+
+def esperar_sala():
     for _ in range(60):
         sala = re.search(r"Sala: (http://[\d.]+:(\d+)/\?c=(\d{4}))", "".join(salida))
         if sala or app.poll() is not None:
-            break
+            return sala
         time.sleep(1)
+
+
+app = abrir()
+try:
+    sala = esperar_sala()
     comprobar(sala is not None, "la app abre su sala")
     url, puerto, codigo = sala.group(1), int(sala.group(2)), sala.group(3)
     time.sleep(8)
@@ -70,6 +78,29 @@ try:
     foto("05-menu")
     c.cerrar()
     comprobar(app.poll() is None, "la app sigue abierta")
+
+    # Un juego propio de otra consola: se deja en su carpeta y se abre desde el inicio.
+    app.kill()
+    app.wait()
+    mios = os.path.expanduser("~/.arcadelia/mis-juegos")
+    os.makedirs(mios, exist_ok=True)
+    shutil.copy("motor/pruebas/roms/hello.gba", f"{mios}/Hola mundo (prueba).gba")
+    salida.clear()
+    app = abrir()
+    sala = esperar_sala()
+    comprobar(sala is not None, "la app vuelve a abrir")
+    time.sleep(8)
+    con_propio = foto("06-con-juego-propio")
+    c = Control("127.0.0.1", int(sala.group(2)), sala.group(3), "Robot")
+    c.pulsar(32)  # de los incluidos, abajo está el juego propio
+    time.sleep(1)
+    foto("07-juego-propio-elegido")
+    c.pulsar(256)
+    time.sleep(4)
+    propio = foto("08-juego-propio")
+    comprobar(distinta(con_propio, propio), "abre el juego propio de Game Boy Advance")
+    c.cerrar()
+    comprobar(app.poll() is None, "la app sigue abierta con otra consola")
 except Exception:
     print(traceback.format_exc())
     fallos.append("la prueba se interrumpió")

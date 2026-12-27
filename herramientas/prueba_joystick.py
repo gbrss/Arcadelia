@@ -113,7 +113,8 @@ class Xbox:
     def __init__(self):
         self.m, b = vg.VX360Gamepad(), vg.XUSB_BUTTON
         self.botones = {"sur": b.XUSB_GAMEPAD_A, "este": b.XUSB_GAMEPAD_B, "start": b.XUSB_GAMEPAD_START,
-                        "select": b.XUSB_GAMEPAD_BACK, "l1": b.XUSB_GAMEPAD_LEFT_SHOULDER, "r1": b.XUSB_GAMEPAD_RIGHT_SHOULDER, "abajo": b.XUSB_GAMEPAD_DPAD_DOWN,
+                        "select": b.XUSB_GAMEPAD_BACK, "l1": b.XUSB_GAMEPAD_LEFT_SHOULDER,
+                        "oeste": b.XUSB_GAMEPAD_X, "norte": b.XUSB_GAMEPAD_Y, "l3": b.XUSB_GAMEPAD_LEFT_THUMB, "r3": b.XUSB_GAMEPAD_RIGHT_THUMB, "r1": b.XUSB_GAMEPAD_RIGHT_SHOULDER, "abajo": b.XUSB_GAMEPAD_DPAD_DOWN,
                         "arriba": b.XUSB_GAMEPAD_DPAD_UP, "izquierda": b.XUSB_GAMEPAD_DPAD_LEFT, "derecha": b.XUSB_GAMEPAD_DPAD_RIGHT}
         self.hacia_abajo = -1.0
 
@@ -125,7 +126,8 @@ class Play4:
     def __init__(self):
         self.m, b = vg.VDS4Gamepad(), vg.DS4_BUTTONS
         self.botones = {"sur": b.DS4_BUTTON_CROSS, "este": b.DS4_BUTTON_CIRCLE, "start": b.DS4_BUTTON_OPTIONS,
-                        "select": b.DS4_BUTTON_SHARE, "l1": b.DS4_BUTTON_SHOULDER_LEFT, "r1": b.DS4_BUTTON_SHOULDER_RIGHT}
+                        "select": b.DS4_BUTTON_SHARE, "l1": b.DS4_BUTTON_SHOULDER_LEFT, "r1": b.DS4_BUTTON_SHOULDER_RIGHT,
+                        "oeste": b.DS4_BUTTON_SQUARE, "norte": b.DS4_BUTTON_TRIANGLE, "l3": b.DS4_BUTTON_THUMB_LEFT, "r3": b.DS4_BUTTON_THUMB_RIGHT}
         self.hacia_abajo = 1.0
 
     def boton(self, cual, baja):
@@ -253,7 +255,7 @@ try:
     foto("18-despues-de-probar")
     pulsar(dos, "abajo", espera=0.5)
     pulsar(dos, "sur")
-    for n, b in enumerate(["arriba", "abajo", "izquierda", "derecha", "este", "este", "sur", "select", "start", "l1", "r1"]):
+    for n, b in enumerate(["arriba", "abajo", "izquierda", "derecha", "este", "este", "sur", "oeste", "norte", "r3", "l3", "select", "start", "l1", "r1"]):
         if n == 5:
             foto("19-asignando")
         pulsar(dos, b, espera=0.5)  # el segundo «este» se rechaza: ya es A

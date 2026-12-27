@@ -37,8 +37,8 @@ static void foto(const Imagen& i, const std::string& ruta) {
 }
 
 int main(int argc, char** argv) {
-    if (argc < 3) { std::puts("uso: pruebas <nucleo> <carpeta de juegos> [carpeta de fotos]"); return 2; }
-    const std::string lib = argv[1], roms = argv[2], fotos = argc > 3 ? argv[3] : "";
+    if (argc < 4) { std::puts("uso: pruebas <nucleo NES> <juegos incluidos> <ROMs de prueba> [carpeta de fotos]"); return 2; }
+    const std::string lib = argv[1], roms = argv[2], pruebasRoms = argv[3], fotos = argc > 4 ? argv[4] : "";
     // Una carpeta temporal nueva, válida en Linux y en Windows.
     const auto carpetaTemporal = std::filesystem::temp_directory_path() /
         ("arcadelia-" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
@@ -111,6 +111,42 @@ int main(int argc, char** argv) {
         avanzar(n, 60, 0, bit(RETRO_DEVICE_ID_JOYPAD_LEFT));
         COMPROBAR(n.imagen().rgba != quieto);  // el mando 2 mueve su mira
         if (!fotos.empty()) foto(n.imagen(), fotos + "/jugador2.ppm");
+    }
+
+    // Las demás consolas: abren, dibujan en su tamaño y guardan y cargan el estado.
+    {
+        const std::string nucleos = std::filesystem::u8path(lib).parent_path().u8string();
+        const std::string ext = std::filesystem::u8path(lib).extension().u8string();
+        // PC Engine no tiene un juego libre de prueba: uno en blanco basta para ver que el núcleo abre.
+        const std::string vacio = tmp + "/vacio.pce";
+        COMPROBAR(escribirArchivo(vacio, std::vector<uint8_t>(32768, 0xea)));
+        struct Consola { const char* nucleo; std::string juego; int ancho, alto, colores; };
+        const Consola consolas[] = {
+            {"gambatte", pruebasRoms + "/dmg-acid2.gb", 160, 144, 3},
+            {"gambatte", pruebasRoms + "/cgb-acid2.gbc", 160, 144, 5},
+            {"mgba", pruebasRoms + "/hello.gba", 240, 160, 2},
+            {"mgba", pruebasRoms + "/stripes.gba", 240, 160, 2},
+            {"pcefast", vacio, 0, 0, 0},
+        };
+        for (const auto& c : consolas) {
+            std::printf("%s con %s\n", c.nucleo, std::filesystem::u8path(c.juego).filename().u8string().c_str());
+            Nucleo n;
+            COMPROBAR(n.abrir(nucleos + "/lib" + c.nucleo + ext, c.juego, tmp));
+            if (!n.abierto()) { std::printf("  %s\n", n.error().c_str()); continue; }
+            avanzar(n, 90);
+            const auto& i = n.imagen();
+            std::printf("  %d x %d, aspecto %.2f, %zu colores, audio %.0f Hz\n",
+                        i.ancho, i.alto, i.aspecto, colores(i), n.frecuenciaAudio());
+            if (c.ancho) COMPROBAR(i.ancho == c.ancho && i.alto == c.alto);
+            COMPROBAR(i.ancho > 0 && i.rgba.size() == size_t(i.ancho) * i.alto * 4);
+            COMPROBAR(colores(i) >= size_t(c.colores));
+            COMPROBAR(!n.audio().empty());
+            if (!fotos.empty() && c.ancho) foto(i, fotos + "/" + std::filesystem::u8path(c.juego).filename().u8string() + ".ppm");
+            const auto estado = n.estado();
+            COMPROBAR(!estado.empty());
+            avanzar(n, 5);
+            COMPROBAR(n.restaurar(estado));
+        }
     }
 
     std::puts("más definición");

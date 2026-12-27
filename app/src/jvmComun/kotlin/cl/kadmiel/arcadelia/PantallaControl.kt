@@ -61,7 +61,7 @@ fun PantallaControl(c: Consola, m: ModoControl) {
 private fun Mando(c: Consola, estado: Control.Estado.Dentro) {
     Box(Modifier.fillMaxSize().background(Noche).windowInsetsPadding(WindowInsets.displayCutout)) {
         // Sin imagen de juego: los botones usan toda la pantalla.
-        MandoTactil(0f, c::tocado, opacidad = 1f)
+        MandoTactil(0f, c::tocado, opacidad = 1f, extras = estado.extras)
         Column(Modifier.align(Alignment.TopCenter).padding(top = 14.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Texto("Jugador ${estado.jugador}" + (estado.latencia?.let { " · $it ms" } ?: ""), 14.sp, Cian)
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {

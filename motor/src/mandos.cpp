@@ -32,6 +32,7 @@ uint32_t leer_conocido(SDL_Gamepad* g, bool& inclinada) {
         {SDL_GAMEPAD_BUTTON_BACK, MANDO_SELECT}, {SDL_GAMEPAD_BUTTON_START, MANDO_START},
         {SDL_GAMEPAD_BUTTON_GUIDE, MANDO_MENU}, {SDL_GAMEPAD_BUTTON_LEFT_STICK, MANDO_MENU},
         {SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER, MANDO_PANTALLA},
+        {SDL_GAMEPAD_BUTTON_LEFT_SHOULDER, MANDO_L}, {SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER, MANDO_R},
         {SDL_GAMEPAD_BUTTON_DPAD_UP, MANDO_ARRIBA}, {SDL_GAMEPAD_BUTTON_DPAD_DOWN, MANDO_ABAJO},
         {SDL_GAMEPAD_BUTTON_DPAD_LEFT, MANDO_IZQUIERDA}, {SDL_GAMEPAD_BUTTON_DPAD_RIGHT, MANDO_DERECHA},
     };
@@ -49,7 +50,8 @@ uint32_t leer_generico(SDL_Joystick* j, bool& inclinada) {
     const int select = n >= 10 ? 8 : n >= 8 ? 6 : 4;
     if (n > select && SDL_GetJoystickButton(j, select)) m |= MANDO_SELECT;
     if (n > select + 1 && SDL_GetJoystickButton(j, select + 1)) m |= MANDO_START;
-    if (n >= 8 && SDL_GetJoystickButton(j, 5)) m |= MANDO_PANTALLA;  // R
+    if (n >= 8 && SDL_GetJoystickButton(j, 4)) m |= MANDO_L;
+    if (n >= 8 && SDL_GetJoystickButton(j, 5)) m |= MANDO_PANTALLA | MANDO_R;
     if (SDL_GetNumJoystickHats(j) > 0) {
         const Uint8 h = SDL_GetJoystickHat(j, 0);
         if (h & SDL_HAT_UP) m |= MANDO_ARRIBA;

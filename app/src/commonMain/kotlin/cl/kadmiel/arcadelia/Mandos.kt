@@ -30,39 +30,61 @@ import kotlin.math.hypot
 import kotlin.math.min
 
 /** Dónde va cada botón según el tamaño de la pantalla. `altoImagen` es lo que ocupa el juego en vertical. */
-class Disposicion(ancho: Float, alto: Float, altoImagen: Float) {
+class Disposicion(ancho: Float, alto: Float, altoImagen: Float, val extras: Int = 0) {
     val vertical = alto > ancho
     val cruz: Offset
     val radioCruz: Float
-    val a: Offset
-    val b: Offset
+    var a: Offset private set
+    var b: Offset private set
     val radio: Float
     val select: Offset
     val start: Offset
     val pastilla: Size
+    /** Solo en las consolas que los tienen. */
+    val x: Offset
+    val y: Offset
+    val l: Offset
+    val r: Offset
 
     init {
         if (vertical) {
             val libre = alto - altoImagen
             radioCruz = min(ancho * .2f, libre * .24f)
-            radio = radioCruz * .47f
-            val y = altoImagen + libre * .45f
-            cruz = Offset(ancho * .27f, y)
-            a = Offset(ancho * .83f, y - radio * .75f)
-            b = Offset(ancho * .63f, y + radio * .75f)
+            radio = radioCruz * if (extras and Boton.DIAMANTE != 0) .4f else .47f
+            val medio = altoImagen + libre * .45f
+            cruz = Offset(ancho * .27f, medio)
+            a = Offset(ancho * .83f, medio - radio * .75f)
+            b = Offset(ancho * .63f, medio + radio * .75f)
             pastilla = Size(ancho * .17f, ancho * .065f)
             val abajo = altoImagen + libre * .82f
             select = Offset(ancho * .39f, abajo)
             start = Offset(ancho * .61f, abajo)
         } else {
             radioCruz = alto * .21f
-            radio = radioCruz * .46f
+            radio = radioCruz * if (extras and Boton.DIAMANTE != 0) .4f else .46f
             cruz = Offset(alto * .34f, alto * .64f)
             a = Offset(ancho - alto * .2f, alto * .56f)
             b = Offset(ancho - alto * .43f, alto * .72f)
             pastilla = Size(alto * .2f, alto * .08f)
             select = Offset(ancho * .39f, alto * .91f)
             start = Offset(ancho * .61f, alto * .91f)
+        }
+    }
+
+    init {
+        val rombo = extras and Boton.DIAMANTE != 0
+        val centro = if (vertical) Offset(ancho * .75f, altoImagen + (alto - altoImagen) * .45f) else Offset(ancho - alto * .34f, alto * .56f)
+        val paso = radio * 1.65f
+        if (rombo) { a = centro + Offset(paso, 0f); b = centro + Offset(0f, paso) }
+        x = centro + Offset(0f, -paso)
+        y = centro + Offset(-paso, 0f)
+        if (vertical) {
+            val libre = alto - altoImagen
+            l = Offset(ancho * .13f, altoImagen + libre * .09f)
+            r = Offset(ancho * .87f, altoImagen + libre * .09f)
+        } else {
+            l = Offset(alto * .16f, alto * .22f)
+            r = Offset(ancho - alto * .16f, alto * .22f)
         }
     }
 
@@ -81,9 +103,15 @@ class Disposicion(ancho: Float, alto: Float, altoImagen: Float) {
         val da = hypot(p.x - a.x, p.y - a.y)
         val db = hypot(p.x - b.x, p.y - b.y)
         // Entre los dos se pulsan ambos, como al apoyar el pulgar en un mando real.
-        if (da < radio * 1.4f) m = m or Boton.A
-        if (db < radio * 1.4f) m = m or Boton.B
+        // En rombo los botones quedan más juntos, y cada uno cubre un poco menos.
+        val alcance = radio * if (extras and Boton.DIAMANTE != 0) 1.2f else 1.4f
+        if (da < alcance) m = m or Boton.A
+        if (db < alcance) m = m or Boton.B
+        if (extras and Boton.X != 0 && hypot(p.x - x.x, p.y - x.y) < alcance) m = m or Boton.X
+        if (extras and Boton.Y != 0 && hypot(p.x - y.x, p.y - y.y) < alcance) m = m or Boton.Y
         fun enPastilla(c: Offset) = abs(p.x - c.x) < pastilla.width * .65f && abs(p.y - c.y) < pastilla.height
+        if (extras and Boton.L != 0 && enPastilla(l)) m = m or Boton.L
+        if (extras and Boton.R != 0 && enPastilla(r)) m = m or Boton.R
         if (enPastilla(select)) m = m or Boton.SELECT
         if (enPastilla(start)) m = m or Boton.START
         return m
@@ -92,7 +120,7 @@ class Disposicion(ancho: Float, alto: Float, altoImagen: Float) {
 
 /** Mando táctil: admite varios dedos a la vez y deslizarlos de un botón a otro. */
 @Composable
-fun MandoTactil(altoImagen: Float, alCambiar: (Int) -> Unit, modifier: Modifier = Modifier, opacidad: Float? = null) {
+fun MandoTactil(altoImagen: Float, alCambiar: (Int) -> Unit, modifier: Modifier = Modifier, opacidad: Float? = null, extras: Int = 0) {
     var mascara by remember { mutableIntStateOf(0) }
     val cambiar by rememberUpdatedState(alCambiar)
     val medidor = rememberTextMeasurer()
@@ -100,11 +128,11 @@ fun MandoTactil(altoImagen: Float, alCambiar: (Int) -> Unit, modifier: Modifier 
     val pulsada by animateFloatAsState(if (mascara != 0) 1f else 0f)
     DisposableEffect(Unit) { onDispose { cambiar(0) } }
     Canvas(
-        modifier.fillMaxSize().pointerInput(altoImagen) {
+        modifier.fillMaxSize().pointerInput(altoImagen, extras) {
             awaitPointerEventScope {
                 while (true) {
                     val evento = awaitPointerEvent()
-                    val d = Disposicion(size.width.toFloat(), size.height.toFloat(), altoImagen)
+                    val d = Disposicion(size.width.toFloat(), size.height.toFloat(), altoImagen, extras)
                     var m = 0
                     evento.changes.forEach { if (it.pressed) m = m or d.botones(it.position); it.consume() }
                     if (m != mascara) { mascara = m; cambiar(m) }
@@ -112,12 +140,16 @@ fun MandoTactil(altoImagen: Float, alCambiar: (Int) -> Unit, modifier: Modifier 
             }
         },
     ) {
-        val d = Disposicion(size.width, size.height, altoImagen)
+        val d = Disposicion(size.width, size.height, altoImagen, extras)
         val opaco = opacidad ?: if (d.vertical) 1f else .55f
         val estilo = TextStyle(fontFamily = fuente, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
         cruzDireccional(d, mascara, opaco, pulsada)
         redondo(d.a, d.radio, Coral, "A", mascara and Boton.A != 0, opaco, medidor, estilo)
         redondo(d.b, d.radio, Ambar, "B", mascara and Boton.B != 0, opaco, medidor, estilo)
+        if (extras and Boton.X != 0) redondo(d.x, d.radio, Cian, "X", mascara and Boton.X != 0, opaco, medidor, estilo)
+        if (extras and Boton.Y != 0) redondo(d.y, d.radio, Crema, "Y", mascara and Boton.Y != 0, opaco, medidor, estilo)
+        if (extras and Boton.L != 0) pastilla(d.l, d.pastilla, "L", mascara and Boton.L != 0, opaco, medidor, estilo)
+        if (extras and Boton.R != 0) pastilla(d.r, d.pastilla, "R", mascara and Boton.R != 0, opaco, medidor, estilo)
         pastilla(d.select, d.pastilla, "SELECT", mascara and Boton.SELECT != 0, opaco, medidor, estilo)
         pastilla(d.start, d.pastilla, "START", mascara and Boton.START != 0, opaco, medidor, estilo)
     }

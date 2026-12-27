@@ -6,14 +6,17 @@ import android.graphics.Bitmap
 object MotorNativo : Motor {
     init { System.loadLibrary("arcadelia") }
 
-    private external fun abrir(nucleo: String, juego: String, carpeta: String): Boolean
-    override fun abrir(juego: String, carpeta: String) = abrir("libfceumm.so", juego, carpeta)
+    private external fun abrir(nucleo: String, juego: String, carpeta: String, recorte: Int): Boolean
+    override fun abrir(juego: String, carpeta: String, sistema: Sistema) =
+        abrir("lib${sistema.nucleo}.so", juego, carpeta, sistema.recorte)
     external override fun cerrar()
     external override fun botones(puerto: Int, mascara: Int)
     external override fun pausar(pausa: Boolean)
     external override fun reiniciar()
     external override fun guardar(archivo: String): Boolean
     external override fun cargar(archivo: String): Boolean
-    /** `factor` es cuánto se agranda (1 a 3); el mapa debe medir 256 x 240 por ese factor. */
-    external fun imagen(mapa: Bitmap, factor: Int): Boolean
+    /** Prepara el último cuadro, agrandado `factor` veces (1 a 3): ancho * 65536 + alto, o 0 si no hay otro. */
+    external fun cuadro(factor: Int): Int
+    /** Lo copia en un mapa de ese tamaño. */
+    external fun copiar(mapa: Bitmap): Boolean
 }

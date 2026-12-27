@@ -144,14 +144,14 @@ private fun Linea(f: Fila, elegida: Boolean, alPulsar: () -> Unit) {
 /** Un juego tal como se verá con lo elegido. */
 @Composable
 private fun VistaPrevia(g: Graficos) {
-    val imagen = imageResource(JUEGOS.first().imagen)
+    val imagen = imageResource(JUEGOS.first().imagen!!)
     val forma = RoundedCornerShape(18.dp)
     Box(
         Modifier.widthIn(max = 420.dp).fillMaxWidth().aspectRatio(1.6f).clip(forma).background(Color.Black)
             .border(2.dp, Brush.linearGradient(listOf(Coral, Ambar, Cian)), forma).padding(10.dp),
         contentAlignment = Alignment.Center,
     ) {
-        val aspecto = g.aspecto.valor
+        val aspecto = g.aspecto.de(Sistema.NES)
         Canvas(if (aspecto == null) Modifier.fillMaxSize() else Modifier.fillMaxHeight().aspectRatio(aspecto, matchHeightConstraintsFirst = true)) {
             dibujarCuadro(imagen, g.copy(exacto = false), IntOffset.Zero, IntSize(imagen.width, imagen.height))
         }
@@ -225,6 +225,13 @@ private fun DibujoMando(apretados: Int, pedido: Int, modifier: Modifier) {
         // Select y Start
         for ((bit, x) in listOf(Boton.SELECT to .41f, Boton.START to .54f))
             drawRoundRect(tono(bit, apagado, Crema), Offset(w * x, size.height * .56f), Size(w * .09f, u * .95f), CornerRadius(u * .5f))
+        // Arriba, L y R; y junto a B y A, X e Y.
+        for ((bit, x) in listOf(Boton.L to .08f, Boton.R to .8f))
+            drawRoundRect(tono(bit, apagado, Crema), Offset(w * x, size.height * .06f), Size(w * .12f, u * .9f), CornerRadius(u * .45f))
+        for ((bit, x, y) in listOf(Triple(Boton.Y, .68f, .27f), Triple(Boton.X, .81f, .17f))) {
+            drawCircle(tono(bit, apagado, Cian), u * .9f, Offset(w * x, size.height * y))
+            drawCircle(Cian, u * .9f, Offset(w * x, size.height * y), style = Stroke(u * .12f))
+        }
         // B y A
         for ((bit, x, color) in listOf(Triple(Boton.B, .73f, Ambar), Triple(Boton.A, .875f, Coral))) {
             drawCircle(tono(bit, lerp(color, Noche, .62f), color), u * 1.45f, Offset(w * x, size.height * if (bit == Boton.A) .42f else .58f))

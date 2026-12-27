@@ -7,6 +7,7 @@
 #endif
 
 #include <cstdarg>
+#include <cstdio>
 #include <cstring>
 #include <type_traits>
 
@@ -45,6 +46,24 @@ void cerrarBiblioteca(void* b) { dlclose(b); }
 std::string falloBiblioteca() { const char* e = dlerror(); return e ? e : ""; }
 #endif
 
+// El juego completo en memoria, con un tope que ningún cartucho alcanza.
+std::vector<uint8_t> leerJuego(const std::string& ruta) {
+#ifdef _WIN32
+    FILE* f = _wfopen(ancho(ruta).c_str(), L"rb");
+#else
+    FILE* f = std::fopen(ruta.c_str(), "rb");
+#endif
+    if (!f) return {};
+    std::vector<uint8_t> datos;
+    uint8_t trozo[1 << 16];
+    size_t n;
+    while (datos.size() <= (128u << 20) && (n = std::fread(trozo, 1, sizeof(trozo), f)) > 0)
+        datos.insert(datos.end(), trozo, trozo + n);
+    std::fclose(f);
+    if (datos.size() > (128u << 20)) datos.clear();
+    return datos;
+}
+
 }  // namespace
 
 struct Nucleo::Funciones {
@@ -57,6 +76,7 @@ struct Nucleo::Funciones {
     decltype(&retro_set_controller_port_device) set_controller_port_device;
     decltype(&retro_init) init;
     decltype(&retro_deinit) deinit;
+    decltype(&retro_get_system_info) get_system_info;
     decltype(&retro_get_system_av_info) get_system_av_info;
     decltype(&retro_load_game) load_game;
     decltype(&retro_unload_game) unload_game;
@@ -85,7 +105,7 @@ bool Nucleo::abrir(const std::string& biblioteca, const std::string& juego, cons
     BUSCAR(set_environment); BUSCAR(set_video_refresh); BUSCAR(set_audio_sample);
     BUSCAR(set_audio_sample_batch); BUSCAR(set_input_poll); BUSCAR(set_input_state);
     BUSCAR(set_controller_port_device); BUSCAR(init); BUSCAR(deinit);
-    BUSCAR(get_system_av_info); BUSCAR(load_game); BUSCAR(unload_game); BUSCAR(run);
+    BUSCAR(get_system_info); BUSCAR(get_system_av_info); BUSCAR(load_game); BUSCAR(unload_game); BUSCAR(run);
     BUSCAR(reset); BUSCAR(serialize_size); BUSCAR(serialize); BUSCAR(unserialize);
     BUSCAR(get_memory_data); BUSCAR(get_memory_size);
 #undef BUSCAR
@@ -105,6 +125,15 @@ bool Nucleo::abrir(const std::string& biblioteca, const std::string& juego, cons
 
     retro_game_info info{};
     info.path = juego.c_str();
+    // Algunos núcleos abren el archivo ellos; a los demás hay que darles el contenido.
+    retro_system_info sistema{};
+    f_->get_system_info(&sistema);
+    if (!sistema.need_fullpath) {
+        datosJuego_ = leerJuego(juego);
+        if (datosJuego_.empty()) { error_ = "No se pudo leer el juego"; cerrar(); return false; }
+        info.data = datosJuego_.data();
+        info.size = datosJuego_.size();
+    }
     if (!f_->load_game(&info)) { error_ = "El núcleo no pudo abrir el juego"; cerrar(); return false; }
     abierto_ = true;
     for (unsigned p = 0; p < 2; ++p) f_->set_controller_port_device(p, RETRO_DEVICE_JOYPAD);
@@ -114,6 +143,7 @@ bool Nucleo::abrir(const std::string& biblioteca, const std::string& juego, cons
     fps_ = av.timing.fps > 1 ? av.timing.fps : 60.0;
     hz_ = av.timing.sample_rate > 1 ? av.timing.sample_rate : 48000.0;
     if (av.geometry.aspect_ratio > 0) imagen_.aspecto = av.geometry.aspect_ratio;
+    else if (av.geometry.base_height > 0) imagen_.aspecto = float(av.geometry.base_width) / av.geometry.base_height;
     return true;
 }
 
@@ -128,6 +158,7 @@ void Nucleo::cerrar() {
     if (actual == this) actual = nullptr;
     imagen_ = Imagen{};
     audio_.clear();
+    datosJuego_.clear();
 }
 
 void Nucleo::cuadro(const uint16_t (&botones)[PUERTOS]) {
@@ -167,7 +198,7 @@ bool Nucleo::entorno(unsigned orden, void* datos) {
     switch (orden) {
         case RETRO_ENVIRONMENT_SET_PIXEL_FORMAT: {
             int f = *static_cast<const retro_pixel_format*>(datos);
-            if (f != RETRO_PIXEL_FORMAT_RGB565 && f != RETRO_PIXEL_FORMAT_XRGB8888) return false;
+            if (f != RETRO_PIXEL_FORMAT_0RGB1555 && f != RETRO_PIXEL_FORMAT_RGB565 && f != RETRO_PIXEL_FORMAT_XRGB8888) return false;
             formato_ = f;
             return true;
         }
@@ -179,9 +210,11 @@ bool Nucleo::entorno(unsigned orden, void* datos) {
         case RETRO_ENVIRONMENT_GET_LOG_INTERFACE:
             static_cast<retro_log_callback*>(datos)->log = registroGlobal;
             return true;
-        case RETRO_ENVIRONMENT_SET_GEOMETRY:
-            imagen_.aspecto = static_cast<const retro_game_geometry*>(datos)->aspect_ratio;
+        case RETRO_ENVIRONMENT_SET_GEOMETRY: {
+            const float a = static_cast<const retro_game_geometry*>(datos)->aspect_ratio;
+            if (a > 0) imagen_.aspecto = a;
             return true;
+        }
         default: return false;
     }
 }
@@ -199,6 +232,11 @@ void Nucleo::recibirVideo(const void* datos, unsigned ancho, unsigned alto, size
                 uint32_t v;
                 std::memcpy(&v, fila + x * 4, 4);
                 d[0] = (v >> 16) & 255; d[1] = (v >> 8) & 255; d[2] = v & 255;
+            } else if (formato_ == RETRO_PIXEL_FORMAT_0RGB1555) {
+                uint16_t v;
+                std::memcpy(&v, fila + x * 2, 2);
+                const int r = (v >> 10) & 31, g = (v >> 5) & 31, b = v & 31;
+                d[0] = (r << 3) | (r >> 2); d[1] = (g << 3) | (g >> 2); d[2] = (b << 3) | (b >> 2);
             } else {
                 uint16_t v;
                 std::memcpy(&v, fila + x * 2, 2);

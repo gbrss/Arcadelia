@@ -54,7 +54,8 @@ class Control(
 ) {
     sealed class Estado {
         object Conectando : Estado()
-        data class Dentro(val jugador: Int, val latencia: Int?) : Estado()
+        /** `extras`: los botones que además tiene la consola en juego. */
+        data class Dentro(val jugador: Int, val latencia: Int?, val extras: Int = 0) : Estado()
         data class Fuera(val motivo: String) : Estado()
     }
 
@@ -69,6 +70,7 @@ class Control(
     @Volatile private var porUdp = false
     @Volatile private var ecoEn = 0L
     @Volatile private var latencia: Int? = null
+    @Volatile private var extras = 0
     @Volatile private var socket: Socket? = null
 
     init { thread(isDaemon = true, name = "control") { correr() } }
@@ -128,7 +130,7 @@ class Control(
                     porUdp = true
                     ecoEn = reloj().toLong()
                     latencia = (reloj() - p.serie).coerceIn(0, 9999)
-                    alCambiar(Estado.Dentro(jugador, latencia))
+                    alCambiar(Estado.Dentro(jugador, latencia, extras))
                     runCatching { enviar("L $latencia") }
                 }
             }
@@ -167,10 +169,14 @@ class Control(
 
             while (activo) {
                 val l = entrada.readLine() ?: break
+                if (l.startsWith("S ")) {
+                    val nuevos = l.removePrefix("S ").toIntOrNull() ?: continue
+                    if (nuevos != extras) { extras = nuevos; alCambiar(Estado.Dentro(jugador, latencia, extras)) }
+                }
                 val n = l.removePrefix("R ").toIntOrNull()
                 if (l.startsWith("R ") && n != null && !porUdp) {
                     latencia = (reloj() - n).coerceIn(0, 9999)
-                    alCambiar(Estado.Dentro(jugador, latencia))
+                    alCambiar(Estado.Dentro(jugador, latencia, extras))
                     enviar("L $latencia")
                 }
             }

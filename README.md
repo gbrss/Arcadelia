@@ -157,4 +157,4 @@ Los juegos incluidos se compilan desde su código fuente con `herramientas/juego
 
 Los certificados raíz vienen de [certifi](https://github.com/certifi/python-certifi) (MPL-2.0).
 
-Incluye [FCEUmm](https://github.com/libretro/libretro-fceumm) (GPL-2.0 o posterior), [miniaudio](https://miniaud.io), [SDL](https://libsdl.org) (zlib) y los juegos [Thwaite](https://github.com/pinobatch/thwaite-nes) y [Concentration Room](https://github.com/pinobatch/croom-nes) de Damian Yerrick (GPL-3.0).
+Incluye los núcleos [FCEUmm](https://github.com/libretro/libretro-fceumm) (GPL-2.0 o posterior), [Gambatte](https://github.com/libretro/gambatte-libretro) (GPL-2.0), [mGBA](https://github.com/libretro/mgba) (MPL-2.0) y [Beetle PCE Fast](https://github.com/libretro/beetle-pce-fast-libretro) (GPL-2.0); [miniaudio](https://miniaud.io), [SDL](https://libsdl.org) (zlib) y los juegos [Thwaite](https://github.com/pinobatch/thwaite-nes) y [Concentration Room](https://github.com/pinobatch/croom-nes) de Damian Yerrick (GPL-3.0).

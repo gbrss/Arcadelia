@@ -61,6 +61,7 @@ private:
     uint16_t botones_[PUERTOS] = {};
     Imagen imagen_;
     std::vector<int16_t> audio_;
+    std::vector<uint8_t> datosJuego_;
     std::string error_, carpeta_;
 };
 

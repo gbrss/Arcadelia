@@ -1,6 +1,12 @@
-## Arcadelia 0.2.9: ventana centrada
+## Arcadelia 0.3.0: más consolas y tus propios juegos
 
-Al salir de pantalla completa, la ventana queda de tamaño mediano y al centro de la pantalla.
+Ahora también juegas Game Boy, Game Boy Color, Game Boy Advance y PC Engine, y puedes agregar tus propios juegos.
+
+- **Tus juegos:** toca «Agregar juegos» en el inicio. Sirven sueltos o en .zip.
+- **Controles:** aparecen L y R en las consolas que los tienen, en la pantalla, en el teléfono usado como control, en el joystick y en el teclado (Q y W).
+- **Imagen:** cada consola se ve con su proporción.
+
+Las consolas nuevas son recién llegadas: si un juego no se ve o no suena bien, avísanos. Usa solo juegos que tengas derecho a usar.
 
 **Instalar**
 

@@ -28,7 +28,7 @@ fun Aplicacion(c: Consola, p: Plataforma) {
             control != null -> PantallaControl(c, control)
             juego == null -> Inicio(c, p)
             else -> Partida(
-                juego, c.ajustes.graficos.aspecto.valor, c.sinTactil, c.menu, c.opciones(), c.elegida,
+                juego, c.ajustes.graficos.aspecto.de(juego.sistema), c.sinTactil, c.menu, c.opciones(), c.elegida,
                 pie = c.sala?.let { s -> "Sala ${s.codigo}" + (c.direcciones.firstOrNull()?.let { " · $it:${s.puerto}" } ?: "") },
                 abrirMenu = c::abrirMenu,
                 tocar = { c.conMando = false },

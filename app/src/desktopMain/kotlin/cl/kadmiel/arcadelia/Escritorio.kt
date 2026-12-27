@@ -50,6 +50,10 @@ import java.awt.datatransfer.StringSelection
 import java.awt.event.WindowEvent
 import java.awt.event.WindowFocusListener
 import java.io.File
+import androidx.compose.ui.graphics.ImageBitmap
+import java.io.InputStream
+import java.awt.Frame
+import java.awt.FileDialog
 import java.net.InetAddress
 import java.util.Properties
 import javax.swing.SwingUtilities
@@ -64,15 +68,17 @@ object MotorNativo : Motor {
 
     init { System.load(File(carpeta, "libarcadelia.$extension").path) }
 
-    private external fun abrir(nucleo: String, juego: String, carpeta: String): Boolean
-    override fun abrir(juego: String, carpeta: String) = abrir(File(this.carpeta, "libfceumm.$extension").path, juego, carpeta)
+    private external fun abrir(nucleo: String, juego: String, carpeta: String, recorte: Int): Boolean
+    override fun abrir(juego: String, carpeta: String, sistema: Sistema) =
+        abrir(File(this.carpeta, "lib${sistema.nucleo}.$extension").path, juego, carpeta, sistema.recorte)
     external override fun cerrar()
     external override fun botones(puerto: Int, mascara: Int)
     external override fun pausar(pausa: Boolean)
     external override fun reiniciar()
     external override fun guardar(archivo: String): Boolean
     external override fun cargar(archivo: String): Boolean
-    external fun imagen(destino: ByteArray, factor: Int): Boolean
+    external fun cuadro(factor: Int): Int
+    external fun copiar(destino: ByteArray): Boolean
 }
 
 /** Las partidas y preferencias, fuera de la carpeta del programa. */
@@ -100,6 +106,17 @@ class Computador : Plataforma {
         destino.parentFile.mkdirs()
         javaClass.getResourceAsStream("/juegos/$id.nes")!!.use { e -> destino.outputStream().use { e.copyTo(it) } }
         return destino.path
+    }
+
+    override val carpetaJuegos get() = File(base, "mis-juegos").apply { mkdirs() }
+
+    override fun elegirJuegos(recibir: (List<Pair<String, () -> InputStream>>) -> Unit): Boolean {
+        val ventana = FileDialog(null as Frame?, "Agregar juegos", FileDialog.LOAD)
+        ventana.isMultipleMode = true
+        ventana.isVisible = true  // espera a que se cierre
+        val elegidos = ventana.files.map { f -> f.name to { f.inputStream() as InputStream } }
+        if (elegidos.isNotEmpty()) recibir(elegidos)
+        return true
     }
 
     override fun preferencia(clave: String): String? = preferencias.getProperty(clave)
@@ -176,20 +193,40 @@ class Computador : Plataforma {
     override fun Imagen(modifier: Modifier, graficos: Graficos) {
         var cuadro by remember { mutableIntStateOf(0) }
         val factor = graficos.calidad.factor
-        val pixeles = remember(factor) { ByteArray(256 * factor * 240 * factor * 4) }
-        val mapa = remember(factor) {
-            Bitmap().apply { allocPixels(ImageInfo(256 * factor, 240 * factor, ColorType.RGBA_8888, ColorAlphaType.OPAQUE)) }
-        }
-        val imagen = remember(mapa) { mapa.asComposeImageBitmap() }
+        val lienzo = remember(factor) { Lienzo() }
         LaunchedEffect(factor) {
-            while (true) withFrameNanos {
-                if (MotorNativo.imagen(pixeles, factor)) { mapa.installPixels(pixeles); cuadro++ }
-            }
+            while (true) withFrameNanos { if (lienzo.poner(MotorNativo.cuadro(factor))) cuadro++ }
         }
         Canvas(modifier) {
             cuadro
-            dibujarCuadro(imagen, graficos, IntOffset(0, 8 * factor), IntSize(256 * factor, 224 * factor))
+            val imagen = lienzo.imagen ?: return@Canvas
+            dibujarCuadro(
+                imagen, graficos, IntOffset.Zero, IntSize(imagen.width, imagen.height),
+                lineas = imagen.height / factor, columnas = imagen.width / factor,
+            )
         }
+    }
+}
+
+/** La imagen del juego, del tamaño que entregue cada consola. */
+private class Lienzo {
+    private var pixeles = ByteArray(0)
+    private var mapa: Bitmap? = null
+    var imagen: ImageBitmap? = null
+        private set
+
+    fun poner(medida: Int): Boolean {
+        if (medida == 0) return false
+        val ancho = medida ushr 16
+        val alto = medida and 0xffff
+        if (mapa?.width != ancho || mapa?.height != alto) {
+            pixeles = ByteArray(ancho * alto * 4)
+            mapa = Bitmap().apply { allocPixels(ImageInfo(ancho, alto, ColorType.RGBA_8888, ColorAlphaType.OPAQUE)) }
+            imagen = mapa!!.asComposeImageBitmap()
+        }
+        if (!MotorNativo.copiar(pixeles)) return false
+        mapa!!.installPixels(pixeles)
+        return true
     }
 }
 
@@ -206,6 +243,10 @@ private fun boton(k: Key) = when (k) {
     Key.DirectionRight -> Boton.DERECHA
     Key.X -> Boton.A
     Key.Z -> Boton.B
+    Key.S -> Boton.X
+    Key.A -> Boton.Y
+    Key.Q -> Boton.L
+    Key.W -> Boton.R
     Key.Enter -> Boton.START
     Key.ShiftLeft, Key.ShiftRight -> Boton.SELECT
     else -> 0

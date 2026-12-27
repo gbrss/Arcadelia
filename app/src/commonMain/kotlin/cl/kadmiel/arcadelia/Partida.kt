@@ -64,7 +64,7 @@ fun Partida(
         // En vertical el juego va arriba; en horizontal, al centro y con los botones encima.
         val margenArriba = if (vertical) with(densidad) { 56.dp.toPx() } else 0f
         // En vertical no hay nada que llenar: ahí abajo van los botones.
-        val forma = aspecto ?: if (vertical) Aspecto.CONSOLA.valor!! else ancho / alto
+        val forma = aspecto ?: if (vertical) juego.sistema.aspecto else ancho / alto
         val anchoImagen = if (vertical) ancho else minOf(ancho, alto * forma)
         val altoImagen = if (vertical) minOf(ancho / forma, alto * .58f) else anchoImagen / forma
         val medidaX = with(densidad) { minOf(anchoImagen, altoImagen * forma).toDp() }
@@ -82,7 +82,7 @@ fun Partida(
         ) { imagen(Modifier.size(medidaX, medidaY)) }
 
         if (!conMandoFisico) {
-            MandoTactil(margenArriba + altoImagen, alCambiar)
+            MandoTactil(margenArriba + altoImagen, alCambiar, extras = juego.sistema.extras)
         } else {
             // Un toque en la pantalla devuelve los botones táctiles.
             Box(Modifier.fillMaxSize().clickable(interactionSource = null, indication = null, onClick = tocar))

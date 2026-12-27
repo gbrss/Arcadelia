@@ -184,6 +184,7 @@ def recorrido():
     menu_de_opciones()
     sala_con_control()
     como_control()
+    juegos_propios()
     actualizacion()
 
 
@@ -292,6 +293,35 @@ def como_control():
     comprobar(256 in falsa.botones, "el botón A llega a la sala")
     comprobar(falsa.botones[-1:] == [0], "al soltar llega el cero")
     viva("como control")
+
+
+def juegos_propios():
+    """Juegos de otras consolas copiados a la carpeta de la app: aparecen en el inicio y se abren."""
+    destino = f"/sdcard/Android/data/{APP}/files/juegos"
+    adb("shell", "am", "force-stop", APP)
+    adb("shell", "mkdir", "-p", destino)
+    for origen, nombre, titulo in (("dmg-acid2.gb", "cara.gb", "cara"), ("hello.gba", "hola.gba", "hola")):
+        adb("shell", "rm", "-f", f"{destino}/*")
+        adb("push", f"motor/pruebas/roms/{origen}", f"{destino}/{nombre}")
+        adb("shell", "am", "force-stop", APP)
+        abrir_app()
+        p = buscar(titulo, 2)
+        for _ in range(8):
+            if p:
+                break
+            adb("shell", "input", "swipe", "360", "1200", "360", "500", "300")
+            p = buscar(titulo, 1)
+        comprobar(p is not None, f"el juego copiado aparece ({nombre})")
+        foto(f"15b-mis-juegos-{titulo}")
+        if p and pulsar("Jugar", deslizar=True):
+            time.sleep(4)
+            im = foto(f"15c-juego-{titulo}")
+            comprobar(len(set(im.crop((0, 110, 720, 600)).getdata())) > 1, f"se ve el juego de {nombre.split('.')[1].upper()}")
+            viva(nombre)
+            tocar(51, 51)
+            time.sleep(1.5)
+            pulsar("Salir al inicio")
+    adb("shell", "rm", "-f", f"{destino}/*")
 
 
 def textos():

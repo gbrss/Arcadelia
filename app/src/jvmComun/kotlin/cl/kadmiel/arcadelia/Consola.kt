@@ -56,7 +56,15 @@ class Consola(private val p: Plataforma) {
     private var tactil = 0
     private var teclado = 0
     private val enJuego get() = control != null || (juego != null && !menu)
-    private val mandos = MandosLocales({ enJuego }, ocupado = { n -> jugadores.any { it.numero == n + 1 } })
+    private val mandos = MandosLocales(
+        { enJuego }, ocupado = { n -> jugadores.any { it.numero == n + 1 } }, extras = { juego?.sistema?.extras ?: 0 },
+    )
+    /** Los juegos que agregó la persona. */
+    var propios by mutableStateOf(listarPropios())
+        private set
+    /** El juego que se pidió quitar: hace falta pedirlo dos veces. */
+    var porQuitar by mutableStateOf<String?>(null)
+        private set
     /** El nombre del joystick que tiene cada puesto de jugador, o null. */
     var joysticks by mutableStateOf<List<String?>>(listOf(null, null))
         private set
@@ -78,15 +86,54 @@ class Consola(private val p: Plataforma) {
     private fun manual(j: Juego) = File(p.carpeta, "${j.id}.estado")
     fun hayPartida(j: Juego) = cambios >= 0 && automatica(j).exists()
 
+    // ---- Juegos propios ----
+
+    private fun listarPropios() = Biblioteca.listar(p.carpetaJuegos).map(Biblioteca::juego)
+
+    /** Por si se copiaron archivos a la carpeta mientras la app estaba abierta. */
+    fun revisarPropios() { propios = listarPropios() }
+
+    fun agregarJuegos() {
+        val hay = p.elegirJuegos { elegidos ->
+            var puestos = 0
+            var fallo: String? = null
+            for ((nombre, abrir) in elegidos) {
+                try { puestos += abrir().use { Biblioteca.agregar(p.carpetaJuegos, nombre, it) }.size }
+                catch (e: Exception) { fallo = e.message }
+            }
+            revisarPropios()
+            aviso = when {
+                puestos == 1 -> "Juego agregado"
+                puestos > 1 -> "$puestos juegos agregados"
+                else -> fallo ?: "Ese archivo no es un juego de las consolas disponibles"
+            }
+        }
+        if (!hay) aviso = "Este equipo no tiene selector de archivos. Copia los juegos a la carpeta que se indica"
+    }
+
+    fun quitar(j: Juego) {
+        val archivo = j.archivo ?: return
+        if (porQuitar != j.id) { porQuitar = j.id; return }
+        porQuitar = null
+        File(archivo).delete()
+        automatica(j).delete()
+        manual(j).delete()
+        revisarPropios()
+        foco = foco.coerceIn(0, elementos().lastIndex)
+        aviso = "${j.nombre} se quitó"
+    }
+
     // ---- Juego ----
 
     fun jugar(j: Juego, continuar: Boolean) {
-        if (!p.motor.abrir(p.archivoDelJuego(j.id), p.carpeta.path)) {
+        porQuitar = null
+        if (!p.motor.abrir(j.archivo ?: p.archivoDelJuego(j.id), p.carpeta.path, j.sistema)) {
             aviso = "No se pudo abrir el juego"
             return
         }
         if (continuar) p.motor.cargar(automatica(j).path)
         juego = j
+        sala?.extras = j.sistema.extras
         menu = false
         tactil = 0
         p.inmersivo(true)
@@ -98,6 +145,7 @@ class Consola(private val p: Plataforma) {
         p.motor.guardar(automatica(j).path)
         p.motor.cerrar()
         juego = null
+        sala?.extras = 0
         menu = false
         cambios++
         p.inmersivo(false)
@@ -173,10 +221,12 @@ class Consola(private val p: Plataforma) {
     fun elementos(): List<Pair<String, () -> Unit>> = buildList {
         add("opciones" to { ajustes.abrir() })
         if (novedad.nueva != null) add("actualizar" to { novedad.seguir() })
-        JUEGOS.forEach { j ->
+        (JUEGOS + propios).forEach { j ->
             if (hayPartida(j)) add("continuar:${j.id}" to { jugar(j, true) })
             add("jugar:${j.id}" to { jugar(j, false) })
+            if (j.propio) add("quitar:${j.id}" to { quitar(j) })
         }
+        add("agregar" to { agregarJuegos() })
         // Con jugadores dentro, desde un control no se puede cerrar la sala por accidente.
         if (jugadores.isEmpty()) {
             if (!p.esPantalla) add("sala" to { alternarSala() })
@@ -312,7 +362,7 @@ class Consola(private val p: Plataforma) {
         val vistas = claves.map { k ->
             when {
                 ':' !in k -> k
-                juegosEnFila -> "juegos"
+                juegosEnFila && JUEGOS.any { it.id == k.substringAfter(':') } -> "juegos"
                 else -> k.substringAfter(':')  // «Continuar» y «Desde cero» están juntos
             }
         }
@@ -333,6 +383,7 @@ class Consola(private val p: Plataforma) {
         if (!nueva.abrir()) { aviso = "No se pudo abrir la sala en esta red"; return }
         p.redVisible(true)
         nueva.reservados = mandos.reservados()
+        nueva.extras = juego?.sistema?.extras ?: 0
         sala = nueva
         actualizarDirecciones()
     }

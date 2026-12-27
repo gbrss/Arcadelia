@@ -1,0 +1,3 @@
+ROMs solo para las pruebas automáticas (no van en la app).
+dmg-acid2.gb y cgb-acid2.gbc: Matt Currie, licencia MIT (LICENSE.dmg-acid2).
+hello.gba y stripes.gba: gba-tests de Julian Smolka, licencia MIT (LICENSE).
