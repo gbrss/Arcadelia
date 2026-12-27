@@ -101,6 +101,7 @@ try:
     comprobar(distinta(con_propio, propio), "abre el juego propio de Game Boy Advance")
     c.cerrar()
     comprobar(app.poll() is None, "la app sigue abierta con otra consola")
+    os.remove(f"{mios}/Hola mundo (prueba).gba")  # las pruebas que siguen parten sin juegos propios
 except Exception:
     print(traceback.format_exc())
     fallos.append("la prueba se interrumpió")
