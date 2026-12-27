@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,6 +31,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import cl.kadmiel.arcadelia.recursos.Res
+import org.jetbrains.compose.resources.ExperimentalResourceApi
 
 /** Los juegos que agregó la persona, y el botón para agregar más. */
 @Composable
@@ -45,6 +48,52 @@ fun MisJuegos(c: Consola, p: Plataforma, elegido: String?) {
         BotonArcade("Agregar juegos", Modifier.fillMaxWidth(), principal = c.propios.isEmpty(), elegido = elegido == "agregar", alPulsar = c::agregarJuegos)
         Texto("También puedes copiarlos a: ${p.carpetaJuegos.path}", 11.sp, Crema.copy(alpha = .45f))
     }
+    NeoGeo(c, elegido)
+}
+
+/** Neo Geo necesita dos cosas que no vienen con la app: su complemento y la BIOS de la consola. */
+@Composable
+private fun NeoGeo(c: Consola, elegido: String?) {
+    val x = c.complemento
+    Tarjeta {
+        Texto("Neo Geo", 18.sp, titulo = true)
+        Texto(
+            "Se juega con un complemento, FinalBurn Neo, que no es software libre: su licencia prohíbe venderlo o ganar " +
+                "dinero con él. Por eso no viene dentro de Arcadelia.",
+            14.sp, Crema.copy(alpha = .75f),
+        )
+        x.fallo?.let { Texto(it, 14.sp, Ambar) }
+        when {
+            x.instalado -> Texto("✓ Complemento instalado", 14.sp, Cian)
+            x.bajando -> Texto(
+                "Descargando ${(x.avance * 100).toInt()} %" + if (x.bytes > 0) " de ${(x.bytes + 500_000) / 1_000_000} MB" else "",
+                14.sp, Cian,
+            )
+            x.disponible -> BotonArcade("Descargar complemento", aLaVista(elegido == "complemento").fillMaxWidth(), principal = true, elegido = elegido == "complemento", alPulsar = x::descargar)
+            else -> Texto("El complemento se descarga desde las versiones publicadas de Arcadelia.", 13.sp, Crema.copy(alpha = .6f))
+        }
+        BotonArcade(
+            if (x.verLicencia) "Ocultar licencia" else "Ver licencia",
+            aLaVista(elegido == "licencia").fillMaxWidth(), elegido = elegido == "licencia",
+        ) { x.verLicencia = !x.verLicencia }
+        if (x.verLicencia) Licencia()
+        if (c.hayBios) Texto("✓ BIOS agregada", 14.sp, Cian)
+        else {
+            Texto(
+                "Además hace falta la BIOS de la consola (neogeo.zip). Es de SNK y Arcadelia no la trae: usa la de tu propia consola.",
+                14.sp, Crema.copy(alpha = .75f),
+            )
+            BotonArcade("Agregar BIOS", aLaVista(elegido == "bios").fillMaxWidth(), elegido = elegido == "bios", alPulsar = c::agregarJuegos)
+        }
+        Texto("Los juegos van en .zip, sin descomprimir y con su nombre original. Agrégalos con «Agregar juegos».", 12.sp, Crema.copy(alpha = .55f))
+    }
+}
+
+@OptIn(ExperimentalResourceApi::class)
+@Composable
+private fun Licencia() {
+    val texto by produceState("") { value = Res.readBytes("files/FBNeo-licencia.txt").decodeToString() }
+    Texto(texto, 11.sp, Crema.copy(alpha = .6f))
 }
 
 /** El color de cada consola, para su carátula. */
@@ -59,6 +108,7 @@ private fun colores(s: Sistema) = when (s) {
     Sistema.LYNX -> Color(0xFFE8B931) to Color(0xFF4D3A05)
     Sistema.NGP -> Color(0xFF2EC4B6) to Color(0xFF0B3D46)
     Sistema.WS -> Color(0xFF8FA3C8) to Color(0xFF27324F)
+    Sistema.NEOGEO -> Color(0xFFFFC83D) to Color(0xFF7A1F1F)
 }
 
 @OptIn(ExperimentalFoundationApi::class)

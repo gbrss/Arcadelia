@@ -19,6 +19,9 @@ struct Imagen {
 
 class Nucleo {
 public:
+    /** Si ese archivo es un núcleo que este equipo puede cargar. */
+    static bool sirve(const std::string& rutaNucleo);
+
     Nucleo() = default;
     ~Nucleo() { cerrar(); }
     Nucleo(const Nucleo&) = delete;

@@ -7,8 +7,9 @@ object MotorNativo : Motor {
     init { System.loadLibrary("arcadelia") }
 
     private external fun abrir(nucleo: String, juego: String, carpeta: String, recorte: Int): Boolean
-    override fun abrir(juego: String, carpeta: String, sistema: Sistema) =
-        abrir("lib${sistema.nucleo}.so", juego, carpeta, sistema.recorte)
+    override fun abrir(juego: String, carpeta: String, sistema: Sistema, complemento: String?) =
+        abrir(complemento ?: "lib${sistema.nucleo}.so", juego, carpeta, sistema.recorte)
+    external override fun sirve(nucleo: String): Boolean
     external override fun cerrar()
     external override fun botones(puerto: Int, mascara: Int)
     external override fun pausar(pausa: Boolean)

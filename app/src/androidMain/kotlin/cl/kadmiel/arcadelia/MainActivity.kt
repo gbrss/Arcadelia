@@ -177,6 +177,9 @@ class MainActivity : ComponentActivity(), Plataforma {
         packageManager.getApplicationInfo(packageName, PackageManager.GET_META_DATA).metaData?.getString("fuente").orEmpty()
     }
     override val sistema get() = "Android"
+    override val carpetaComplementos by lazy { File(filesDir, "complementos").apply { mkdirs() } }
+    override val claveComplemento get() =
+        "Android-" + (if (android.os.Process.is64Bit()) Build.SUPPORTED_64_BIT_ABIS else Build.SUPPORTED_32_BIT_ABIS).first()
     override val nivel get() = Build.VERSION.SDK_INT
     override val ayudaInstalar get() =
         if (nivel >= 26) "Descarga lista. Confirma la instalación cuando Android lo pida; la primera vez hay que permitir instalar desde Arcadelia."

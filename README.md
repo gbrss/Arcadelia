@@ -64,7 +64,7 @@ Es la misma app en todas partes. En un TV o PC se abre como pantalla. En un tel�
 | 🔄 **Se actualiza sola** | Avisa en el inicio, descarga, comprueba el archivo y se instala. Tus partidas se conservan |
 | 🔒 **Sin cuenta en casa** | La cuenta de Google solo se pide para la comunidad y las salas en línea |
 
-Ya funcionan NES, Game Boy, Game Boy Color, Game Boy Advance, PC Engine, Atari 2600, 7800 y Lynx, Neo Geo Pocket y WonderSwan. Vienen en camino Super Nintendo, Mega Drive, Master System, Game Gear, PlayStation, Nintendo 64 y GameCube.
+Ya funcionan NES, Game Boy, Game Boy Color, Game Boy Advance, PC Engine, Atari 2600, 7800 y Lynx, Neo Geo Pocket, WonderSwan y [Neo Geo](#-neo-geo). Vienen en camino Super Nintendo, Mega Drive, Master System, Game Gear, PlayStation, Nintendo 64 y GameCube.
 
 ## 🚀 Cómo se usa
 
@@ -94,6 +94,20 @@ Ya funcionan NES, Game Boy, Game Boy Color, Game Boy Advance, PC Engine, Atari 2
 1. Cuando hay una versión nueva, aparece en el inicio. Elige **Actualizar**.
 2. En Android, confirma la instalación. La primera vez hay que permitir instalar desde Arcadelia.
 3. En Windows y Linux, elige **Reiniciar y actualizar**. Si la versión nueva no abre en tu equipo, sigues con la que tenías.
+
+## 🕹️ Neo Geo
+
+Neo Geo funciona con dos cosas que no vienen dentro de Arcadelia:
+
+1. **El complemento [FinalBurn Neo](https://github.com/libretro/FBNeo).** Se descarga desde la app, en «Mis juegos». No es software libre: su [licencia](app/src/commonMain/composeResources/files/FBNeo-licencia.txt) permite usarlo y compartirlo sin costo, pero prohíbe venderlo o ganar dinero con él.
+2. **La BIOS de la consola, `neogeo.zip`.** Es de SNK y tiene derechos de autor: Arcadelia no la incluye, no la descarga ni enlaza copias. Se agrega con «Agregar BIOS».
+
+**Cómo conseguirla de forma legítima**
+
+- **Desde tu propia consola o placa (MVS o AES):** se leen sus chips de BIOS con un programador de memorias y se juntan en un `neogeo.zip`, con los nombres que usa FinalBurn Neo.
+- **Desde una edición oficial para PC:** algunas ediciones de clásicos de Neo Geo publicadas por SNK y vendidas sin DRM han traído los juegos en .zip junto con `neogeo.zip`. No todas lo hacen ni en todas sus versiones, así que confírmalo antes de comprar.
+
+Los juegos van en .zip, sin descomprimir y con su nombre original, porque así se reconocen. Si FinalBurn Neo muestra una pantalla de archivos faltantes, el .zip o la BIOS son de otra versión del conjunto de ROM.
 
 ## 🌐 En línea
 
@@ -157,4 +171,4 @@ Los juegos incluidos se compilan desde su código fuente con `herramientas/juego
 
 Los certificados raíz vienen de [certifi](https://github.com/certifi/python-certifi) (MPL-2.0).
 
-Incluye los núcleos [FCEUmm](https://github.com/libretro/libretro-fceumm) (GPL-2.0 o posterior), [Gambatte](https://github.com/libretro/gambatte-libretro) (GPL-2.0), [mGBA](https://github.com/libretro/mgba) (MPL-2.0) [Beetle PCE Fast](https://github.com/libretro/beetle-pce-fast-libretro), [Stella 2014](https://github.com/libretro/stella2014-libretro), [ProSystem](https://github.com/libretro/prosystem-libretro), [Beetle NeoPop](https://github.com/libretro/beetle-ngp-libretro) y [Beetle Cygne](https://github.com/libretro/beetle-wswan-libretro) (GPL-2.0) y [Handy](https://github.com/libretro/libretro-handy) (zlib); [miniaudio](https://miniaud.io), [SDL](https://libsdl.org) (zlib) y los juegos [Thwaite](https://github.com/pinobatch/thwaite-nes) y [Concentration Room](https://github.com/pinobatch/croom-nes) de Damian Yerrick (GPL-3.0).
+Incluye los núcleos [FCEUmm](https://github.com/libretro/libretro-fceumm) (GPL-2.0 o posterior), [Gambatte](https://github.com/libretro/gambatte-libretro) (GPL-2.0), [mGBA](https://github.com/libretro/mgba) (MPL-2.0) [Beetle PCE Fast](https://github.com/libretro/beetle-pce-fast-libretro), [Stella 2014](https://github.com/libretro/stella2014-libretro), [ProSystem](https://github.com/libretro/prosystem-libretro), [Beetle NeoPop](https://github.com/libretro/beetle-ngp-libretro) y [Beetle Cygne](https://github.com/libretro/beetle-wswan-libretro) (GPL-2.0) y [Handy](https://github.com/libretro/libretro-handy) (zlib); como complemento aparte, [FinalBurn Neo](https://github.com/libretro/FBNeo/tree/463c546b4d200d5c6b56139b1dd04a1cfea9ed4e) (licencia no comercial), compilado sin cambios con `herramientas/complementos.sh`; [miniaudio](https://miniaud.io), [SDL](https://libsdl.org) (zlib) y los juegos [Thwaite](https://github.com/pinobatch/thwaite-nes) y [Concentration Room](https://github.com/pinobatch/croom-nes) de Damian Yerrick (GPL-3.0).

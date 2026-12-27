@@ -39,4 +39,36 @@ class BibliotecaTest {
         assertEquals(listOf("uno.gbc", "dos.pce"), puestos.map { it.name })
         assertTrue(puestos.all { it.parentFile == c })
     }
+
+    private fun zip(vararg nombres: String): java.io.InputStream {
+        val bytes = ByteArrayOutputStream()
+        ZipOutputStream(bytes).use { z -> nombres.forEach { z.putNextEntry(ZipEntry(it)); z.write(1); z.closeEntry() } }
+        return bytes.toByteArray().inputStream()
+    }
+
+    @Test
+    fun neoGeoQuedaEnteroConSuNombre() {
+        val c = carpeta()
+        val juego = Biblioteca.agregar(c, "KOF98 (1).zip", zip("242-p1.p1", "242-c1.c1", "242-m1.m1", "242-v1.v1", "242-s1.s1"))
+        assertEquals("kof98.zip", juego.single().name)
+        assertEquals(Sistema.NEOGEO, Biblioteca.juego(juego.single()).sistema)
+        assertEquals(listOf("kof98.zip"), Biblioteca.listar(c).map { it.name })
+    }
+
+    @Test
+    fun laBiosSeGuardaYNoApareceComoJuego() {
+        val c = carpeta()
+        assertEquals(null, Biblioteca.bios(c))
+        Biblioteca.agregar(c, "neogeo (2).zip", zip("000-lo.lo", "sfix.sfix", "sm1.sm1", "sp-s2.sp1"))
+        assertEquals("neogeo.zip", Biblioteca.bios(c)?.name)
+        assertTrue(Biblioteca.listar(c).isEmpty())
+    }
+
+    @Test
+    fun unZipCualquieraNoSeGuarda() {
+        val c = carpeta()
+        assertTrue(Biblioteca.agregar(c, "fotos.zip", zip("playa.jpg", "leeme.txt")).isEmpty())
+        assertTrue(Biblioteca.agregar(c, "roto.zip", "esto no es un zip".byteInputStream()).isEmpty())
+        assertEquals(emptyList(), c.list()!!.toList())
+    }
 }

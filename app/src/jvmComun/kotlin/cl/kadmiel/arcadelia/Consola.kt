@@ -51,6 +51,10 @@ class Consola(private val p: Plataforma) {
         private set
 
     /** Las versiones nuevas de la app. */
+    val complemento = Complemento(p, avisar = { aviso = it })
+    /** Si ya está la BIOS de Neo Geo. */
+    var hayBios by mutableStateOf(Biblioteca.bios(p.carpetaJuegos) != null)
+        private set
     val novedad = Novedad(p, alAparecer = { foco++ }, avisar = { aviso = it }, mostrar = { ajustes.verVersion() }, libre = { juego == null && control == null })
 
     private var tactil = 0
@@ -91,20 +95,26 @@ class Consola(private val p: Plataforma) {
     private fun listarPropios() = Biblioteca.listar(p.carpetaJuegos).map(Biblioteca::juego)
 
     /** Por si se copiaron archivos a la carpeta mientras la app estaba abierta. */
-    fun revisarPropios() { propios = listarPropios() }
+    fun revisarPropios() {
+        propios = listarPropios()
+        hayBios = Biblioteca.bios(p.carpetaJuegos) != null
+    }
 
     fun agregarJuegos() {
         val hay = p.elegirJuegos { elegidos ->
-            var puestos = 0
+            val puestos = mutableListOf<File>()
             var fallo: String? = null
             for ((nombre, abrir) in elegidos) {
-                try { puestos += abrir().use { Biblioteca.agregar(p.carpetaJuegos, nombre, it) }.size }
+                try { puestos += abrir().use { Biblioteca.agregar(p.carpetaJuegos, nombre, it) } }
                 catch (e: Exception) { fallo = e.message }
             }
             revisarPropios()
+            val bios = puestos.count { it.name == Sistema.NEOGEO.bios }
+            val juegos = puestos.size - bios
             aviso = when {
-                puestos == 1 -> "Juego agregado"
-                puestos > 1 -> "$puestos juegos agregados"
+                bios > 0 && juegos == 0 -> "BIOS de Neo Geo agregada"
+                juegos == 1 -> "Juego agregado"
+                juegos > 1 -> "$juegos juegos agregados"
                 else -> fallo ?: "Ese archivo no es un juego de las consolas disponibles"
             }
         }
@@ -127,7 +137,16 @@ class Consola(private val p: Plataforma) {
 
     fun jugar(j: Juego, continuar: Boolean) {
         porQuitar = null
-        if (!p.motor.abrir(j.archivo ?: p.archivoDelJuego(j.id), p.carpeta.path, j.sistema)) {
+        if (j.sistema.complemento && !complemento.instalado) {
+            aviso = "Falta el complemento de ${j.sistema.nombre}: descárgalo más abajo, en «Mis juegos»"
+            return
+        }
+        if (j.sistema.bios != null && Biblioteca.bios(p.carpetaJuegos) == null) {
+            aviso = "Falta la BIOS de ${j.sistema.nombre}: agrégala con «Agregar BIOS»"
+            return
+        }
+        val nucleo = if (j.sistema.complemento) complemento.archivo.path else null
+        if (!p.motor.abrir(j.archivo ?: p.archivoDelJuego(j.id), p.carpeta.path, j.sistema, nucleo)) {
             aviso = "No se pudo abrir el juego"
             return
         }
@@ -227,6 +246,9 @@ class Consola(private val p: Plataforma) {
             if (j.propio) add("quitar:${j.id}" to { quitar(j) })
         }
         add("agregar" to { agregarJuegos() })
+        if (!complemento.instalado && complemento.disponible) add("complemento" to { complemento.descargar() })
+        add("licencia" to { complemento.verLicencia = !complemento.verLicencia })
+        if (!hayBios) add("bios" to { agregarJuegos() })
         // Con jugadores dentro, desde un control no se puede cerrar la sala por accidente.
         if (jugadores.isEmpty()) {
             if (!p.esPantalla) add("sala" to { alternarSala() })

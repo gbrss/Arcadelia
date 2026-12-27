@@ -35,6 +35,7 @@ JNI(jboolean, abrir)(JNIEnv* env, jobject, jstring nucleo, jstring juego, jstrin
     sinVer = recorte > 0 ? recorte : 0;
     return sesion.abrir(texto(env, nucleo), texto(env, juego), texto(env, carpeta));
 }
+JNI(jboolean, sirve)(JNIEnv* env, jobject, jstring nucleo) { return Nucleo::sirve(texto(env, nucleo)); }
 JNI(void, cerrar)(JNIEnv*, jobject) { sesion.cerrar(); }
 JNI(void, botones)(JNIEnv*, jobject, jint puerto, jint mascara) { sesion.botones(puerto, static_cast<uint16_t>(mascara)); }
 JNI(void, pausar)(JNIEnv*, jobject, jboolean pausa) { sesion.pausar(pausa); }

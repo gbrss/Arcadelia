@@ -38,6 +38,10 @@ enum class Sistema(
     /** Botones que tiene además de la cruz, A, B, Select y Start. */
     val extras: Int = 0,
     val recorte: Int = 0,
+    /** Su núcleo no viene dentro de la app: la persona lo descarga si acepta su licencia. */
+    val complemento: Boolean = false,
+    /** El archivo de BIOS que hace falta, que pone la persona. */
+    val bios: String? = null,
 ) {
     NES("NES", "fceumm", listOf("nes"), 1.22f, 256, 224, recorte = 8),
     GB("Game Boy", "gambatte", listOf("gb"), 160f / 144, 160, 144),
@@ -49,6 +53,7 @@ enum class Sistema(
     LYNX("Atari Lynx", "handy", listOf("lnx"), 160f / 102, 160, 102, extras = Boton.DE_ARRIBA),
     NGP("Neo Geo Pocket", "neopop", listOf("ngp", "ngc"), 160f / 152, 160, 152),
     WS("WonderSwan", "cygne", listOf("ws", "wsc"), 224f / 144, 224, 144, extras = Boton.DE_ARRIBA),
+    NEOGEO("Neo Geo", "fbneo", listOf("zip"), 4f / 3, 320, 224, extras = Boton.DIAMANTE, complemento = true, bios = "neogeo.zip"),
     ;
     companion object {
         fun de(archivo: String): Sistema? {

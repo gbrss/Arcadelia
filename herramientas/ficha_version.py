@@ -30,6 +30,19 @@ def escribir(version, novedades, carpeta):
     return lineas
 
 
+def escribir_complementos(version, carpeta):
+    """complementos.properties: lo que la app puede descargar aparte, con su tamaño y huella."""
+    lineas = [f"version={version}"]
+    for nombre in sorted(os.listdir(carpeta)):
+        m = re.fullmatch(r"fbneo-(.+)\.(so|dll)", nombre)
+        if m:
+            datos = open(os.path.join(carpeta, nombre), "rb").read()
+            lineas.append(f"NeoGeo-{m.group(1)}={nombre} {len(datos)} {hashlib.sha256(datos).hexdigest()}")
+    with open(os.path.join(carpeta, "complementos.properties"), "w", encoding="utf8", newline="\n") as f:
+        f.write("\n".join(lineas) + "\n")
+    return lineas
+
+
 def version_actual():
     return re.search(r"^arcadelia\.version=(\S+)", open("gradle.properties", encoding="utf8").read(), re.M).group(1)
 
@@ -39,3 +52,7 @@ if __name__ == "__main__":
     print("\n".join(lineas))
     if len(lineas) != 8:
         raise SystemExit("Falta algún paquete")
+    complementos = escribir_complementos(*sys.argv[1::2])  # la versión y la carpeta
+    print("\n".join(complementos))
+    if len(complementos) != 6:
+        raise SystemExit("Falta algún complemento")

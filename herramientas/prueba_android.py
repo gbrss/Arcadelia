@@ -2,7 +2,7 @@
 import io, os, re, shutil, subprocess, sys, tempfile, time, traceback
 from PIL import Image, ImageChops
 from control import Control, SalaFalsa
-from ficha_version import escribir, version_actual
+from ficha_version import escribir, escribir_complementos, version_actual
 from publicaciones import Publicaciones
 
 APP = "cl.kadmiel.arcadelia.prueba"
@@ -58,7 +58,7 @@ def tocar(x, y, ms=120):
 
 def pulsar(texto, deslizar=False):
     p = buscar(texto, 3 if deslizar else 8)
-    for _ in range(6 if deslizar and not p else 0):
+    for _ in range(10 if deslizar and not p else 0):
         adb("shell", "input", "swipe", "360", "1200", "360", "700", "300")
         p = buscar(texto, 2)
         if p:
@@ -251,7 +251,7 @@ def sala_con_control():
     """La app abre una sala y un control entra desde fuera."""
     if not pulsar("Crear sala", deslizar=True):
         return
-    for _ in range(6):
+    for _ in range(10):
         adb("shell", "input", "swipe", "360", "500", "360", "1400", "150")
     time.sleep(2)
     codigo = leer_pantalla(r'text="Código (\d{4})"')
@@ -344,6 +344,8 @@ def actualizacion():
     carpeta = tempfile.mkdtemp()
     shutil.copy(apk, f"{carpeta}/Arcadelia-Android.apk")
     escribir(version, "docs/NOVEDADES.md", carpeta)
+    shutil.copy("complementos-listos/fbneo-Android-x86_64.so", carpeta)
+    escribir_complementos(version, carpeta)
     fuente = Publicaciones(carpeta, 8765)
 
     adb("uninstall", APP)
@@ -351,12 +353,18 @@ def actualizacion():
     abrir_app()
     comprobar(buscar(f"Nueva versión {version}", 15) is not None, "avisa que hay una versión nueva")
     foto("16-hay-version-nueva")
+    # El complemento de Neo Geo: se descarga, se comprueba y este Android lo carga.
+    pulsar("Descargar complemento", deslizar=True)
+    comprobar(leer_pantalla(r'text="[^"]*(Complemento instalado)"', 6) is not None, "descarga y carga el complemento de Neo Geo")
+    foto("16b-complemento")
+    for _ in range(10):
+        adb("shell", "input", "swipe", "360", "500", "360", "1400", "150")
     pulsar("Jugar aquí", deslizar=True)  # deja una partida guardada
     time.sleep(3)
     adb("shell", "input", "keyevent", "KEYCODE_BACK")
     time.sleep(1.5)
     pulsar("Salir al inicio")
-    for _ in range(4):
+    for _ in range(10):
         adb("shell", "input", "swipe", "360", "500", "360", "1400", "150")
     time.sleep(1)
     boton = next((p for t, p in textos().items() if t.startswith("actualizar (")), None)

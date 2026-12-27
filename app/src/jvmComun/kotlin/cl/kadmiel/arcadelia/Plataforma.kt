@@ -8,7 +8,10 @@ import javax.net.ssl.SSLSocketFactory
 
 /** El motor del juego (C++). Cada sistema carga su propia biblioteca. */
 interface Motor {
-    fun abrir(juego: String, carpeta: String, sistema: Sistema): Boolean
+    /** `complemento` es el núcleo descargado, para las consolas que no vienen dentro de la app. */
+    fun abrir(juego: String, carpeta: String, sistema: Sistema, complemento: String? = null): Boolean
+    /** Si ese núcleo descargado se puede cargar en este equipo. */
+    fun sirve(nucleo: String): Boolean
     fun cerrar()
     fun botones(puerto: Int, mascara: Int)
     fun pausar(pausa: Boolean)
@@ -30,6 +33,10 @@ interface Plataforma {
 
     /** Deja el juego en un archivo y devuelve su ruta. */
     fun archivoDelJuego(id: String): String
+    /** Donde quedan los complementos descargados. */
+    val carpetaComplementos: File get() = File(carpeta.parentFile, "complementos")
+    /** Cómo se llama lo que le toca descargar a este equipo, después de "NeoGeo-". */
+    val claveComplemento: String get() = sistema
     /** Donde quedan los juegos que agrega la persona. */
     val carpetaJuegos: File
     /**

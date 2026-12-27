@@ -89,6 +89,14 @@ struct Nucleo::Funciones {
     decltype(&retro_get_memory_size) get_memory_size;
 };
 
+bool Nucleo::sirve(const std::string& rutaNucleo) {
+    void* b = abrirBiblioteca(rutaNucleo);
+    if (!b) return false;
+    const bool si = simbolo(b, "retro_run") && simbolo(b, "retro_load_game");
+    cerrarBiblioteca(b);
+    return si;
+}
+
 bool Nucleo::abrir(const std::string& biblioteca, const std::string& juego, const std::string& carpeta) {
     cerrar();
     if (actual) { error_ = "Ya hay un juego abierto"; return false; }

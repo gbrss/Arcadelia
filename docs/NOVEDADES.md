@@ -1,12 +1,14 @@
-## Arcadelia 0.3.1: Atari, Neo Geo Pocket y WonderSwan
+## Arcadelia 0.3.2: Neo Geo
 
-Cinco consolas más para tus juegos: Atari 2600, Atari 7800, Atari Lynx, Neo Geo Pocket y WonderSwan.
+Ahora puedes jugar tus juegos de Neo Geo. En «Mis juegos», descarga el complemento, agrega la BIOS de tu consola y suma tus juegos en .zip.
 
-- **Archivos:** .a26, .a78, .lnx, .ngp, .ngc, .ws y .wsc, sueltos o en .zip.
-- **Controles:** en Atari 2600 disparan tanto A como B. Lynx y WonderSwan usan además L y R.
-- **De la 0.3.0:** Game Boy, Game Boy Color, Game Boy Advance, PC Engine y «Mis juegos».
+- **Complemento:** es FinalBurn Neo, que no es software libre (prohíbe venderlo o ganar dinero con él). Por eso se descarga aparte, con su licencia a la vista.
+- **BIOS:** hace falta `neogeo.zip`. Arcadelia no la trae ni la descarga. Puedes usar la de tu propia consola.
+- **Juegos:** el .zip sin descomprimir y con su nombre original (por ejemplo, `mslug.zip`).
+- **Controles:** A, B, C y D de Neo Geo son B, A, Y y X. Select pone la moneda y Start comienza.
+- **De la 0.3.1:** Atari 2600, 7800 y Lynx, Neo Geo Pocket y WonderSwan.
 
-Son recién llegadas y se probaron poco con juegos reales: si uno no se ve o no suena bien, avísanos. Usa solo juegos que tengas derecho a usar.
+Es recién llegada y no se ha probado con juegos reales: si uno no abre, no se ve o no suena bien, avísanos.
 
 **Instalar**
 

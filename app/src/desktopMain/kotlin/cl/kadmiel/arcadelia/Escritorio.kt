@@ -69,8 +69,9 @@ object MotorNativo : Motor {
     init { System.load(File(carpeta, "libarcadelia.$extension").path) }
 
     private external fun abrir(nucleo: String, juego: String, carpeta: String, recorte: Int): Boolean
-    override fun abrir(juego: String, carpeta: String, sistema: Sistema) =
-        abrir(File(this.carpeta, "lib${sistema.nucleo}.$extension").path, juego, carpeta, sistema.recorte)
+    override fun abrir(juego: String, carpeta: String, sistema: Sistema, complemento: String?) =
+        abrir(complemento ?: File(this.carpeta, "lib${sistema.nucleo}.$extension").path, juego, carpeta, sistema.recorte)
+    external override fun sirve(nucleo: String): Boolean
     external override fun cerrar()
     external override fun botones(puerto: Int, mascara: Int)
     external override fun pausar(pausa: Boolean)
@@ -146,6 +147,9 @@ class Computador : Plataforma {
     override val sistema = (if (System.getProperty("os.name").startsWith("Windows")) "Windows" else "Linux") +
         (if (Instalacion.tipo.isEmpty()) "" else "-" + Instalacion.tipo)
     override val carpetaVersion = File(base, "version")
+    override val carpetaComplementos = File(base, "complementos").apply { mkdirs() }
+    // "Linux-deb" o "Windows-exe" instalan distinto, pero el complemento es el mismo.
+    override val claveComplemento get() = sistema.substringBefore('-')
     override val ayudaInstalar get() = "Descarga lista. Arcadelia se cerrará unos segundos y volverá a abrirse." +
         (if (Instalacion.tipo == "deb") " El sistema te pedirá tu clave." else "")
     private val raiz: File? = System.getProperty("compose.application.resources.dir")?.let { Relevo.raiz(File(it)) }
