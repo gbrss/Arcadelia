@@ -107,6 +107,47 @@ try:
     c.cerrar()
     comprobar(app.poll() is None, "la app sigue abierta con otra consola")
     os.remove(f"{mios}/Hola mundo (prueba).gba")  # las pruebas que siguen parten sin juegos propios
+
+    # Carátulas y datos de verdad. Dependen de sitios ajenos: se anotan, pero no detienen la publicación.
+    app.kill()
+    app.wait()
+    for nombre in ("Super Mario Bros. (World).nes", "Metal Slug - Super Vehicle-001.neo"):
+        with open(f"{mios}/{nombre}", "wb") as f:
+            f.write(b"prueba")
+    salida.clear()
+    app = abrir()
+    sala = esperar_sala()
+    time.sleep(8)
+    c = Control("127.0.0.1", int(sala.group(2)), sala.group(3), "Robot")
+    fichas = os.path.expanduser("~/.arcadelia/fichas")
+    for numero, (derechas, archivo) in enumerate(((0, "propio-Super Mario Bros. (World).nes"), (10, "propio-Metal Slug - Super Vehicle-001.neo"))):
+        for _ in range(derechas):
+            c.pulsar(128)
+            time.sleep(0.8)
+        c.pulsar(256)
+        ficha = f"{fichas}/{archivo}.ficha"
+        for _ in range(60):
+            if os.path.exists(ficha):
+                break
+            time.sleep(1)
+        time.sleep(4)
+        if numero == 0:
+            c.pulsar(64)  # hasta el final de la lista, donde está el juego propio
+            for _ in range(3):
+                c.pulsar(16)
+                time.sleep(0.8)
+        foto(f"09-ficha-{numero}")
+        print("FICHA", archivo, open(ficha, encoding="latin-1").read() if os.path.exists(ficha) else "no llegó")
+        print("CARATULA", os.path.exists(f"{fichas}/{archivo}.png"))
+        c.pulsar(1)  # B: vuelve a las consolas
+        time.sleep(1.5)
+        if numero == 0:
+            c.pulsar(64)  # deja marcada la primera consola
+            c.pulsar(128)
+            time.sleep(1)
+    c.cerrar()
+    for nombre in ("Super Mario Bros. (World).nes", "Metal Slug - Super Vehicle-001.neo"):
+        os.remove(f"{mios}/{nombre}")
 except Exception:
     print(traceback.format_exc())
     fallos.append("la prueba se interrumpió")

@@ -345,6 +345,20 @@ def juegos_propios():
             tocar(51, 51)
             time.sleep(1.5)
             pulsar("Salir al inicio")
+    # Carátula y datos de verdad (con los certificados de este Android). Dependen de sitios ajenos.
+    metal = "Metal Slug - Super Vehicle-001.neo"
+    local = os.path.join(tempfile.mkdtemp(), "metal.neo")
+    open(local, "wb").write(b"prueba")
+    adb("shell", "rm", "-f", f"{destino}/*")
+    adb("push", local, f"{destino}/metal.neo")
+    adb("shell", "mv", f"{destino}/metal.neo", f"'{destino}/{metal}'")
+    adb("shell", "am", "force-stop", APP)
+    abrir_app()
+    pulsar("Neo Geo", deslizar=True)
+    time.sleep(25)
+    foto("15d-ficha")
+    anotar(f"ficha: {'con datos' if any('nazca' in t for t in textos()) else 'sin datos'}")
+    ir_al_inicio()
     adb("shell", "rm", "-f", f"{destino}/*")
 
 
