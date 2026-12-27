@@ -247,6 +247,11 @@ target_include_directories(geolith PRIVATE ${CMAKE_CURRENT_LIST_DIR}/compat/geol
 target_compile_definitions(geolith PRIVATE __LIBRETRO__ HAVE_ZLIB HAVE_7ZIP HAVE_DR_FLAC HAVE_FLAC HAVE_ZSTD
     ZSTD_DISABLE_ASM HAVE_CHDR Z7_ST _7ZIP_ST)
 preparar_nucleo(geolith)
+# libchdr declara su reserva de memoria con los tipos de zlib, no con los de miniz.
+target_compile_options(geolith PRIVATE -Wno-incompatible-pointer-types)
+if(CMAKE_C_COMPILER_ID MATCHES "Clang")
+    target_compile_options(geolith PRIVATE -Wno-incompatible-function-pointer-types)
+endif()
 if(WIN32)
     target_compile_definitions(geolith PRIVATE _SH_DENYWR=0x20)
 endif()
