@@ -1,0 +1,208 @@
+12-27 06:52:15.079  7604  7604 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 06:52:16.215  7604  7604 D AndroidRuntime: Shutting down VM
+12-27 06:52:16.530  7616  7616 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:52:16.534  7616  7616 D AndroidRuntime: CheckJNI is OFF
+12-27 06:52:16.582  7616  7616 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 06:52:16.708  7616  7616 D AndroidRuntime: Shutting down VM
+12-27 06:52:17.045  7627  7627 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:52:17.045  7627  7627 D AndroidRuntime: CheckJNI is OFF
+12-27 06:52:17.090  7627  7627 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 06:52:18.245  7627  7627 D AndroidRuntime: Shutting down VM
+12-27 06:52:20.107  7640  7640 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:52:20.108  7640  7640 D AndroidRuntime: CheckJNI is OFF
+12-27 06:52:20.141  7640  7640 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 06:52:22.483  7640  7640 D AndroidRuntime: Shutting down VM
+12-27 06:52:22.870  7675  7675 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:52:22.870  7675  7675 D AndroidRuntime: CheckJNI is OFF
+12-27 06:52:22.890  7675  7675 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 06:52:23.028  7675  7675 D AndroidRuntime: Shutting down VM
+12-27 06:52:24.799  7703  7703 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:52:24.800  7703  7703 D AndroidRuntime: CheckJNI is OFF
+12-27 06:52:24.819  7703  7703 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 06:52:25.847  7703  7703 D AndroidRuntime: Shutting down VM
+12-27 06:52:26.202  7723  7723 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:52:26.203  7723  7723 D AndroidRuntime: CheckJNI is OFF
+12-27 06:52:26.221  7723  7723 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 06:52:26.393  7723  7723 D AndroidRuntime: Shutting down VM
+12-27 06:52:28.193  7733  7733 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:52:28.194  7733  7733 D AndroidRuntime: CheckJNI is OFF
+12-27 06:52:28.225  7733  7733 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 06:52:29.285  7733  7733 D AndroidRuntime: Shutting down VM
+12-27 06:52:29.646  7750  7750 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:52:29.647  7750  7750 D AndroidRuntime: CheckJNI is OFF
+12-27 06:52:29.665  7750  7750 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 06:52:29.816  7750  7750 D AndroidRuntime: Shutting down VM
+12-27 06:52:34.079  7760  7760 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:52:34.080  7760  7760 D AndroidRuntime: CheckJNI is OFF
+12-27 06:52:34.099  7760  7760 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 06:52:35.123  7760  7760 D AndroidRuntime: Shutting down VM
+12-27 06:52:35.391  7772  7772 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:52:35.392  7772  7772 D AndroidRuntime: CheckJNI is OFF
+12-27 06:52:35.411  7772  7772 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 06:52:35.429  7772  7772 D AndroidRuntime: Shutting down VM
+12-27 06:52:37.236  7781  7781 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:52:37.237  7781  7781 D AndroidRuntime: CheckJNI is OFF
+12-27 06:52:37.268  7781  7781 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 06:52:38.407  7781  7781 D AndroidRuntime: Shutting down VM
+12-27 06:52:40.229  7793  7793 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:52:40.230  7793  7793 D AndroidRuntime: CheckJNI is OFF
+12-27 06:52:40.267  7793  7793 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 06:52:41.374  7793  7793 D AndroidRuntime: Shutting down VM
+12-27 06:52:43.201  7805  7805 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:52:43.202  7805  7805 D AndroidRuntime: CheckJNI is OFF
+12-27 06:52:43.239  7805  7805 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 06:52:44.351  7805  7805 D AndroidRuntime: Shutting down VM
+12-27 06:52:45.031  7822  7822 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:52:45.032  7822  7822 D AndroidRuntime: CheckJNI is OFF
+12-27 06:52:45.063  7822  7822 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 06:52:45.211  7822  7822 D AndroidRuntime: Shutting down VM
+12-27 06:52:46.978  7831  7831 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:52:46.979  7831  7831 D AndroidRuntime: CheckJNI is OFF
+12-27 06:52:46.997  7831  7831 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 06:52:48.013  7831  7831 D AndroidRuntime: Shutting down VM
+12-27 06:52:48.360  7848  7848 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:52:48.361  7848  7848 D AndroidRuntime: CheckJNI is OFF
+12-27 06:52:48.380  7848  7848 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 06:52:48.518  7848  7848 D AndroidRuntime: Shutting down VM
+12-27 06:52:50.357  7861  7861 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:52:50.358  7861  7861 D AndroidRuntime: CheckJNI is OFF
+12-27 06:52:50.387  7861  7861 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 06:52:51.449  7861  7861 D AndroidRuntime: Shutting down VM
+12-27 06:52:53.335  7873  7873 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:52:53.335  7873  7873 D AndroidRuntime: CheckJNI is OFF
+12-27 06:52:53.369  7873  7873 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 06:52:54.426  7873  7873 D AndroidRuntime: Shutting down VM
+12-27 06:52:56.219  7885  7885 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:52:56.220  7885  7885 D AndroidRuntime: CheckJNI is OFF
+12-27 06:52:56.251  7885  7885 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 06:52:57.349  7885  7885 D AndroidRuntime: Shutting down VM
+12-27 06:52:59.208  7898  7898 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:52:59.209  7898  7898 D AndroidRuntime: CheckJNI is OFF
+12-27 06:52:59.242  7898  7898 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 06:53:00.339  7898  7898 D AndroidRuntime: Shutting down VM
+12-27 06:53:00.689  7970  7970 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:53:00.689  7970  7970 D AndroidRuntime: CheckJNI is OFF
+12-27 06:53:00.708  7970  7970 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 06:53:00.833  7970  7970 D AndroidRuntime: Shutting down VM
+12-27 06:53:07.588  8025  8025 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:53:07.590  8025  8025 D AndroidRuntime: CheckJNI is OFF
+12-27 06:53:07.624  8025  8025 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 06:53:08.749  8025  8025 D AndroidRuntime: Shutting down VM
+12-27 06:53:09.100  8037  8037 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:53:09.102  8037  8037 D AndroidRuntime: CheckJNI is OFF
+12-27 06:53:09.131  8037  8037 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-27 06:53:09.314  8037  8037 D AndroidRuntime: Shutting down VM
+12-27 06:53:11.614  8046  8046 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:53:11.615  8046  8046 D AndroidRuntime: CheckJNI is OFF
+12-27 06:53:11.659  8046  8046 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 06:53:12.742  8046  8046 D AndroidRuntime: Shutting down VM
+12-27 06:53:13.079  8058  8058 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 06:53:13.079  8058  8058 D AndroidRuntime: CheckJNI is OFF
+12-27 06:53:13.129  8058  8058 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 06:53:14.227  8058  8058 D AndroidRuntime: Shutting down VM
+---
+12-27 06:44:33.468  2416  2440 I PackageManager.DexOptimizer: Running dexopt (dex2oat) on: /data/app/vmdl684125211.tmp/base.apk pkg=cl.kadmiel.arcadelia.prueba isa=x86_64 vmSafeMode=false debuggable=false oatDir = /data/app/vmdl684125211.tmp/oat
+12-27 06:44:40.545  2416  2440 V BackupManagerService: restoreAtInstall pkg=cl.kadmiel.arcadelia.prueba token=1 restoreSet=0
+12-27 06:44:41.486  2994  4448 I UpdateIcingCorporaServi: Updating corpora: APPS=cl.kadmiel.arcadelia.prueba, CONTACTS=MAYBE
+12-27 06:45:04.039  2416  2635 I ActivityManager: START u0 {flg=0x10000000 cmp=cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity} from uid 0 on display 0
+12-27 06:45:04.055  2416  3980 I ActivityManager: Start proc 4533:cl.kadmiel.arcadelia.prueba/u0a61 for activity cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity
+12-27 06:45:04.144  2416  2970 D VoldConnector: SND -> {29 volume mkdirs /storage/emulated/0/Android/data/cl.kadmiel.arcadelia.prueba/files/juegos/}
+12-27 06:45:05.009  2416  2435 I ActivityManager: Displayed cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity: +965ms
+12-27 06:45:43.397  2416  2435 I WindowManager: Screen frozen for +127ms due to Window{bfca1a5 u0 cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity}
+12-27 06:45:51.784  2416  2428 I ActivityManager: START u0 {flg=0x10000000 cmp=cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity} from uid 0 on display 0
+12-27 06:45:52.002  2416  2435 I WindowManager: Screen frozen for +203ms due to Window{bfca1a5 u0 cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity}
+12-27 06:45:56.783  2416  2435 I WindowManager: Screen frozen for +118ms due to Window{bfca1a5 u0 cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity}
+12-27 06:48:46.585  2416  2968 I ActivityManager: START u0 {act=android.intent.action.VIEW dat=arcadelia://sala?h=10.0.2.2&p=47850&c=1234 flg=0x10000000 pkg=cl.kadmiel.arcadelia.prueba cmp=cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity} from uid 0 on display 0
+12-27 06:48:55.185  2416  2636 I ActivityManager: Force stopping cl.kadmiel.arcadelia.prueba appid=10061 user=0: from pid 6163
+12-27 06:48:55.185  2416  2636 I ActivityManager: Killing 4533:cl.kadmiel.arcadelia.prueba/u0a61 (adj 0): stop cl.kadmiel.arcadelia.prueba
+12-27 06:48:55.190  2416  2462 W InputDispatcher: channel 'bfca1a5 cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-27 06:48:55.190  2416  2462 E InputDispatcher: channel 'bfca1a5 cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-27 06:48:55.190  2416  2634 I WindowState: WIN DEATH: Window{bfca1a5 u0 cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity}
+12-27 06:48:55.190  2416  2634 W InputDispatcher: Attempted to unregister already unregistered input channel 'bfca1a5 cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity (server)'
+12-27 06:48:55.227  2416  2636 W ActivityManager: Force removing ActivityRecord{54a781f u0 cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity t4}: app died, no saved state
+12-27 06:48:55.230  2416  3600 W ActivityManager: Spurious death for ProcessRecord{2a34236 0:cl.kadmiel.arcadelia.prueba/u0a61}, curProc for 4533: null
+12-27 06:48:55.585  2416  3945 I ActivityManager: Force stopping cl.kadmiel.arcadelia.prueba appid=10061 user=0: from pid 6179
+12-27 06:48:55.878  2416  3600 I ActivityManager: START u0 {flg=0x10000000 cmp=cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity} from uid 0 on display 0
+12-27 06:48:55.916  2416  2558 I ActivityManager: Start proc 6196:cl.kadmiel.arcadelia.prueba/u0a61 for activity cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity
+12-27 06:48:56.813  2416  2435 I ActivityManager: Displayed cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity: +907ms
+12-27 06:49:23.213  2416  2556 I ActivityManager: Force stopping cl.kadmiel.arcadelia.prueba appid=10061 user=0: from pid 6387
+12-27 06:49:23.213  2416  2556 I ActivityManager: Killing 6196:cl.kadmiel.arcadelia.prueba/u0a61 (adj 0): stop cl.kadmiel.arcadelia.prueba
+12-27 06:49:23.220  2416  2462 W InputDispatcher: channel '1faa40 cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-27 06:49:23.220  2416  2462 E InputDispatcher: channel '1faa40 cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-27 06:49:23.224  2416  3600 I WindowState: WIN DEATH: Window{1faa40 u0 cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity}
+12-27 06:49:23.224  2416  3600 W InputDispatcher: Attempted to unregister already unregistered input channel '1faa40 cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity (server)'
+12-27 06:49:23.257  2416  2556 W ActivityManager: Force removing ActivityRecord{2594bc2 u0 cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity t5}: app died, no saved state
+12-27 06:49:23.262  2416  2970 W ActivityManager: Spurious death for ProcessRecord{6e1ccce 0:cl.kadmiel.arcadelia.prueba/u0a61}, curProc for 6196: null
+12-27 06:49:23.550  2416  3980 I ActivityManager: START u0 {flg=0x10000000 cmp=cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity} from uid 0 on display 0
+12-27 06:49:23.567  2416  2633 I ActivityManager: Start proc 6405:cl.kadmiel.arcadelia.prueba/u0a61 for activity cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity
+12-27 06:49:24.472  2416  2435 I ActivityManager: Displayed cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity: +916ms
+12-27 06:49:51.130  2416  3600 I ActivityManager: Force stopping cl.kadmiel.arcadelia.prueba appid=10061 user=0: from pid 6561
+12-27 06:49:51.131  2416  3600 I ActivityManager: Killing 6405:cl.kadmiel.arcadelia.prueba/u0a61 (adj 0): stop cl.kadmiel.arcadelia.prueba
+12-27 06:49:51.141  2416  2462 W InputDispatcher: channel '6e3fb8a cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-27 06:49:51.141  2416  2462 E InputDispatcher: channel '6e3fb8a cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-27 06:49:51.143  2416  2633 I WindowState: WIN DEATH: Window{6e3fb8a u0 cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity}
+12-27 06:49:51.143  2416  2633 W InputDispatcher: Attempted to unregister already unregistered input channel '6e3fb8a cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity (server)'
+12-27 06:49:51.177  2416  3600 W ActivityManager: Force removing ActivityRecord{20902fc u0 cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity t6}: app died, no saved state
+12-27 06:49:51.180  2416  3945 W ActivityManager: Spurious death for ProcessRecord{c2d1792 0:cl.kadmiel.arcadelia.prueba/u0a61}, curProc for 6405: null
+12-27 06:49:51.478  2416  2428 I ActivityManager: START u0 {flg=0x10000000 cmp=cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity} from uid 0 on display 0
+12-27 06:49:51.499  2416  3933 I ActivityManager: Start proc 6580:cl.kadmiel.arcadelia.prueba/u0a61 for activity cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity
+12-27 06:49:52.372  2416  2435 I ActivityManager: Displayed cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity: +883ms
+12-27 06:50:51.652  2416  2430 I ActivityManager: Force stopping cl.kadmiel.arcadelia.prueba appid=10061 user=-1: uninstall pkg
+12-27 06:50:51.652  2416  2430 I ActivityManager: Killing 6580:cl.kadmiel.arcadelia.prueba/u0a61 (adj 0): stop cl.kadmiel.arcadelia.prueba
+12-27 06:50:51.667  2416  2440 I PackageManager: Removing old permission: cl.kadmiel.arcadelia.prueba.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION from package cl.kadmiel.arcadelia.prueba
+12-27 06:50:51.695  2416  2440 W PackageManager: Couldn't remove dex file for package:  at location /data/app/cl.kadmiel.arcadelia.prueba-1/base.apk, retcode=-1
+12-27 06:50:51.720  2416  2635 I WindowState: WIN DEATH: Window{117f78e u0 cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity}
+12-27 06:50:51.725  2416  2430 W ActivityManager: Force removing ActivityRecord{ec9560 u0 cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity t7}: app died, no saved state
+12-27 06:50:51.729  2416  2427 W ActivityManager: Spurious death for ProcessRecord{67788f9 0:cl.kadmiel.arcadelia.prueba/u0a61}, curProc for 6580: null
+12-27 06:50:51.730  2416  2440 I ActivityManager: Force stopping cl.kadmiel.arcadelia.prueba appid=10061 user=0: pkg removed
+12-27 06:50:51.739  3196  3196 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_ALL packageName=cl.kadmiel.arcadelia.prueba]
+12-27 06:50:51.761  2691  6885 D VoicemailCleanupService: Cleaning up data for package: cl.kadmiel.arcadelia.prueba
+12-27 06:50:51.801  2994  6889 I UpdateIcingCorporaServi: Updating corpora: APPS=cl.kadmiel.arcadelia.prueba, CONTACTS=MAYBE
+12-27 06:50:51.910  3224  3313 I Icing   : doRemovePackageData cl.kadmiel.arcadelia.prueba
+12-27 06:50:52.619  2416  2440 I PackageManager.DexOptimizer: Running dexopt (dex2oat) on: /data/app/vmdl350600997.tmp/base.apk pkg=cl.kadmiel.arcadelia.prueba isa=x86_64 vmSafeMode=false debuggable=false oatDir = /data/app/vmdl350600997.tmp/oat
+12-27 06:50:56.738  6973  6973 I dex2oat : Skipping compilation of java.lang.Object cl.kadmiel.arcadelia.MandosKt$MandoTactil$2$1$1.invokeSuspend(java.lang.Object): it contains a non natural loop
+12-27 06:50:56.767  6973  6973 I dex2oat : Skipping compilation of java.lang.Object cl.kadmiel.arcadelia.OpcionesPantallaKt$Pregunta$1$1.invokeSuspend(java.lang.Object): it contains a non natural loop
+12-27 06:50:56.770  6973  6975 I dex2oat : Skipping compilation of java.lang.Object cl.kadmiel.arcadelia.PantallaControlKt$Elegir$1$1.invokeSuspend(java.lang.Object): it contains a non natural loop
+12-27 06:50:56.785  6973  6975 I dex2oat : Skipping compilation of java.lang.Object cl.kadmiel.arcadelia.SalaPanelKt$SalaPanel$1$1.invokeSuspend(java.lang.Object): it contains a non natural loop
+12-27 06:50:58.257  2416  2440 V BackupManagerService: restoreAtInstall pkg=cl.kadmiel.arcadelia.prueba token=2 restoreSet=0
+12-27 06:50:58.286  3196  6983 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:cl.kadmiel.arcadelia.prueba flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-27 06:50:58.287  3196  6983 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:cl.kadmiel.arcadelia.prueba flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-27 06:50:58.307  3224  6989 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:cl.kadmiel.arcadelia.prueba flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-27 06:50:58.315  3224  6989 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://VekGcTKUKk9wD1MPV_wPpVPz8o46QrORp49qubRGRYEyymgDVqm0VB833Cp9DwWbfcMOkEMSf_wxuE3QMj7sMQ==@cl.kadmiel.arcadelia.prueba/ was not found. Marking affiliation data as stale...
+12-27 06:50:58.406  2416  2970 I ActivityManager: START u0 {flg=0x10000000 cmp=cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity} from uid 0 on display 0
+12-27 06:50:58.413  2994  7006 I UpdateIcingCorporaServi: Updating corpora: APPS=cl.kadmiel.arcadelia.prueba, CONTACTS=MAYBE
+12-27 06:50:58.421  2416  3598 I ActivityManager: Start proc 7009:cl.kadmiel.arcadelia.prueba/u0a62 for activity cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity
+12-27 06:50:58.507  2416  2556 D VoldConnector: SND -> {30 volume mkdirs /storage/emulated/0/Android/data/cl.kadmiel.arcadelia.prueba/files/juegos/}
+12-27 06:50:59.428  2416  2435 I ActivityManager: Displayed cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity: +1s18ms
+12-27 06:52:20.682  2416  2633 I ActivityManager: START u0 {act=android.intent.action.VIEW dat=file:///data/user/0/cl.kadmiel.arcadelia.prueba/cache/version/0.4.0-Arcadelia-Android.apk typ=application/vnd.android.package-archive flg=0x10000001 cmp=com.android.packageinstaller/.PackageInstallerActivity} from uid 10062 on display 0
+12-27 06:52:45.210  2416  2970 I ActivityManager: START u0 {act=android.intent.action.VIEW dat=file:///data/user/0/cl.kadmiel.arcadelia.prueba/cache/version/0.4.0-Arcadelia-Android.apk typ=application/vnd.android.package-archive flg=0x10000001 cmp=com.android.packageinstaller/.PackageInstallerActivity} from uid 10062 on display 0
+12-27 06:52:48.535  2416  2634 I ActivityManager: START u0 {dat=file:///data/user/0/cl.kadmiel.arcadelia.prueba/cache/version/0.4.0-Arcadelia-Android.apk cmp=com.android.packageinstaller/.InstallAppProgress (has extras)} from uid 10011 on display 0
+12-27 06:52:48.580  7651  7651 W InstallAppProgress: Replacing package:cl.kadmiel.arcadelia.prueba
+12-27 06:52:48.587  4362  4374 D DefContainer: Copying /data/user/0/cl.kadmiel.arcadelia.prueba/cache/version/0.4.0-Arcadelia-Android.apk to base.apk
+12-27 06:52:48.933  2416  2440 I PackageManager.DexOptimizer: Running dexopt (dex2oat) on: /data/app/vmdl71416177.tmp/base.apk pkg=cl.kadmiel.arcadelia.prueba isa=x86_64 vmSafeMode=false debuggable=false oatDir = /data/app/vmdl71416177.tmp/oat
+12-27 06:52:56.618  7858  7860 I dex2oat : Skipping compilation of java.lang.Object cl.kadmiel.arcadelia.MandosKt$MandoTactil$2$1$1.invokeSuspend(java.lang.Object): it contains a non natural loop
+12-27 06:52:56.666  7858  7858 I dex2oat : Skipping compilation of java.lang.Object cl.kadmiel.arcadelia.OpcionesPantallaKt$Pregunta$1$1.invokeSuspend(java.lang.Object): it contains a non natural loop
+12-27 06:52:56.672  7858  7860 I dex2oat : Skipping compilation of java.lang.Object cl.kadmiel.arcadelia.PantallaControlKt$Elegir$1$1.invokeSuspend(java.lang.Object): it contains a non natural loop
+12-27 06:52:56.694  7858  7858 I dex2oat : Skipping compilation of java.lang.Object cl.kadmiel.arcadelia.SalaPanelKt$SalaPanel$1$1.invokeSuspend(java.lang.Object): it contains a non natural loop
+12-27 06:52:59.067  2416  2430 I ActivityManager: Force stopping cl.kadmiel.arcadelia.prueba appid=10062 user=-1: uninstall pkg
+12-27 06:52:59.067  2416  2430 I ActivityManager: Killing 7009:cl.kadmiel.arcadelia.prueba/u0a62 (adj 7): stop cl.kadmiel.arcadelia.prueba
+12-27 06:52:59.086  2416  2440 I PackageManager: Package cl.kadmiel.arcadelia.prueba codePath changed from /data/app/cl.kadmiel.arcadelia.prueba-1 to /data/app/cl.kadmiel.arcadelia.prueba-2; Retaining data and using new
+12-27 06:52:59.086  2416  2440 W PackageManager: Code path for cl.kadmiel.arcadelia.prueba changing from /data/app/cl.kadmiel.arcadelia.prueba-1 to /data/app/cl.kadmiel.arcadelia.prueba-2
+12-27 06:52:59.086  2416  2440 W PackageManager: Resource path for cl.kadmiel.arcadelia.prueba changing from /data/app/cl.kadmiel.arcadelia.prueba-1 to /data/app/cl.kadmiel.arcadelia.prueba-2
+12-27 06:52:59.117  2416  2462 W InputDispatcher: channel 'b76f9df cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-27 06:52:59.117  2416  2462 E InputDispatcher: channel 'b76f9df cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-27 06:52:59.117  2416  2556 I WindowState: WIN DEATH: Window{b76f9df u0 cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity}
+12-27 06:52:59.117  2416  2556 W InputDispatcher: Attempted to unregister already unregistered input channel 'b76f9df cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity (server)'
+12-27 06:52:59.118  2416  2430 I ActivityManager:   Force finishing activity ActivityRecord{a718fff u0 cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity t8}
+12-27 06:52:59.119  2416  2430 I ActivityManager: Force stopping cl.kadmiel.arcadelia.prueba appid=10062 user=-1: replace pkg
+12-27 06:52:59.119  2416  2430 I ActivityManager:   Force finishing activity ActivityRecord{a718fff u0 cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity t8 f}
+12-27 06:52:59.119  2416  2430 W ActivityManager: Duplicate finish request for ActivityRecord{a718fff u0 cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity t8 f}
+12-27 06:52:59.120  2416  2633 W ActivityManager: Spurious death for ProcessRecord{828471a 0:cl.kadmiel.arcadelia.prueba/u0a62}, curProc for 7009: null
+12-27 06:52:59.156  2416  2440 W PackageManager: Couldn't remove dex file for package:  at location /data/app/cl.kadmiel.arcadelia.prueba-1/base.apk, retcode=-1
+12-27 06:52:59.156  2416  2440 I ActivityManager: Force stopping cl.kadmiel.arcadelia.prueba appid=10062 user=0: pkg removed
+12-27 06:52:59.267  3224  7911 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:cl.kadmiel.arcadelia.prueba flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-27 06:52:59.301  3224  7911 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://VekGcTKUKk9wD1MPV_wPpVPz8o46QrORp49qubRGRYEyymgDVqm0VB833Cp9DwWbfcMOkEMSf_wxuE3QMj7sMQ==@cl.kadmiel.arcadelia.prueba/ was not found. Marking affiliation data as stale...
+12-27 06:52:59.303  2994  7931 I UpdateIcingCorporaServi: Updating corpora: APPS=cl.kadmiel.arcadelia.prueba, CONTACTS=MAYBE
+12-27 06:53:00.833  2416  2970 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=cl.kadmiel.arcadelia.prueba cmp=cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity} from uid 10011 on display 0
+12-27 06:53:00.880  2416  2556 I ActivityManager: Start proc 7979:cl.kadmiel.arcadelia.prueba/u0a62 for activity cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity
+12-27 06:53:01.848  2416  2435 I ActivityManager: Displayed cl.kadmiel.arcadelia.prueba/cl.kadmiel.arcadelia.MainActivity: +978ms
