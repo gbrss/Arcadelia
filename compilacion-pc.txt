@@ -1,0 +1,2284 @@
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.0")
+-- Detecting Target CPU Architecture
+-- Detecting Target CPU Architecture - X64
+-- Performing Test HAVE_GCC_WALL
+-- Performing Test HAVE_GCC_WALL - Success
+-- Performing Test HAVE_GCC_WUNDEF
+-- Performing Test HAVE_GCC_WUNDEF - Success
+-- Performing Test HAVE_GCC_WFLOAT_CONVERSION
+-- Performing Test HAVE_GCC_WFLOAT_CONVERSION - Success
+-- Performing Test HAVE_GCC_NO_STRICT_ALIASING
+-- Performing Test HAVE_GCC_NO_STRICT_ALIASING - Success
+-- Performing Test HAVE_GCC_WDOCUMENTATION
+-- Performing Test HAVE_GCC_WDOCUMENTATION - Failed
+-- Performing Test HAVE_GCC_WDOCUMENTATION_UNKNOWN_COMMAND
+-- Performing Test HAVE_GCC_WDOCUMENTATION_UNKNOWN_COMMAND - Failed
+-- Performing Test HAVE_GCC_COMMENT_BLOCK_COMMANDS
+-- Performing Test HAVE_GCC_COMMENT_BLOCK_COMMANDS - Failed
+-- Performing Test HAVE_CLANG_COMMENT_BLOCK_COMMANDS
+-- Performing Test HAVE_CLANG_COMMENT_BLOCK_COMMANDS - Failed
+-- Performing Test HAVE_GCC_WSHADOW
+-- Performing Test HAVE_GCC_WSHADOW - Success
+-- Performing Test HAVE_GCC_WUNUSED_LOCAL_TYPEDEFS
+-- Performing Test HAVE_GCC_WUNUSED_LOCAL_TYPEDEFS - Success
+-- Performing Test HAVE_GCC_WIMPLICIT_FALLTHROUGH
+-- Performing Test HAVE_GCC_WIMPLICIT_FALLTHROUGH - Success
+-- Performing Test COMPILER_SUPPORTS_FDIAGNOSTICS_COLOR_ALWAYS
+-- Performing Test COMPILER_SUPPORTS_FDIAGNOSTICS_COLOR_ALWAYS - Success
+-- Looking for __GLIBC__
+-- Looking for __GLIBC__ - found
+-- Performing Test HAVE_WL_VERSION_SCRIPT
+-- Performing Test HAVE_WL_VERSION_SCRIPT - Success
+-- Performing Test COMPILER_SUPPORTS_GCC_ATOMICS
+-- Performing Test COMPILER_SUPPORTS_GCC_ATOMICS - Success
+-- Performing Test HAVE_GCC_FVISIBILITY
+-- Performing Test HAVE_GCC_FVISIBILITY - Success
+-- Performing Test LINKER_SUPPORTS_WL_NO_UNDEFINED
+-- Performing Test LINKER_SUPPORTS_WL_NO_UNDEFINED - Success
+-- Performing Test COMPILER_SUPPORTS_MMX
+-- Performing Test COMPILER_SUPPORTS_MMX - Success
+-- Performing Test COMPILER_SUPPORTS_SSE
+-- Performing Test COMPILER_SUPPORTS_SSE - Success
+-- Performing Test COMPILER_SUPPORTS_SSE2
+-- Performing Test COMPILER_SUPPORTS_SSE2 - Success
+-- Performing Test COMPILER_SUPPORTS_SSE3
+-- Performing Test COMPILER_SUPPORTS_SSE3 - Success
+-- Performing Test COMPILER_SUPPORTS_SSE4_1
+-- Performing Test COMPILER_SUPPORTS_SSE4_1 - Success
+-- Performing Test COMPILER_SUPPORTS_SSE4_2
+-- Performing Test COMPILER_SUPPORTS_SSE4_2 - Success
+-- Performing Test COMPILER_SUPPORTS_AVX
+-- Performing Test COMPILER_SUPPORTS_AVX - Success
+-- Performing Test COMPILER_SUPPORTS_AVX2
+-- Performing Test COMPILER_SUPPORTS_AVX2 - Success
+-- Performing Test COMPILER_SUPPORTS_AVX512F
+-- Performing Test COMPILER_SUPPORTS_AVX512F - Success
+-- Looking for alloca.h
+-- Looking for alloca.h - found
+-- Looking for float.h
+-- Looking for float.h - found
+-- Looking for iconv.h
+-- Looking for iconv.h - found
+-- Looking for inttypes.h
+-- Looking for inttypes.h - found
+-- Looking for limits.h
+-- Looking for limits.h - found
+-- Looking for malloc.h
+-- Looking for malloc.h - found
+-- Looking for math.h
+-- Looking for math.h - found
+-- Looking for memory.h
+-- Looking for memory.h - found
+-- Looking for signal.h
+-- Looking for signal.h - found
+-- Looking for stdarg.h
+-- Looking for stdarg.h - found
+-- Looking for stdbool.h
+-- Looking for stdbool.h - found
+-- Looking for stddef.h
+-- Looking for stddef.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for stdio.h
+-- Looking for stdio.h - found
+-- Looking for stdlib.h
+-- Looking for stdlib.h - found
+-- Looking for string.h
+-- Looking for string.h - found
+-- Looking for strings.h
+-- Looking for strings.h - found
+-- Looking for sys/types.h
+-- Looking for sys/types.h - found
+-- Looking for time.h
+-- Looking for time.h - found
+-- Looking for wchar.h
+-- Looking for wchar.h - found
+-- Looking for pow in m
+-- Looking for pow in m - found
+-- Looking for abs
+-- Looking for abs - found
+-- Looking for acos
+-- Looking for acos - found
+-- Looking for acosf
+-- Looking for acosf - found
+-- Looking for asin
+-- Looking for asin - found
+-- Looking for asinf
+-- Looking for asinf - found
+-- Looking for atan
+-- Looking for atan - found
+-- Looking for atan2
+-- Looking for atan2 - found
+-- Looking for atan2f
+-- Looking for atan2f - found
+-- Looking for atanf
+-- Looking for atanf - found
+-- Looking for atof
+-- Looking for atof - found
+-- Looking for atoi
+-- Looking for atoi - found
+-- Looking for bcopy
+-- Looking for bcopy - found
+-- Looking for ceil
+-- Looking for ceil - found
+-- Looking for ceilf
+-- Looking for ceilf - found
+-- Looking for copysign
+-- Looking for copysign - found
+-- Looking for copysignf
+-- Looking for copysignf - found
+-- Looking for cos
+-- Looking for cos - found
+-- Looking for cosf
+-- Looking for cosf - found
+-- Looking for _Exit
+-- Looking for _Exit - found
+-- Looking for exp
+-- Looking for exp - found
+-- Looking for expf
+-- Looking for expf - found
+-- Looking for fabs
+-- Looking for fabs - found
+-- Looking for fabsf
+-- Looking for fabsf - found
+-- Looking for floor
+-- Looking for floor - found
+-- Looking for floorf
+-- Looking for floorf - found
+-- Looking for fmod
+-- Looking for fmod - found
+-- Looking for fmodf
+-- Looking for fmodf - found
+-- Looking for fopen64
+-- Looking for fopen64 - found
+-- Looking for fseeko
+-- Looking for fseeko - found
+-- Looking for fseeko64
+-- Looking for fseeko64 - found
+-- Looking for getenv
+-- Looking for getenv - found
+-- Looking for _i64toa
+-- Looking for _i64toa - not found
+-- Looking for index
+-- Looking for index - found
+-- Looking for itoa
+-- Looking for itoa - not found
+-- Looking for log
+-- Looking for log - found
+-- Looking for log10
+-- Looking for log10 - found
+-- Looking for log10f
+-- Looking for log10f - found
+-- Looking for logf
+-- Looking for logf - found
+-- Looking for lround
+-- Looking for lround - found
+-- Looking for lroundf
+-- Looking for lroundf - found
+-- Looking for _ltoa
+-- Looking for _ltoa - not found
+-- Looking for malloc
+-- Looking for malloc - found
+-- Looking for memcmp
+-- Looking for memcmp - found
+-- Looking for memcpy
+-- Looking for memcpy - found
+-- Looking for memmove
+-- Looking for memmove - found
+-- Looking for memset
+-- Looking for memset - found
+-- Looking for modf
+-- Looking for modf - found
+-- Looking for modff
+-- Looking for modff - found
+-- Looking for pow
+-- Looking for pow - found
+-- Looking for powf
+-- Looking for powf - found
+-- Looking for putenv
+-- Looking for putenv - found
+-- Looking for rindex
+-- Looking for rindex - found
+-- Looking for round
+-- Looking for round - found
+-- Looking for roundf
+-- Looking for roundf - found
+-- Looking for scalbn
+-- Looking for scalbn - found
+-- Looking for scalbnf
+-- Looking for scalbnf - found
+-- Looking for setenv
+-- Looking for setenv - found
+-- Looking for sin
+-- Looking for sin - found
+-- Looking for sinf
+-- Looking for sinf - found
+-- Looking for sqr
+-- Looking for sqr - not found
+-- Looking for sqrt
+-- Looking for sqrt - found
+-- Looking for sqrtf
+-- Looking for sqrtf - found
+-- Looking for sscanf
+-- Looking for sscanf - found
+-- Looking for strchr
+-- Looking for strchr - found
+-- Looking for strcmp
+-- Looking for strcmp - found
+-- Looking for strlcat
+-- Looking for strlcat - not found
+-- Looking for strlcpy
+-- Looking for strlcpy - not found
+-- Looking for strlen
+-- Looking for strlen - found
+-- Looking for strncmp
+-- Looking for strncmp - found
+-- Looking for strnlen
+-- Looking for strnlen - found
+-- Looking for strpbrk
+-- Looking for strpbrk - found
+-- Looking for strrchr
+-- Looking for strrchr - found
+-- Looking for strstr
+-- Looking for strstr - found
+-- Looking for strnstr
+-- Looking for strnstr - not found
+-- Looking for strtod
+-- Looking for strtod - found
+-- Looking for strtok_r
+-- Looking for strtok_r - found
+-- Looking for strtol
+-- Looking for strtol - found
+-- Looking for strtoll
+-- Looking for strtoll - found
+-- Looking for strtoul
+-- Looking for strtoul - found
+-- Looking for strtoull
+-- Looking for strtoull - found
+-- Looking for tan
+-- Looking for tan - found
+-- Looking for tanf
+-- Looking for tanf - found
+-- Looking for trunc
+-- Looking for trunc - found
+-- Looking for truncf
+-- Looking for truncf - found
+-- Looking for unsetenv
+-- Looking for unsetenv - found
+-- Looking for vsnprintf
+-- Looking for vsnprintf - found
+-- Looking for vsscanf
+-- Looking for vsscanf - found
+-- Looking for wcsnlen
+-- Looking for wcsnlen - found
+-- Looking for wcscmp
+-- Looking for wcscmp - found
+-- Looking for wcsdup
+-- Looking for wcsdup - found
+-- Looking for wcslcat
+-- Looking for wcslcat - not found
+-- Looking for wcslcpy
+-- Looking for wcslcpy - not found
+-- Looking for wcslen
+-- Looking for wcslen - found
+-- Looking for wcsncmp
+-- Looking for wcsncmp - found
+-- Looking for wcsstr
+-- Looking for wcsstr - found
+-- Looking for wcstol
+-- Looking for wcstol - found
+-- Looking for strcasestr
+-- Looking for strcasestr - found
+-- Performing Test LIBC_HAS_ISINF
+-- Performing Test LIBC_HAS_ISINF - Success
+-- Performing Test LIBC_ISINF_HANDLES_FLOAT
+-- Performing Test LIBC_ISINF_HANDLES_FLOAT - Success
+-- Performing Test LIBC_HAS_ISINFF
+-- Performing Test LIBC_HAS_ISINFF - Success
+-- Performing Test LIBC_HAS_ISNAN
+-- Performing Test LIBC_HAS_ISNAN - Success
+-- Performing Test LIBC_ISNAN_HANDLES_FLOAT
+-- Performing Test LIBC_ISNAN_HANDLES_FLOAT - Success
+-- Performing Test LIBC_HAS_ISNANF
+-- Performing Test LIBC_HAS_ISNANF - Success
+-- Looking for fdatasync
+-- Looking for fdatasync - found
+-- Looking for gethostname
+-- Looking for gethostname - found
+-- Looking for getpagesize
+-- Looking for getpagesize - found
+-- Looking for getresgid
+-- Looking for getresgid - found
+-- Looking for getresuid
+-- Looking for getresuid - found
+-- Looking for sigaction
+-- Looking for sigaction - found
+-- Looking for sigtimedwait
+-- Looking for sigtimedwait - found
+-- Looking for setjmp
+-- Looking for setjmp - found
+-- Looking for nanosleep
+-- Looking for nanosleep - found
+-- Looking for gmtime_r
+-- Looking for gmtime_r - found
+-- Looking for localtime_r
+-- Looking for localtime_r - found
+-- Looking for nl_langinfo
+-- Looking for nl_langinfo - found
+-- Looking for sysconf
+-- Looking for sysconf - found
+-- Looking for sysctlbyname
+-- Looking for sysctlbyname - not found
+-- Looking for getauxval
+-- Looking for getauxval - found
+-- Looking for elf_aux_info
+-- Looking for elf_aux_info - not found
+-- Looking for ppoll
+-- Looking for ppoll - found
+-- Looking for memfd_create
+-- Looking for memfd_create - found
+-- Looking for posix_fallocate
+-- Looking for posix_fallocate - found
+-- Looking for posix_spawn_file_actions_addchdir
+-- Looking for posix_spawn_file_actions_addchdir - not found
+-- Looking for posix_spawn_file_actions_addchdir_np
+-- Looking for posix_spawn_file_actions_addchdir_np - found
+-- Performing Test ICONV_IN_LIBC
+-- Performing Test ICONV_IN_LIBC - Success
+-- Performing Test ICONV_IN_LIBICONV
+-- Performing Test ICONV_IN_LIBICONV - Failed
+-- Performing Test HAVE_SA_SIGACTION
+-- Performing Test HAVE_SA_SIGACTION - Success
+-- Performing Test HAVE_ST_MTIM
+-- Performing Test HAVE_ST_MTIM - Success
+-- Looking for dlopen
+-- Looking for dlopen - found
+-- Performing Test HAVE_O_CLOEXEC
+-- Performing Test HAVE_O_CLOEXEC - Success
+-- Performing Test COMPILER_SUPPORTS_ELFNOTES
+-- Performing Test COMPILER_SUPPORTS_ELFNOTES - Success
+-- Performing Test HAVE_LINUX_INPUT_H
+-- Performing Test HAVE_LINUX_INPUT_H - Success
+-- Performing Test HAVE_INPUT_KD
+-- Performing Test HAVE_INPUT_KD - Success
+-- Performing Test HAVE_LINUX_VIDEODEV2_H
+-- Performing Test HAVE_LINUX_VIDEODEV2_H - Success
+-- Looking for libudev.h
+-- Looking for libudev.h - found
+-- dynamic libudev -> libudev.so.1
+-- Looking for sys/inotify.h
+-- Looking for sys/inotify.h - found
+-- Looking for inotify_init
+-- Looking for inotify_init - found
+-- Looking for inotify_init1
+-- Looking for inotify_init1 - found
+-- Checking for one of the modules 'dbus-1;dbus'
+-- Checking for one of the modules 'ibus-1.0;ibus'
+-- Checking for one of the modules 'liburing-ffi'
+-- Checking for module 'libusb-1.0>=1.0.16'
+--   Package 'libusb-1.0', required by 'virtual:world', not found
+-- Could NOT find LibUSB (missing: LibUSB_LIBRARY LibUSB_INCLUDE_PATH) (found version "LibUSB_VERSION-NOTFOUND")
+-- Performing Test HAVE_PTHREADS
+-- Performing Test HAVE_PTHREADS - Success
+-- Performing Test HAVE_RECURSIVE_MUTEXES
+-- Performing Test HAVE_RECURSIVE_MUTEXES - Success
+-- Performing Test HAVE_PTHREADS_SEM
+-- Performing Test HAVE_PTHREADS_SEM - Success
+-- Performing Test COMPILER_HAS_SEM_CLOCKWAIT
+-- Performing Test COMPILER_HAS_SEM_CLOCKWAIT - Success
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Looking for pthread_np.h
+-- Looking for pthread_np.h - not found
+-- Looking for pthread_condattr_setclock
+-- Looking for pthread_condattr_setclock - found
+-- Performing Test HAVE_PTHREAD_SETNAME_NP
+-- Performing Test HAVE_PTHREAD_SETNAME_NP - Success
+-- Looking for clock_gettime in c
+-- Looking for clock_gettime in c - found
+-- Performing Test HAVE_POSIX_SPAWN
+-- Performing Test HAVE_POSIX_SPAWN - Success
+-- Looking for vfork
+-- Looking for vfork - found
+-- 
+-- SDL3 was configured with the following options:
+-- 
+-- Platform: Linux-6.8.0-1077-azure
+-- 64-bit:   TRUE
+-- Compiler: /usr/bin/cc
+-- Revision: SDL-3.4.22-HEAD-HASH-NOTFOUND
+-- Vendor:   
+-- 
+-- Subsystems:
+--   Audio:    OFF
+--   Video:    OFF
+--   GPU:      OFF
+--   Render:   OFF
+--   Camera:   OFF
+--   Joystick: ON
+--   Haptic:   ON
+--   Hidapi:   ON
+--   Power:    OFF
+--   Sensor:   OFF
+--   Dialog:   OFF
+--   Tray:     OFF
+-- 
+-- Options:
+--   SDL_ALSA                    (Wanted: OFF): OFF
+--   SDL_ALSA_SHARED             (Wanted: OFF): OFF
+--   SDL_ALTIVEC                 (Wanted: OFF): OFF
+--   SDL_ARMNEON                 (Wanted: OFF): OFF
+--   SDL_ASAN                    (Wanted: OFF): OFF
+--   SDL_ASSEMBLY                (Wanted: ON): ON
+--   SDL_ASSERTIONS              (Wanted: auto): auto
+--   SDL_AVX                     (Wanted: ON): ON
+--   SDL_AVX2                    (Wanted: ON): ON
+--   SDL_AVX512F                 (Wanted: ON): ON
+--   SDL_BACKGROUNDING_SIGNAL    (Wanted: OFF): OFF
+--   SDL_CCACHE                  (Wanted: OFF): OFF
+--   SDL_CLANG_TIDY              (Wanted: OFF): OFF
+--   SDL_CLOCK_GETTIME           (Wanted: ON): ON
+--   SDL_COCOA                   (Wanted: OFF): OFF
+--   SDL_DBUS                    (Wanted: ON): ON
+--   SDL_DEPS_SHARED             (Wanted: ON): OFF
+--   SDL_DIRECTX                 (Wanted: OFF): OFF
+--   SDL_DISKAUDIO               (Wanted: OFF): OFF
+--   SDL_DLOPEN_NOTES            (Wanted: ON): ON
+--   SDL_DUMMYAUDIO              (Wanted: OFF): OFF
+--   SDL_DUMMYCAMERA             (Wanted: OFF): OFF
+--   SDL_DUMMYVIDEO              (Wanted: OFF): OFF
+--   SDL_EXAMPLES                (Wanted: OFF): OFF
+--   SDL_EXAMPLES_LINK_SHARED    (Wanted: OFF): OFF
+--   SDL_FOREGROUNDING_SIGNAL    (Wanted: OFF): OFF
+--   SDL_FRIBIDI                 (Wanted: OFF): OFF
+--   SDL_FRIBIDI_SHARED          (Wanted: OFF): OFF
+--   SDL_GCC_ATOMICS             (Wanted: ON): ON
+--   SDL_HIDAPI                  (Wanted: ON): ON
+--   SDL_HIDAPI_JOYSTICK         (Wanted: ON): ON
+--   SDL_HIDAPI_LIBUSB           (Wanted: ON): OFF
+--   SDL_HIDAPI_LIBUSB_SHARED    (Wanted: ON): OFF
+--   SDL_IBUS                    (Wanted: ON): OFF
+--   SDL_INSTALL                 (Wanted: OFF): OFF
+--   SDL_INSTALL_TESTS           (Wanted: OFF): OFF
+--   SDL_JACK                    (Wanted: OFF): OFF
+--   SDL_JACK_SHARED             (Wanted: OFF): OFF
+--   SDL_KMSDRM                  (Wanted: OFF): OFF
+--   SDL_KMSDRM_SHARED           (Wanted: OFF): OFF
+--   SDL_LASX                    (Wanted: OFF): OFF
+--   SDL_LIBC                    (Wanted: ON): ON
+--   SDL_LIBICONV                (Wanted: OFF): OFF
+--   SDL_LIBTHAI                 (Wanted: OFF): OFF
+--   SDL_LIBTHAI_SHARED          (Wanted: OFF): OFF
+--   SDL_LIBUDEV                 (Wanted: ON): ON
+--   SDL_LIBURING                (Wanted: ON): OFF
+--   SDL_LSX                     (Wanted: OFF): OFF
+--   SDL_METAL                   (Wanted: OFF): OFF
+--   SDL_MMX                     (Wanted: ON): ON
+--   SDL_OFFSCREEN               (Wanted: ON): OFF
+--   SDL_OPENGL                  (Wanted: OFF): OFF
+--   SDL_OPENGLES                (Wanted: OFF): OFF
+--   SDL_OPENVR                  (Wanted: OFF): OFF
+--   SDL_OSS                     (Wanted: OFF): OFF
+--   SDL_PIPEWIRE                (Wanted: ON): OFF
+--   SDL_PIPEWIRE_SHARED         (Wanted: ON): OFF
+--   SDL_PTHREADS                (Wanted: ON): ON
+--   SDL_PTHREADS_SEM            (Wanted: ON): ON
+--   SDL_PULSEAUDIO              (Wanted: OFF): OFF
+--   SDL_PULSEAUDIO_SHARED       (Wanted: OFF): OFF
+--   SDL_RENDER_D3D              (Wanted: OFF): OFF
+--   SDL_RENDER_D3D11            (Wanted: OFF): OFF
+--   SDL_RENDER_D3D12            (Wanted: OFF): OFF
+--   SDL_RENDER_GPU              (Wanted: OFF): OFF
+--   SDL_RENDER_METAL            (Wanted: OFF): OFF
+--   SDL_RENDER_VULKAN           (Wanted: OFF): OFF
+--   SDL_ROCKCHIP                (Wanted: OFF): OFF
+--   SDL_RPATH                   (Wanted: ON): OFF
+--   SDL_RPI                     (Wanted: OFF): OFF
+--   SDL_SNDIO                   (Wanted: OFF): OFF
+--   SDL_SNDIO_SHARED            (Wanted: OFF): OFF
+--   SDL_SSE                     (Wanted: ON): ON
+--   SDL_SSE2                    (Wanted: ON): ON
+--   SDL_SSE3                    (Wanted: ON): ON
+--   SDL_SSE4_1                  (Wanted: ON): ON
+--   SDL_SSE4_2                  (Wanted: ON): ON
+--   SDL_SYSTEM_ICONV            (Wanted: ON): ON
+--   SDL_TESTS                   (Wanted: OFF): OFF
+--   SDL_TESTS_LINK_SHARED       (Wanted: OFF): OFF
+--   SDL_UNINSTALL               (Wanted: OFF): OFF
+--   SDL_VIRTUAL_JOYSTICK        (Wanted: ON): ON
+--   SDL_VIVANTE                 (Wanted: OFF): OFF
+--   SDL_VULKAN                  (Wanted: OFF): OFF
+--   SDL_WASAPI                  (Wanted: OFF): OFF
+--   SDL_WAYLAND                 (Wanted: OFF): OFF
+--   SDL_WAYLAND_LIBDECOR        (Wanted: OFF): OFF
+--   SDL_WAYLAND_LIBDECOR_SHARED (Wanted: OFF): OFF
+--   SDL_WAYLAND_SHARED          (Wanted: OFF): OFF
+--   SDL_X11                     (Wanted: OFF): OFF
+--   SDL_X11_SHARED              (Wanted: OFF): OFF
+--   SDL_X11_XCURSOR             (Wanted: OFF): OFF
+--   SDL_X11_XDBE                (Wanted: OFF): OFF
+--   SDL_X11_XFIXES              (Wanted: OFF): OFF
+--   SDL_X11_XINPUT              (Wanted: OFF): OFF
+--   SDL_X11_XRANDR              (Wanted: OFF): OFF
+--   SDL_X11_XSCRNSAVER          (Wanted: OFF): OFF
+--   SDL_X11_XSHAPE              (Wanted: OFF): OFF
+--   SDL_X11_XSYNC               (Wanted: OFF): OFF
+--   SDL_X11_XTEST               (Wanted: OFF): OFF
+--   SDL_XINPUT                  (Wanted: OFF): OFF
+-- 
+--  Build Shared Library: OFF
+--  Build Static Library: ON
+-- 
+-- Enabled backends:
+--   Video drivers: dummy
+--   Render drivers: 
+--   GPU drivers: disabled
+--   Audio drivers: dummy
+--   Joystick drivers: hidapi linux virtual
+--   Camera drivers: dummy
+-- 
+-- If something was not detected, although the libraries
+-- were installed, then make sure you have set the
+-- CMAKE_C_FLAGS and CMAKE_PREFIX_PATH CMake variables correctly.
+-- 
+-- Looking for strdup
+-- Looking for strdup - found
+-- Looking for strlcpy
+-- Looking for strlcpy - not found
+-- Looking for strndup
+-- Looking for strndup - found
+-- Looking for vasprintf
+-- Looking for vasprintf - found
+-- Looking for freelocale
+-- Looking for freelocale - found
+-- Looking for newlocale
+-- Looking for newlocale - found
+-- Looking for setlocale
+-- Looking for setlocale - found
+-- Looking for snprintf_l
+-- Looking for snprintf_l - not found
+-- Looking for uselocale
+-- Looking for uselocale - found
+-- Looking for popcount32
+-- Looking for popcount32 - not found
+-- Looking for futimens
+-- Looking for futimens - found
+-- Looking for futimes
+-- Looking for futimes - found
+-- Looking for realpath
+-- Looking for realpath - found
+-- Looking for include file xlocale.h
+-- Looking for include file xlocale.h - not found
+-- Performing Test HAVE_PTHREAD
+-- Performing Test HAVE_PTHREAD - Success
+-- Looking for pthread_create
+-- Looking for pthread_create - found
+-- Looking for pthread_set_name_np
+-- Looking for pthread_set_name_np - not found
+-- Looking for crc32
+-- Looking for crc32 - not found
+-- Looking for PATH_MAX
+-- Looking for PATH_MAX - found
+-- Build type: Release
+-- Platforms:
+-- 	Game Boy Advance: ON
+-- 	Game Boy: ON
+-- Features:
+-- 	Debuggers: OFF
+-- 	CLI debugger: OFF
+-- 	GDB stub: OFF
+-- 	GIF/Video recording: OFF
+-- 	Screenshot/advanced savestate support: OFF
+-- 	ZIP support: OFF
+-- 	7-Zip support: ON
+-- 	SQLite3 game database: OFF
+-- 	ELF loading support: OFF
+-- 	Discord Rich Presence support: OFF
+-- 	OpenGL support: OFF
+-- Scripting support: OFF
+-- Frontends:
+-- 	Qt: OFF
+-- 	SDL (): OFF
+-- 	Headless: OFF
+-- 	Python bindings: OFF
+-- 	Examples: OFF
+-- Test tools:
+-- 	Profiling: OFF
+-- 	Test harness: OFF
+-- 	Test suite: OFF
+-- 	Video test suite: OFF
+-- Cores:
+-- 	Libretro core: ON
+-- Libraries:
+-- 	Static: OFF
+-- 	Shared: OFF
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Found JNI: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64/include  found components: AWT JVM
+-- Configuring done (17.9s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/runner/work/Arcadelia/Arcadelia/build/motor
+[  0%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/core/libretro.c.o
+[  0%] Building CXX object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/lynx/lynxdec.cpp.o
+[  0%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/libretro.c.o
+[  1%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/bootloader.cpp.o
+[  1%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/gambatte.cpp.o
+[  1%] Building CXX object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/lynx/cart.cpp.o
+[  1%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/cdstream.c.o
+[  1%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/general.c.o
+[  1%] Building CXX object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/lynx/memmap.cpp.o
+[  1%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/cpu.cpp.o
+[  1%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/gambatte-memory.cpp.o
+[  2%] Building C object CMakeFiles/cygne.dir/home/runner/work/Arcadelia/Arcadelia/terceros/wswan/mednafen/wswan/sound.c.o
+[  2%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/okiadpcm.c.o
+[  2%] Building CXX object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/lynx/mikie.cpp.o
+[  2%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/core/Bios.c.o
+[  2%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/initstate.cpp.o
+[  2%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/mempatcher.c.o
+[  2%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/libretro/libretro.c.o
+[  2%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/core/BupChip.c.o
+[  2%] Building CXX object CMakeFiles/motor.dir/src/nucleo.cpp.o
+[  2%] Building CXX object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/sound.cpp.o
+[  2%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/core/Cartridge.c.o
+[  2%] Building CXX object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/T6W28_Apu.cpp.o
+[  2%] Building CXX object CMakeFiles/motor.dir/src/sesion.cpp.o
+[  2%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/common/Base.cxx.o
+[  2%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/core/Database.c.o
+[  2%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/file.c.o
+[  2%] Building CXX object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/sound/Blip_Buffer.cpp.o
+[  2%] Building C object CMakeFiles/cygne.dir/home/runner/work/Arcadelia/Arcadelia/terceros/wswan/mednafen/wswan/interrupt.c.o
+[  2%] Building CXX object CMakeFiles/motor.dir/src/sonido.cpp.o
+[  2%] Building C object CMakeFiles/cygne.dir/home/runner/work/Arcadelia/Arcadelia/terceros/wswan/mednafen/wswan/comm.c.o
+[  2%] Building CXX object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/mempatcher.cpp.o
+[  2%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/compat/compat_posix_string.c.o
+[  3%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/settings.c.o
+[  3%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/compat/compat_strl.c.o
+[  3%] Building CXX object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/lynx/ram.cpp.o
+[  3%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/common/Sound.cxx.o
+[  3%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/interrupter.cpp.o
+[  3%] Building C object CMakeFiles/cygne.dir/home/runner/work/Arcadelia/Arcadelia/terceros/wswan/mednafen/wswan/rtc.c.o
+[  3%] Building CXX object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/lynx/rom.cpp.o
+[  3%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/state.c.o
+[  3%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/compat/fopen_utf8.c.o
+[  3%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/interruptrequester.cpp.o
+[  3%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/AtariVox.cxx.o
+[  4%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/encodings/encoding_utf.c.o
+[  4%] Building CXX object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/lynx/susie.cpp.o
+[  4%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/core/Hash.c.o
+[  4%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/mem/cartridge.cpp.o
+[  4%] Building C object CMakeFiles/cygne.dir/home/runner/work/Arcadelia/Arcadelia/terceros/wswan/mednafen/wswan/gfx.c.o
+[  4%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/mednafen-endian.c.o
+[  4%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/core/Maria.c.o
+[  4%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Booster.cxx.o
+[  4%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/core/Memory.c.o
+[  4%] Building CXX object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/sound/Stereo_Buffer.cpp.o
+[  4%] Building C object CMakeFiles/cygne.dir/home/runner/work/Arcadelia/Arcadelia/terceros/wswan/mednafen/wswan/wswan-memory.c.o
+[  4%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/hw_misc/arcade_card/arcade_card.c.o
+[  5%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/biosHLE.c.o
+[  5%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Cart.cxx.o
+[  6%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/09-034a.c.o
+[  6%] Building CXX object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/lynx/system.cpp.o
+[  6%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/mem/cartridge_libretro.cpp.o
+[  6%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/bios.c.o
+[  6%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/file/file_path.c.o
+[  6%] Building C object CMakeFiles/cygne.dir/home/runner/work/Arcadelia/Arcadelia/terceros/wswan/mednafen/wswan/v30mz.c.o
+[  7%] Building CXX object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/lynx/eeprom.cpp.o
+[  7%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/flash.c.o
+[  7%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/mem/huc3.cpp.o
+[  7%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/pce_fast/pcecd_drive.c.o
+[  7%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartARM.cxx.o
+[  7%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/file/file_path_io.c.o
+[  7%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/mem/memptrs.cpp.o
+[  8%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/core/Palette.c.o
+[  8%] Building CXX object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/libretro/libretro.cpp.o
+[  8%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/103.c.o
+[  8%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/streams/file_stream.c.o
+[  8%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/pce_fast/pcecd.c.o
+[  8%] Building C object CMakeFiles/cygne.dir/home/runner/work/Arcadelia/Arcadelia/terceros/wswan/mednafen/wswan/eeprom.c.o
+[  8%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/core/Pokey.c.o
+[  8%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Cart0840.cxx.o
+[  8%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/core/ProSystem.c.o
+[  8%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/104.c.o
+[  8%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/pce_fast/psg.c.o
+[  8%] Building C object CMakeFiles/cygne.dir/home/runner/work/Arcadelia/Arcadelia/terceros/wswan/mednafen/sound/Blip_Buffer.c.o
+[  8%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/106.c.o
+[  8%] Building CXX object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/blip/Blip_Buffer.cpp.o
+[  8%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/pce_fast/huc6280.c.o
+[  8%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/streams/file_stream_transforms.c.o
+[  8%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/dma.c.o
+[  8%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Cart0FA0.cxx.o
+[  8%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/mem/rtc.cpp.o
+[  8%] Building CXX object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/blip/Stereo_Buffer.cpp.o
+[  8%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/gfx.c.o
+[  8%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/sound.cpp.o
+[  8%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/string/stdstring.c.o
+[  8%] Building C object sdl/CMakeFiles/SDL3-static.dir/cmake_pch.h.gch
+[  8%] Building C object CMakeFiles/cygne.dir/home/runner/work/Arcadelia/Arcadelia/terceros/wswan/mednafen/state.c.o
+[  8%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/108.c.o
+[  8%] Building C object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/libretro-common/compat/compat_posix_string.c.o
+[  8%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/pce_fast/input.c.o
+[  8%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Cart03E0.cxx.o
+[  9%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/sound/channel1.cpp.o
+[  9%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/interrupt.c.o
+[  9%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/time/rtime.c.o
+[  9%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/core/Region.c.o
+[  9%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/112.c.o
+[  9%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/core/Riot.c.o
+[  9%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/dynapi/SDL_dynapi.c.o
+[  9%] Building C object CMakeFiles/cygne.dir/home/runner/work/Arcadelia/Arcadelia/terceros/wswan/mednafen/settings.c.o
+[ 10%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartWD.cxx.o
+[ 10%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/116.c.o
+[ 10%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/pce_fast/vdc.c.o
+[ 10%] Building C object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/libretro-common/compat/compat_snprintf.c.o
+[ 10%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/core/Sally.c.o
+[ 10%] Building C object CMakeFiles/cygne.dir/home/runner/work/Arcadelia/Arcadelia/terceros/wswan/libretro.c.o
+[ 10%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/sound/channel2.cpp.o
+[ 10%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/sound/channel3.cpp.o
+[ 10%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Cart2K.cxx.o
+[ 10%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/sound/channel4.cpp.o
+[ 10%] Building C object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/libretro-common/compat/compat_strcasestr.c.o
+[ 10%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/sound/Blip_Buffer.c.o
+[ 10%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/vfs/vfs_implementation.c.o
+[ 10%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Cart3E.cxx.o
+[ 10%] Built target mgba-version-info
+[ 10%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/mem.c.o
+[ 10%] Building C object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/libretro-common/compat/compat_strl.c.o
+[ 10%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/formats/libchdr/libchdr_bitstream.c.o
+[ 10%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/core/Tia.c.o
+[ 10%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Cart3EX.cxx.o
+[ 10%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/rom.c.o
+[ 10%] Building C object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/libretro-common/compat/fopen_utf8.c.o
+[ 10%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/bupboop/coretone/channel.c.o
+[ 10%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/cdrom/CDAccess.c.o
+[ 10%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/sound/duty_unit.cpp.o
+[ 10%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/117.c.o
+[ 10%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/formats/libchdr/libchdr_cdrom.c.o
+[ 10%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/system.c.o
+[ 10%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/sound/envelope_unit.cpp.o
+[ 10%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Cart3EPlus.cxx.o
+[ 11%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/cdrom/CDAccess_Image.c.o
+[ 11%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/120.c.o
+[ 11%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/bupboop/coretone/coretone.c.o
+[ 11%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/sound/length_counter.cpp.o
+[ 11%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/121.c.o
+[ 11%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Cart3F.cxx.o
+[ 11%] Building C object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/libretro-common/encodings/encoding_utf.c.o
+[ 11%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/cdrom/CDAccess_CCD.c.o
+[ 11%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/bupboop/coretone/music.c.o
+[ 11%] Building C object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/libretro-common/file/file_path.c.o
+[ 11%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Cart4A50.cxx.o
+[ 11%] Building C object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/libretro-common/file/file_path_io.c.o
+[ 11%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/formats/libchdr/libchdr_chd.c.o
+[ 11%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/cdrom/audioreader.c.o
+[ 11%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/TLCS-900h/TLCS900h_interpret.c.o
+[ 11%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/statesaver.cpp.o
+[ 11%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/formats/libchdr/libchdr_flac.c.o
+[ 11%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/bupboop/coretone/sample.c.o
+[ 11%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/TLCS-900h/TLCS900h_interpret_dst.c.o
+[ 11%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/tima.cpp.o
+[ 11%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/122.c.o
+[ 11%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Cart4K.cxx.o
+[ 11%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/formats/libchdr/libchdr_flac_codec.c.o
+[ 11%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/TLCS-900h/TLCS900h_interpret_reg.c.o
+[ 11%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/video.cpp.o
+[ 11%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/cdrom/cdromif.c.o
+[ 11%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/126_422_534.c.o
+[ 11%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/compat/compat_posix_string.c.o
+[ 11%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/128.c.o
+[ 11%] Building C object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/libretro-common/streams/file_stream.c.o
+[ 11%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Cart4KSC.cxx.o
+[ 11%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/cdrom/CDUtility.c.o
+[ 12%] Building C object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/libretro-common/streams/file_stream_transforms.c.o
+[ 12%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/compat/compat_strcasestr.c.o
+[ 13%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/formats/libchdr/libchdr_huffman.c.o
+[ 13%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/bitmap-cache.c.o
+[ 13%] Building C object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/libretro-common/string/stdstring.c.o
+[ 13%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartAR.cxx.o
+[ 13%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/TLCS-900h/TLCS900h_interpret_single.c.o
+[ 13%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/cdrom/lec.c.o
+[ 13%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/video/ly_counter.cpp.o
+[ 14%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/compat/compat_snprintf.c.o
+[ 14%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/cache-set.c.o
+[ 14%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/formats/libchdr/libchdr_lzma.c.o
+[ 15%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/12in1.c.o
+[ 16%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/TLCS-900h/TLCS900h_interpret_src.c.o
+[ 16%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/video/lyc_irq.cpp.o
+[ 16%] Building C object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/libretro-common/time/rtime.c.o
+[ 16%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/134.c.o
+[ 16%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/TLCS-900h/TLCS900h_registers.c.o
+[ 16%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartBF.cxx.o
+[ 16%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/cdrom/galois.c.o
+[ 16%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/video/next_m0_time.cpp.o
+[ 16%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/compat/compat_strl.c.o
+[ 16%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/formats/libchdr/libchdr_zlib.c.o
+[ 16%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/cheats.c.o
+[ 16%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/14.c.o
+[ 16%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartBFSC.cxx.o
+[ 16%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/cdrom/l-ec.c.o
+[ 16%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/compat/fopen_utf8.c.o
+[ 16%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/libretro-common/formats/libchdr/libchdr_zstd.c.o
+[ 16%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/config.c.o
+[ 16%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/hw_cpu/z80-fuse/z80_ops.c.o
+[ 16%] Building C object CMakeFiles/handy.dir/home/runner/work/Arcadelia/Arcadelia/terceros/handy/libretro-common/vfs/vfs_implementation.c.o
+[ 16%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartBUS.cxx.o
+[ 17%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/video/ppu.cpp.o
+[ 16%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/cdrom/edc_crc32.c.o
+[ 17%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/encodings/encoding_utf.c.o
+[ 17%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/hw_cpu/z80-fuse/z80.c.o
+[ 17%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/core.c.o
+[ 17%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/15.c.o
+[ 17%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/lzma/src/Alloc.c.o
+[ 17%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/video/sprite_mapper.cpp.o
+[ 17%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/rtc.c.o
+[ 17%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/151.c.o
+[ 17%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/cdrom/recover-raw.c.o
+[ 17%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/156.c.o
+[ 17%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/src/video_libretro.cpp.o
+[ 18%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartCDF.cxx.o
+[ 19%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/directories.c.o
+[ 19%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/bitwise.c.o
+[ 19%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/file/file_path.c.o
+[ 19%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/lzma/src/CpuArch.c.o
+[ 19%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/file/file_path_io.c.o
+[ 19%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/lzma/src/LzFind.c.o
+[ 19%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/streams/file_stream.c.o
+[ 19%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartCM.cxx.o
+[ 19%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/interface.c.o
+[ 19%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/streams/file_stream_transforms.c.o
+[ 19%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/ngp/Z80_interface.c.o
+[ 19%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/lzma/src/LzmaDec.c.o
+[ 19%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartCTY.cxx.o
+[ 19%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/state.c.o
+[ 19%] Building CXX object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro/libretro.cpp.o
+[ 19%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/162.c.o
+[ 19%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/lockstep.c.o
+[ 19%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/block.c.o
+[ 19%] Building C object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro/gambatte_log.c.o
+[ 19%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/163.c.o
+[ 19%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/libretro.c.o
+[ 19%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/codebook.c.o
+[ 19%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartCV.cxx.o
+[ 19%] Building C object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro/blipper.c.o
+[ 19%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/164.c.o
+[ 20%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/floor0.c.o
+[ 20%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/log.c.o
+[ 20%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/lzma/src/LzmaEnc.c.o
+[ 20%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/string/stdstring.c.o
+[ 20%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/miniz/miniz.c.o
+[ 20%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/time/rtime.c.o
+[ 20%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartDF.cxx.o
+[ 20%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/speex/resample.c.o
+[ 20%] Building C object CMakeFiles/prosystem.dir/home/runner/work/Arcadelia/Arcadelia/terceros/prosystem/libretro-common/vfs/vfs_implementation.c.o
+[ 20%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/map-cache.c.o
+[ 20%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/libretro-common/streams/file_stream.c.o
+[ 20%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/serialize.c.o
+[ 20%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/168.c.o
+[ 20%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/libretro-common/compat/fopen_utf8.c.o
+[ 20%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartDFSC.cxx.o
+[ 20%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/floor1.c.o
+[ 20%] Building C object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro/cc_resampler.c.o
+[ 20%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/framing.c.o
+[ 20%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/libretro-common/compat/compat_strl.c.o
+[ 20%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/170.c.o
+[ 20%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/info.c.o
+[ 20%] Building C object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/compat/compat_posix_string.c.o
+[ 20%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/zstd/lib/common/entropy_common.c.o
+[ 20%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/174.c.o
+[ 20%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartDPC.cxx.o
+[ 20%] Building C object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/compat/compat_snprintf.c.o
+[ 20%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/zstd/lib/common/error_private.c.o
+[ 20%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/libretro-common/compat/compat_snprintf.c.o
+[ 21%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/zstd/lib/common/fse_decompress.c.o
+[ 21%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/sync.c.o
+[ 21%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartDPCPlus.cxx.o
+[ 21%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/thread.c.o
+[ 21%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/mapping0.c.o
+[ 21%] Building C object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/compat/compat_strcasestr.c.o
+[ 21%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/tile-cache.c.o
+[ 21%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/175.c.o
+[ 21%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/libretro-common/encodings/encoding_utf.c.o
+[ 21%] Building C object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/compat/compat_strl.c.o
+[ 21%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/mdct.c.o
+[ 21%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartE0.cxx.o
+[ 22%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/177.c.o
+[ 22%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/registry.c.o
+[ 22%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/zstd/lib/common/zstd_common.c.o
+[ 23%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/libretro-common/vfs/vfs_implementation.c.o
+[ 23%] Building C object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/compat/fopen_utf8.c.o
+[ 23%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/178.c.o
+[ 23%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/zstd/lib/common/xxhash.c.o
+[ 24%] Building C object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/encodings/encoding_utf.c.o
+[ 23%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/libretro-common/file/file_path.c.o
+[ 24%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartE7.cxx.o
+[ 24%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/zstd/lib/decompress/huf_decompress.c.o
+[ 24%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/core/timing.c.o
+[ 24%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/res012.c.o
+[ 24%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/libretro-common/time/rtime.c.o
+[ 24%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartEF.cxx.o
+[ 24%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/sm83/decoder.c.o
+[ 24%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/18.c.o
+[ 24%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/sm83/isa-sm83.c.o
+[ 24%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/182.c.o
+[ 24%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/sharedbook.c.o
+[ 24%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/zstd/lib/decompress/zstd_ddict.c.o
+[ 24%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartEnhanced.cxx.o
+[ 24%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/183.c.o
+[ 24%] Building C object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/file/file_path.c.o
+[ 24%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/zstd/lib/decompress/zstd_decompress.c.o
+[ 24%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/libretro-common/string/stdstring.c.o
+[ 24%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/synthesis.c.o
+[ 24%] Building C object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/file/file_path_io.c.o
+[ 24%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/deps/zstd/lib/decompress/zstd_decompress_block.c.o
+[ 24%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/libretro-common/compat/compat_posix_string.c.o
+[ 24%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartEFSC.cxx.o
+[ 24%] Building C object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/streams/file_stream.c.o
+[ 24%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/185.c.o
+[ 24%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/sm83/sm83.c.o
+[ 24%] Building C object CMakeFiles/neopop.dir/home/runner/work/Arcadelia/Arcadelia/terceros/ngp/mednafen/settings.c.o
+[ 24%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/vorbisfile.c.o
+[ 25%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartF0.cxx.o
+[ 25%] Building C object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/streams/file_stream_transforms.c.o
+[ 25%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/src/geo.c.o
+[ 26%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/audio.c.o
+[ 26%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/cheats.c.o
+[ 26%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/mednafen/tremor/window.c.o
+[ 26%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/186.c.o
+[ 26%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartF4.cxx.o
+[ 26%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/187.c.o
+[ 26%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/streams/file_stream.c.o
+[ 26%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/189.c.o
+[ 26%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/src/geo_cd.c.o
+[ 26%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartF4SC.cxx.o
+[ 26%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/core.c.o
+[ 26%] Building C object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/string/stdstring.c.o
+[ 27%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/streams/file_stream_transforms.c.o
+[ 27%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/src/geo_chd.c.o
+[ 27%] Building C object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/time/rtime.c.o
+[ 27%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/src/geo_cue.c.o
+[ 27%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/gb.c.o
+[ 27%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartF6.cxx.o
+[ 27%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/file/file_path.c.o
+[ 27%] Building C object CMakeFiles/gambatte.dir/home/runner/work/Arcadelia/Arcadelia/terceros/gambatte/libgambatte/libretro-common/vfs/vfs_implementation.c.o
+[ 27%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/input.c.o
+[ 27%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/190.c.o
+[ 27%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartF6SC.cxx.o
+[ 27%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/191.c.o
+[ 27%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/file/retro_dirent.c.o
+[ 27%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/src/geo_disc.c.o
+[ 27%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/193.c.o
+[ 27%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartF8.cxx.o
+[ 27%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/lists/string_list.c.o
+[ 27%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/io.c.o
+[ 28%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/src/geo_lc8951.c.o
+[ 28%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/mbc.c.o
+[ 28%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartF8SC.cxx.o
+[ 28%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/lists/dir_list.c.o
+[ 28%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/mbc/huc-3.c.o
+[ 28%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/src/geo_lspc.c.o
+[ 29%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/195.c.o
+[ 29%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartFA.cxx.o
+[ 29%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/mbc/licensed.c.o
+[ 29%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/196.c.o
+[ 29%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/compat/compat_strl.c.o
+[ 29%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/src/geo_m68k.c.o
+[ 29%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/199.c.o
+[ 29%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartFA2.cxx.o
+[ 29%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/compat/compat_snprintf.c.o
+[ 29%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/src/geo_memcard.c.o
+[ 29%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartFC.cxx.o
+[ 29%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/mbc/mbc.c.o
+[ 29%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/compat/compat_posix_string.c.o
+[ 29%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/205.c.o
+[ 29%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/src/geo_mixer.c.o
+[ 29%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartFE.cxx.o
+[ 29%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/mbc/pocket-cam.c.o
+[ 29%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/compat/compat_strcasestr.c.o
+[ 29%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/206_486.c.o
+[ 29%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/208.c.o
+[ 29%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/src/geo_neo.c.o
+[ 29%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/mbc/tama5.c.o
+[ 29%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/213.c.o
+[ 29%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartGL.cxx.o
+[ 29%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/src/geo_rtc.c.o
+[ 29%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartMC.cxx.o
+[ 29%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/compat/fopen_utf8.c.o
+[ 29%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/mbc/unlicensed.c.o
+[ 29%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/src/geo_serial.c.o
+[ 29%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/encodings/encoding_utf.c.o
+[ 31%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/memory.c.o
+[ 31%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/encodings/encoding_crc32.c.o
+[ 30%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartMDM.cxx.o
+[ 31%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/overrides.c.o
+[ 31%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/218.c.o
+[ 31%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/src/geo_vfs.c.o
+[ 31%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/21_22_23_25.c.o
+[ 31%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartMVC.cxx.o
+[ 31%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/serialize.c.o
+[ 31%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartSB.cxx.o
+[ 31%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/src/geo_ymfm.c.o
+[ 31%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/222.c.o
+[ 32%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/memmap/memalign.c.o
+[ 32%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/src/geo_z80.c.o
+[ 32%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/225.c.o
+[ 32%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/string/stdstring.c.o
+[ 32%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/time/rtime.c.o
+[ 32%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartTVBoy.cxx.o
+[ 32%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/src/m68k/m68kcpu.c.o
+[ 32%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/renderers/cache-set.c.o
+[ 32%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartUA.cxx.o
+[ 32%] Building C object CMakeFiles/pcefast.dir/home/runner/work/Arcadelia/Arcadelia/terceros/pcefast/libretro-common/vfs/vfs_implementation.c.o
+[ 32%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/renderers/software.c.o
+[ 32%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/src/m68k/m68kops.c.o
+[ 32%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/228.c.o
+[ 32%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CartX07.cxx.o
+[ 32%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/sio.c.o
+[ 32%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/230.c.o
+[ 32%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/CompuMate.cxx.o
+[ 32%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/timer.c.o
+[ 33%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/src/ymfm/ymfm_adpcm.c.o
+[ 34%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/232.c.o
+[ 34%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/src/ymfm/ymfm_opn.c.o
+[ 34%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/src/ymfm/ymfm_ssg.c.o
+[ 34%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/233.c.o
+[ 34%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/234.c.o
+[ 34%] Building C object CMakeFiles/geolith.dir/home/runner/work/Arcadelia/Arcadelia/terceros/geolith/src/z80/z80.c.o
+[ 34%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/235.c.o
+[ 34%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gb/video.c.o
+[ 34%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Console.cxx.o
+[ 34%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/arm/arm.c.o
+[ 34%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Control.cxx.o
+[ 34%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/arm/decoder-arm.c.o
+[ 34%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Driving.cxx.o
+[ 34%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/236.c.o
+[ 34%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Genesis.cxx.o
+[ 34%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/237.c.o
+[ 34%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/239.c.o
+[ 34%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/arm/decoder.c.o
+[ 34%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/242.c.o
+[ 34%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/arm/decoder-thumb.c.o
+[ 34%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/arm/isa-arm.c.o
+[ 34%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Joystick.cxx.o
+[ 35%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Keyboard.cxx.o
+[ 35%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/KidVid.cxx.o
+[ 36%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/arm/isa-thumb.c.o
+[ 36%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/M6502.cxx.o
+[ 36%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/244.c.o
+[ 36%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/246.c.o
+[ 36%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/audio.c.o
+[ 36%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/252_253.c.o
+[ 36%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/bios.c.o
+[ 36%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/M6532.cxx.o
+[ 36%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/MD5.cxx.o
+[ 36%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/265.c.o
+[ 36%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/cart/ereader.c.o
+[ 36%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/266.c.o
+[ 36%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/MindLink.cxx.o
+[ 37%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/267.c.o
+[ 37%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/cart/gpio.c.o
+[ 37%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/cart/matrix.c.o
+[ 37%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/MT24LC256.cxx.o
+[ 37%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/268.c.o
+[ 37%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/NullDev.cxx.o
+[ 37%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Paddles.cxx.o
+[ 37%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/269.c.o
+[ 37%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/cart/unlicensed.c.o
+[ 37%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/QuadTari.cxx.o
+[ 37%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/272.c.o
+[ 37%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/cart/vfame.c.o
+[ 37%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/273.c.o
+[ 37%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/277.c.o
+[ 37%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Props.cxx.o
+[ 37%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/cheats.c.o
+[ 37%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/PropsSet.cxx.o
+[ 37%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/cheats/codebreaker.c.o
+[ 37%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Random.cxx.o
+[ 37%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/cheats/gameshark.c.o
+[ 37%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/28.c.o
+[ 38%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/SaveKey.cxx.o
+[ 38%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/280.c.o
+[ 38%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/283.c.o
+[ 38%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/cheats/parv3.c.o
+[ 39%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/core.c.o
+[ 39%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/dma.c.o
+[ 39%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Serializer.cxx.o
+[ 39%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/285.c.o
+[ 39%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Settings.cxx.o
+[ 39%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/291.c.o
+[ 39%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/293.c.o
+[ 39%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/StateManager.cxx.o
+[ 39%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/gba.c.o
+[ 39%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/hle-bios.c.o
+[ 39%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Switches.cxx.o
+[ 40%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/294.c.o
+[ 40%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/System.cxx.o
+[ 40%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/298.c.o
+[ 40%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/input.c.o
+[ 40%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/301.c.o
+[ 40%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/TIA.cxx.o
+[ 40%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/io.c.o
+[ 40%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/memory.c.o
+[ 40%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/overrides.c.o
+[ 40%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/308.c.o
+[ 40%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/TIASnd.cxx.o
+[ 40%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/31.c.o
+[ 40%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/TIATables.cxx.o
+[ 40%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/310.c.o
+[ 40%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/TrackBall.cxx.o
+[ 40%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/renderers/cache-set.c.o
+[ 40%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/renderers/common.c.o
+[ 40%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/319.c.o
+[ 40%] Building CXX object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/libretro.cxx.o
+[ 40%] Building C object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/stella/src/emucore/Thumbulator.c.o
+[ 40%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/renderers/gl.c.o
+[ 40%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/32.c.o
+[ 40%] Building C object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/compat/compat_posix_string.c.o
+[ 40%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/321.c.o
+[ 40%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/renderers/software-bg.c.o
+[ 40%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/renderers/software-mode0.c.o
+[ 40%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/326.c.o
+[ 41%] Building C object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/compat/compat_strcasestr.c.o
+[ 41%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/33.c.o
+[ 41%] Building C object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/compat/compat_snprintf.c.o
+[ 42%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/renderers/software-obj.c.o
+[ 42%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/330.c.o
+[ 42%] Building C object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/compat/compat_strl.c.o
+[ 42%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/renderers/video-software.c.o
+[ 42%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/334.c.o
+[ 42%] Building C object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/compat/fopen_utf8.c.o
+[ 42%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/savedata.c.o
+[ 42%] Building C object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/encodings/encoding_utf.c.o
+[ 42%] Building C object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/file/file_path.c.o
+[ 42%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/serialize.c.o
+[ 43%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/34.c.o
+[ 43%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/sharkport.c.o
+[ 43%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/340.c.o
+[ 43%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/341.c.o
+[ 43%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/sio.c.o
+[ 43%] Building C object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/file/file_path_io.c.o
+[ 43%] Building C object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/time/rtime.c.o
+[ 43%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/343.c.o
+[ 43%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/sio/gbp.c.o
+[ 43%] Building C object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/streams/file_stream.c.o
+[ 43%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/351.c.o
+[ 43%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/352.c.o
+[ 43%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/timer.c.o
+[ 43%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/353.c.o
+[ 43%] Building C object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/streams/file_stream_transforms.c.o
+[ 43%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/gba/video.c.o
+[ 43%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/circle-buffer.c.o
+[ 43%] Building C object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/string/stdstring.c.o
+[ 43%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/354.c.o
+[ 43%] Building C object CMakeFiles/stella.dir/home/runner/work/Arcadelia/Arcadelia/terceros/stella2014/libretro-common/vfs/vfs_implementation.c.o
+[ 43%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/355.c.o
+[ 43%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/configuration.c.o
+[ 43%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/356.c.o
+[ 43%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/357.c.o
+[ 43%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/crc32.c.o
+[ 43%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/formatting.c.o
+[ 43%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/359.c.o
+[ 44%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/gbk-table.c.o
+[ 44%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/360.c.o
+[ 44%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/hash.c.o
+[ 45%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/361.c.o
+[ 45%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/362.c.o
+[ 45%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/md5.c.o
+[ 45%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/363.c.o
+[ 45%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/sha1.c.o
+[ 45%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/string.c.o
+[ 45%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/364.c.o
+[ 45%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/366.c.o
+[ 45%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/367.c.o
+[ 45%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/table.c.o
+[ 45%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/vector.c.o
+[ 45%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/368.c.o
+[ 45%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/vfs.c.o
+[ 45%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/369.c.o
+[ 45%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/370.c.o
+[ 45%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/audio-buffer.c.o
+[ 45%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/372.c.o
+[ 45%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/375.c.o
+[ 45%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/convolve.c.o
+[ 45%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/elf-read.c.o
+[ 45%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/376.c.o
+[ 45%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/geometry.c.o
+[ 45%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/377.c.o
+[ 46%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/image.c.o
+[ 47%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/378.c.o
+[ 47%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/image/export.c.o
+[ 47%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/379.c.o
+[ 47%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/image/font.c.o
+[ 47%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/380.c.o
+[ 47%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/382.c.o
+[ 47%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/image/png-io.c.o
+[ 47%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/patch.c.o
+[ 47%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/patch-fast.c.o
+[ 47%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/383.c.o
+[ 47%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/patch-ips.c.o
+[ 47%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/384.c.o
+[ 47%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/389.c.o
+[ 47%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/390.c.o
+[ 47%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/patch-ups.c.o
+[ 47%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/391.c.o
+[ 47%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/ring-fifo.c.o
+[ 47%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/393.c.o
+[ 47%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/sfo.c.o
+[ 47%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/395.c.o
+[ 47%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/text-codec.c.o
+[ 47%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/396.c.o
+[ 47%] Building C object mgba/CMakeFiles/mgba_libretro.dir/version.c.o
+[ 47%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/vfs/vfs-mem.c.o
+[ 48%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/398.c.o
+[ 49%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/vfs/vfs-fifo.c.o
+[ 49%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/399.c.o
+[ 49%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/vfs/vfs-fd.c.o
+[ 49%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/40.c.o
+[ 49%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/400.c.o
+[ 49%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/platform/posix/memory.c.o
+[ 49%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/inih/ini.c.o
+[ 49%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/401.c.o
+[ 49%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/vfs/vfs-dirent.c.o
+[ 49%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/403.c.o
+[ 49%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/406.c.o
+[ 49%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/util/vfs/vfs-lzma.c.o
+[ 49%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/7zAlloc.c.o
+[ 49%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/7zArcIn.c.o
+[ 49%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/41.c.o
+[ 49%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/410.c.o
+[ 49%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/7zBuf.c.o
+[ 49%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/411.c.o
+[ 49%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/411120-c.c.o
+[ 49%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/7zBuf2.c.o
+[ 49%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/7zCrc.c.o
+[ 49%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/7zCrcOpt.c.o
+[ 49%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/412.c.o
+[ 49%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/413.c.o
+[ 49%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/7zDec.c.o
+[ 50%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/414.c.o
+[ 50%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/416.c.o
+[ 51%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/CpuArch.c.o
+[ 51%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/Delta.c.o
+[ 51%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/LzmaDec.c.o
+[ 51%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/417.c.o
+[ 51%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/Lzma2Dec.c.o
+[ 51%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/418.c.o
+[ 51%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/42.c.o
+[ 51%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/Bra.c.o
+[ 51%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/Bra86.c.o
+[ 51%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/BraIA64.c.o
+[ 51%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/420.c.o
+[ 51%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/428.c.o
+[ 51%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/Bcj2.c.o
+[ 51%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/43.c.o
+[ 51%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/Ppmd7.c.o
+[ 51%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/Ppmd7Dec.c.o
+[ 51%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/430.c.o
+[ 51%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/7zFile.c.o
+[ 51%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/431.c.o
+[ 51%] Linking C shared library libprosystem.so
+[ 51%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/432.c.o
+[ 51%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/third-party/lzma/7zStream.c.o
+[ 51%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/platform/libretro/libretro-audio.c.o
+[ 51%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/433.c.o
+[ 52%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/platform/libretro/libretro-vfs.c.o
+[ 52%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/434.c.o
+[ 53%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/437.c.o
+[ 53%] Building C object mgba/CMakeFiles/mgba_libretro.dir/src/platform/libretro/libretro.c.o
+[ 53%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/438.c.o
+[ 53%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/439.c.o
+[ 53%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/441.c.o
+[ 53%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/443.c.o
+[ 53%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/444.c.o
+[ 53%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/445.c.o
+[ 53%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/446.c.o
+[ 53%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/447.c.o
+[ 53%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/448.c.o
+[ 53%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/449.c.o
+[ 53%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/450.c.o
+[ 53%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/451.c.o
+[ 54%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/452.c.o
+[ 54%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/453.c.o
+[ 54%] Built target prosystem
+[ 54%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/454.c.o
+[ 54%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/455.c.o
+[ 54%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/456.c.o
+[ 54%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/457.c.o
+[ 54%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/458.c.o
+[ 54%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/46.c.o
+[ 54%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/460.c.o
+[ 54%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/461.c.o
+[ 54%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/463.c.o
+[ 54%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/465.c.o
+[ 55%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/466.c.o
+[ 55%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/467.c.o
+[ 55%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/468.c.o
+[ 55%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/471.c.o
+[ 55%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/473.c.o
+[ 55%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/474.c.o
+[ 55%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/475.c.o
+[ 55%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/476.c.o
+[ 55%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/478.c.o
+[ 55%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/480.c.o
+[ 55%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/482.c.o
+[ 55%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/483.c.o
+[ 55%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/484.c.o
+[ 56%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/485.c.o
+[ 56%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/487.c.o
+[ 56%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/489.c.o
+[ 56%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/490.c.o
+[ 56%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/491.c.o
+[ 56%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/492.c.o
+[ 56%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/493.c.o
+[ 56%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/494.c.o
+[ 56%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/495.c.o
+[ 56%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/498.c.o
+[ 56%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/499.c.o
+[ 56%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/50.c.o
+[ 56%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/500.c.o
+[ 57%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/501.c.o
+[ 57%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/502.c.o
+[ 57%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/503.c.o
+[ 57%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/504.c.o
+[ 57%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/505.c.o
+[ 57%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/506.c.o
+[ 57%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/507.c.o
+[ 57%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/508.c.o
+[ 57%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/509.c.o
+[ 57%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/51.c.o
+[ 57%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/510.c.o
+[ 57%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/511.c.o
+[ 57%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/512.c.o
+[ 58%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/514.c.o
+[ 58%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/516.c.o
+[ 58%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/518.c.o
+[ 58%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/520.c.o
+[ 58%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/524.c.o
+[ 58%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/525.c.o
+[ 58%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/527.c.o
+[ 58%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/528.c.o
+[ 58%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/529.c.o
+[ 58%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/530.c.o
+[ 58%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/533.c.o
+[ 58%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/536.c.o
+[ 59%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/537.c.o
+[ 59%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/539.c.o
+[ 59%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/542.c.o
+[ 59%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/544.c.o
+[ 59%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/545.c.o
+[ 59%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/546.c.o
+[ 59%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/548.c.o
+[ 59%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/549.c.o
+[ 59%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/554.c.o
+[ 59%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/556.c.o
+[ 59%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/557.c.o
+[ 59%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/558.c.o
+[ 59%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/559.c.o
+[ 60%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/563.c.o
+[ 60%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/564.c.o
+[ 60%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/565.c.o
+[ 60%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/566.c.o
+[ 60%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/567.c.o
+[ 60%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/568.c.o
+[ 60%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/569.c.o
+[ 60%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/57.c.o
+[ 60%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/570.c.o
+[ 60%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/571.c.o
+[ 60%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/572.c.o
+[ 60%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/573.c.o
+[ 60%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/574.c.o
+[ 61%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/575.c.o
+[ 61%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/576.c.o
+[ 61%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/577.c.o
+[ 61%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/578.c.o
+[ 61%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/579.c.o
+[ 61%] Linking C shared library ../libmgba.so
+[ 61%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/580.c.o
+[ 61%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/581.c.o
+[ 61%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/582.c.o
+[ 61%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/583.c.o
+[ 61%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/584.c.o
+[ 61%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/585.c.o
+[ 61%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/586.c.o
+[ 62%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/587.c.o
+[ 62%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/588.c.o
+[ 62%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/589.c.o
+[ 62%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/590.c.o
+[ 62%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/591.c.o
+[ 62%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/592.c.o
+[ 62%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/594.c.o
+[ 62%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/595.c.o
+[ 62%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/596.c.o
+[ 62%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/597.c.o
+[ 62%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/598.c.o
+[ 62%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/599.c.o
+[ 62%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/60.c.o
+[ 63%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/603-5052.c.o
+[ 63%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/603.c.o
+[ 63%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/605.c.o
+[ 63%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/606.c.o
+[ 63%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/607.c.o
+[ 63%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/608.c.o
+[ 63%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/609.c.o
+[ 63%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/610.c.o
+[ 63%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/611.c.o
+[ 63%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/612.c.o
+[ 63%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/613.c.o
+[ 63%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/614.c.o
+[ 63%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/615.c.o
+[ 64%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/616.c.o
+[ 64%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/617.c.o
+[ 64%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/618.c.o
+[ 64%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/619.c.o
+[ 64%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/62.c.o
+[ 64%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/620.c.o
+[ 64%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/621.c.o
+[ 64%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/622.c.o
+[ 64%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/623.c.o
+[ 64%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/624.c.o
+[ 64%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/625.c.o
+[ 64%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/626.c.o
+[ 64%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/627.c.o
+[ 65%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/628.c.o
+[ 65%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/629.c.o
+[ 65%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/630.c.o
+[ 65%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/631.c.o
+[ 65%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/632.c.o
+[ 65%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/633.c.o
+[ 65%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/634.c.o
+[ 65%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/635.c.o
+[ 65%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/636.c.o
+[ 65%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/637.c.o
+[ 65%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/638.c.o
+[ 65%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/639.c.o
+[ 66%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/640.c.o
+[ 66%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/65.c.o
+[ 66%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/67.c.o
+[ 66%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/68.c.o
+[ 66%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/69.c.o
+[ 66%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/6_8_12_17_561_562.c.o
+[ 66%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/71.c.o
+[ 66%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/72.c.o
+[ 66%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/77.c.o
+[ 66%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/79.c.o
+[ 66%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/80.c.o
+[ 66%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/81.c.o
+[ 66%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/8237.c.o
+[ 67%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/82_552.c.o
+[ 67%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/830118C.c.o
+[ 67%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/830134C.c.o
+[ 67%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/83_264.c.o
+[ 67%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/88.c.o
+[ 67%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/8in1.c.o
+[ 67%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/91.c.o
+[ 67%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/96.c.o
+[ 67%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/99.c.o
+[ 67%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/BMW8544.c.o
+[ 67%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/KG256.c.o
+[ 67%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/KS7012.c.o
+[ 67%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/KS7013.c.o
+[ 68%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/KS7016.c.o
+[ 68%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/KS7017.c.o
+[ 68%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/KS7030.c.o
+[ 68%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/KS7031.c.o
+[ 68%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/KS7032.c.o
+[ 68%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/KS7037.c.o
+[ 68%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/KS7057.c.o
+[ 68%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/SA-9602B.c.o
+[ 68%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/__dummy_mapper.c.o
+[ 68%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/__serial.c.o
+[ 68%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/a9746.c.o
+[ 68%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/ac-08.c.o
+[ 68%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/addrlatch.c.o
+[ 69%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_fme7.c.o
+[ 69%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_h3001.c.o
+[ 69%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_latch.c.o
+[ 69%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_mmc1.c.o
+[ 69%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_mmc2and4.c.o
+[ 69%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_mmc3.c.o
+[ 69%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_n118.c.o
+[ 69%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_pt8154.c.o
+[ 69%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_qj.c.o
+[ 69%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_tc3294.c.o
+[ 69%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_vrc1.c.o
+[ 69%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_vrc2and4.c.o
+[ 70%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_vrc3.c.o
+[ 70%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_vrc6.c.o
+[ 70%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/asic_vrc7.c.o
+[ 70%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bandai.c.o
+[ 70%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bb.c.o
+[ 70%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bj56.c.o
+[ 70%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bmc42in1r.c.o
+[ 70%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bmc60311c.c.o
+[ 70%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/SDL.c.o
+[ 70%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/SDL_assert.c.o
+[ 70%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bmc64in1nr.c.o
+[ 70%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bmc80013b.c.o
+[ 70%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/SDL_error.c.o
+[ 70%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bmc830425C4391t.c.o
+[ 70%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bmcctc09.c.o
+[ 70%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/SDL_guid.c.o
+[ 70%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/SDL_hashtable.c.o
+[ 70%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bmcgamecard.c.o
+[ 70%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/SDL_hints.c.o
+[ 71%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bmck3006.c.o
+[ 71%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/SDL_list.c.o
+[ 71%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bmck3033.c.o
+[ 71%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/SDL_log.c.o
+[ 71%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bmcl6in1.c.o
+[ 71%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/SDL_properties.c.o
+[ 71%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bonza.c.o
+[ 71%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/SDL_utils.c.o
+[ 71%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/bs-5.c.o
+[ 71%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/cartram.c.o
+[ 71%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/atomic/SDL_atomic.c.o
+[ 72%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/atomic/SDL_spinlock.c.o
+[ 72%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/cheapocabra.c.o
+[ 72%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/coolgirl.c.o
+[ 72%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/audio/SDL_audio.c.o
+[ 72%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/datalatch.c.o
+[ 72%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/audio/SDL_audiocvt.c.o
+[ 72%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/dream.c.o
+[ 72%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/audio/SDL_audiodev.c.o
+[ 72%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/audio/SDL_audioqueue.c.o
+[ 72%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/edu2000.c.o
+[ 72%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/eeprom_24C0x.c.o
+[ 72%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/audio/SDL_audioresample.c.o
+[ 72%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/audio/SDL_audiotypecvt.c.o
+[ 72%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/eeprom_93Cx6.c.o
+[ 72%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/audio/SDL_mixer.c.o
+[ 73%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/eh8813a.c.o
+[ 73%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/audio/SDL_wave.c.o
+[ 73%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/emu2413.c.o
+[ 73%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/et-100.c.o
+[ 73%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/camera/SDL_camera.c.o
+[ 73%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/core/SDL_core_unsupported.c.o
+[ 73%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/et-4320.c.o
+[ 73%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/f-15.c.o
+[ 73%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/cpuinfo/SDL_cpuinfo.c.o
+[ 73%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/famicombox.c.o
+[ 74%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_categories.c.o
+[ 74%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_clipboardevents.c.o
+[ 74%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/faridunrom.c.o
+[ 74%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/fifo.c.o
+[ 74%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/fk23c.c.o
+[ 74%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_displayevents.c.o
+[ 74%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/flashrom.c.o
+[ 74%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_dropevents.c.o
+[ 74%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/gn26.c.o
+[ 74%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_events.c.o
+[ 74%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/h2288.c.o
+[ 75%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/hp10xx_hp20xx.c.o
+[ 75%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_eventwatch.c.o
+[ 75%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/hp898f.c.o
+[ 75%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_keyboard.c.o
+[ 75%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/inx007t.c.o
+[ 75%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_keymap.c.o
+[ 75%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/jyasic.c.o
+[ 75%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_keysym_to_keycode.c.o
+[ 75%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/karaoke.c.o
+[ 75%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/kof97.c.o
+[ 75%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_keysym_to_scancode.c.o
+[ 75%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/latch.c.o
+[ 75%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_mouse.c.o
+[ 75%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/le05.c.o
+[ 75%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_pen.c.o
+[ 75%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/lh32.c.o
+[ 75%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_quit.c.o
+[ 75%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/lh51.c.o
+[ 75%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/lh53.c.o
+[ 76%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_scancode_tables.c.o
+[ 76%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_touch.c.o
+[ 76%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/malee.c.o
+[ 76%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/mihunche.c.o
+[ 77%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/mmc1.c.o
+[ 77%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/SDL_windowevents.c.o
+[ 77%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/events/imKStoUCS.c.o
+[ 77%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/mmc2and4.c.o
+[ 77%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/mmc3.c.o
+[ 77%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/mmc5.c.o
+[ 77%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/filesystem/SDL_filesystem.c.o
+[ 77%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/gpu/SDL_gpu.c.o
+[ 77%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/haptic/SDL_haptic.c.o
+[ 77%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/msm6585.c.o
+[ 77%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/hidapi/SDL_hidapi.c.o
+[ 77%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/n106.c.o
+[ 77%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/n625092.c.o
+[ 77%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/io/SDL_asyncio.c.o
+[ 77%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/io/SDL_iostream.c.o
+[ 77%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/io/generic/SDL_asyncio_generic.c.o
+[ 77%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/novel.c.o
+[ 77%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/onebus.c.o
+[ 77%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/pec-586.c.o
+[ 77%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/pic16c5x.c.o
+[ 77%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/SDL_gamepad.c.o
+[ 77%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/resetnromxin1.c.o
+[ 78%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/SDL_joystick.c.o
+[ 78%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/SDL_steam_virtual_gamepad.c.o
+[ 78%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/resettxrom.c.o
+[ 79%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/rt-01.c.o
+[ 79%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/sachen.c.o
+[ 79%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/sheroes.c.o
+[ 79%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/controller_type.c.o
+[ 79%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/locale/SDL_locale.c.o
+[ 79%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/main/SDL_main_callbacks.c.o
+[ 79%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/subor.c.o
+[ 79%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/super40in1.c.o
+[ 79%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/main/SDL_runapp.c.o
+[ 79%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/supervision.c.o
+[ 79%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/misc/SDL_libusb.c.o
+[ 79%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/misc/SDL_url.c.o
+[ 79%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/t-227-1.c.o
+[ 79%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/t-262.c.o
+[ 79%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/tengen.c.o
+[ 79%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/power/SDL_power.c.o
+[ 79%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/SDL_render.c.o
+[ 79%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/transformer.c.o
+[ 79%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/txcchip.c.o
+[ 79%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/SDL_render_unsupported.c.o
+[ 79%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/unrom512.c.o
+[ 79%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/SDL_yuv_sw.c.o
+[ 79%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/direct3d/SDL_render_d3d.c.o
+[ 79%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/vrc1.c.o
+[ 80%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/vrc3.c.o
+[ 81%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/direct3d/SDL_shaders_d3d.c.o
+[ 81%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/vrc6.c.o
+[ 81%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/vrc7.c.o
+[ 81%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/direct3d11/SDL_render_d3d11.c.o
+[ 81%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/direct3d11/SDL_shaders_d3d11.c.o
+[ 81%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/vrc7p.c.o
+[ 81%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/direct3d12/SDL_render_d3d12.c.o
+[ 81%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/boards/vrcirq.c.o
+[ 81%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/input/arkanoid.c.o
+[ 81%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/direct3d12/SDL_shaders_d3d12.c.o
+[ 81%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/gpu/SDL_pipeline_gpu.c.o
+[ 81%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/gpu/SDL_render_gpu.c.o
+[ 81%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/input/bbox.c.o
+[ 81%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/input/bworld.c.o
+[ 81%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/input/cursor.c.o
+[ 81%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/gpu/SDL_shaders_gpu.c.o
+[ 81%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/input/fkb.c.o
+[ 81%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/ngage/SDL_render_ngage.c.o
+[ 81%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/input/ftrainer.c.o
+[ 81%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/opengl/SDL_render_gl.c.o
+[ 81%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/input/hypershot.c.o
+[ 81%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/opengl/SDL_shaders_gl.c.o
+[ 82%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/input/mahjong.c.o
+[ 82%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/opengles2/SDL_render_gles2.c.o
+[ 82%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/input/mouse.c.o
+[ 82%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/opengles2/SDL_shaders_gles2.c.o
+[ 83%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/ps2/SDL_render_ps2.c.o
+[ 83%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/input/oekakids.c.o
+[ 83%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/psp/SDL_render_psp.c.o
+[ 83%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/input/pec586kb.c.o
+[ 83%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/input/powerpad.c.o
+[ 83%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/input/quiz.c.o
+[ 83%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/software/SDL_blendfillrect.c.o
+[ 83%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/software/SDL_blendline.c.o
+[ 83%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/software/SDL_blendpoint.c.o
+[ 83%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/input/shadow.c.o
+[ 83%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/input/suborkb.c.o
+[ 83%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/input/toprider.c.o
+[ 83%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/software/SDL_drawline.c.o
+[ 83%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/software/SDL_drawpoint.c.o
+[ 83%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/input/zapper.c.o
+[ 83%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/software/SDL_render_sw.c.o
+[ 83%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/cart.c.o
+[ 83%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/cheat.c.o
+[ 83%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/software/SDL_triangle.c.o
+[ 83%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/vitagxm/SDL_render_vita_gxm.c.o
+[ 83%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/crc32.c.o
+[ 84%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/fceu-endian.c.o
+[ 84%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/vitagxm/SDL_render_vita_gxm_memory.c.o
+[ 84%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/fceu-memory.c.o
+[ 84%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/vitagxm/SDL_render_vita_gxm_tools.c.o
+[ 84%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/fceu.c.o
+[ 84%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/vulkan/SDL_render_vulkan.c.o
+[ 84%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/fds.c.o
+[ 84%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/fds_apu.c.o
+[ 85%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/render/vulkan/SDL_shaders_vulkan.c.o
+[ 85%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/file.c.o
+[ 85%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/filter.c.o
+[ 85%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/sensor/SDL_sensor.c.o
+[ 85%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_crc16.c.o
+[ 85%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/general.c.o
+[ 85%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/input.c.o
+[ 85%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_crc32.c.o
+[ 85%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/md5.c.o
+[ 85%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_getenv.c.o
+lto-wrapper: warning: using serial compilation of 16 LTRANS jobs
+[ 85%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_iconv.c.o
+[ 85%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/nsf.c.o
+[ 85%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/palette.c.o
+[ 85%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_malloc.c.o
+[ 85%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/ppu.c.o
+[ 85%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_memcpy.c.o
+[ 85%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_memmove.c.o
+[ 86%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/sound.c.o
+[ 86%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_memset.c.o
+[ 86%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/state.c.o
+[ 86%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/video.c.o
+[ 86%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_mslibc.c.o
+[ 86%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_murmur3.c.o
+[ 87%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_qsort.c.o
+[ 87%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/vsuni.c.o
+[ 87%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/ines.c.o
+[ 87%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/unif.c.o
+[ 87%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_random.c.o
+[ 87%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_stdlib.c.o
+[ 87%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_string.c.o
+[ 87%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/x6502.c.o
+[ 87%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro.c.o
+[ 87%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro_dipswitch.c.o
+[ 87%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_strtokr.c.o
+[ 87%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/storage/SDL_storage.c.o
+[ 87%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/thread/SDL_thread.c.o
+[ 87%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/compat/compat_posix_string.c.o
+[ 87%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/compat/compat_snprintf.c.o
+[ 87%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/compat/compat_strcasestr.c.o
+[ 87%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/time/SDL_time.c.o
+[ 87%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/timer/SDL_timer.c.o
+[ 87%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/compat/compat_strl.c.o
+[ 88%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/compat/fopen_utf8.c.o
+[ 88%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_RLEaccel.c.o
+[ 88%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/encodings/encoding_crc32.c.o
+[ 88%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/encodings/encoding_utf.c.o
+[ 88%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_blit.c.o
+[ 88%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_blit_0.c.o
+[ 88%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/features/features_cpu.c.o
+[ 88%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_blit_1.c.o
+[ 88%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/file/file_path.c.o
+[ 88%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/file/file_path_io.c.o
+[ 89%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_blit_A.c.o
+[ 89%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_blit_N.c.o
+[ 89%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/streams/file_stream.c.o
+[ 89%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/string/rstrtod.c.o
+[ 89%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_blit_auto.c.o
+[ 89%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/string/stdstring.c.o
+[ 89%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_blit_copy.c.o
+[ 89%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_blit_slow.c.o
+[ 89%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/time/rtime.c.o
+[ 89%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_bmp.c.o
+[ 89%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_clipboard.c.o
+[ 89%] Building C object CMakeFiles/fceumm.dir/home/runner/work/Arcadelia/Arcadelia/terceros/fceumm/src/drivers/libretro/libretro-common/vfs/vfs_implementation.c.o
+[ 89%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_egl.c.o
+[ 89%] Linking C shared library libpcefast.so
+[ 89%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_fillrect.c.o
+[ 89%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_pixels.c.o
+[ 89%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_rect.c.o
+[ 89%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_rotate.c.o
+[ 89%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_stb.c.o
+[ 90%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_stretch.c.o
+[ 90%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_surface.c.o
+[ 90%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_video.c.o
+[ 90%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_video_unsupported.c.o
+[ 90%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_vulkan_utils.c.o
+[ 90%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/SDL_yuv.c.o
+[ 90%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/yuv2rgb/yuv_rgb_lsx.c.o
+[ 90%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/yuv2rgb/yuv_rgb_sse.c.o
+[ 90%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/yuv2rgb/yuv_rgb_std.c.o
+[ 90%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/e_atan2.c.o
+[ 90%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/e_exp.c.o
+[ 90%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/e_fmod.c.o
+[ 90%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/e_log.c.o
+[ 91%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/e_log10.c.o
+[ 91%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/e_pow.c.o
+[ 91%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/e_rem_pio2.c.o
+[ 91%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/e_sqrt.c.o
+[ 91%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/k_cos.c.o
+[ 91%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/k_rem_pio2.c.o
+[ 91%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/k_sin.c.o
+[ 91%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/k_tan.c.o
+[ 91%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_atan.c.o
+[ 91%] Built target pcefast
+[ 91%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_copysign.c.o
+[ 91%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_cos.c.o
+[ 91%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_fabs.c.o
+[ 92%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_floor.c.o
+[ 92%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_isinf.c.o
+[ 92%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_isinff.c.o
+[ 92%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_isnan.c.o
+[ 92%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_isnanf.c.o
+[ 92%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_modf.c.o
+[ 92%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_scalbn.c.o
+[ 92%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_sin.c.o
+[ 92%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/libm/s_tan.c.o
+[ 92%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/loadso/dlopen/SDL_sysloadso.c.o
+[ 92%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/virtual/SDL_virtualjoystick.c.o
+[ 92%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/core/unix/SDL_appid.c.o
+[ 92%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/core/unix/SDL_fribidi.c.o
+[ 93%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/core/unix/SDL_gtk.c.o
+[ 93%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/core/unix/SDL_libthai.c.o
+[ 93%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/core/unix/SDL_poll.c.o
+[ 93%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/haptic/linux/SDL_syshaptic.c.o
+[ 93%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/core/linux/SDL_dbus.c.o
+[ 93%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/core/linux/SDL_system_theme.c.o
+[ 93%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/core/linux/SDL_progressbar.c.o
+[ 93%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/core/linux/SDL_ime.c.o
+[ 93%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/core/linux/SDL_fcitx.c.o
+[ 93%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/core/linux/SDL_udev.c.o
+[ 93%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/core/linux/SDL_evdev.c.o
+[ 93%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/core/linux/SDL_evdev_kbd.c.o
+[ 93%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/core/linux/SDL_evdev_capabilities.c.o
+[ 94%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/core/linux/SDL_threadprio.c.o
+[ 94%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_8bitdo.c.o
+[ 94%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_combined.c.o
+[ 94%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_flydigi.c.o
+[ 94%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_gamecube.c.o
+[ 94%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_gip.c.o
+[ 94%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_lg4ff.c.o
+[ 94%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_luna.c.o
+[ 94%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_ps3.c.o
+[ 94%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_ps4.c.o
+[ 94%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_ps5.c.o
+[ 94%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_rumble.c.o
+[ 95%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_shield.c.o
+[ 95%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_sinput.c.o
+[ 95%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_stadia.c.o
+[ 95%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_steam.c.o
+[ 95%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_steam_hori.c.o
+[ 95%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_steam_triton.c.o
+[ 95%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_steamdeck.c.o
+[ 95%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_switch.c.o
+[ 95%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_switch2.c.o
+[ 95%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_wii.c.o
+[ 95%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360.c.o
+[ 95%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360w.c.o
+[ 95%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_xboxone.c.o
+[ 96%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_zuiki.c.o
+[ 96%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapijoystick.c.o
+[ 96%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_report_descriptor.c.o
+[ 96%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/haptic/hidapi/SDL_hidapihaptic.c.o
+[ 96%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/haptic/hidapi/SDL_hidapihaptic_lg4ff.c.o
+[ 96%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/joystick/linux/SDL_sysjoystick.c.o
+[ 96%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/thread/pthread/SDL_systhread.c.o
+[ 96%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/thread/pthread/SDL_sysmutex.c.o
+[ 96%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/thread/pthread/SDL_syscond.c.o
+[ 96%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/thread/pthread/SDL_sysrwlock.c.o
+[ 96%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/thread/pthread/SDL_systls.c.o
+[ 96%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/thread/pthread/SDL_syssem.c.o
+[ 96%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/misc/unix/SDL_sysurl.c.o
+[ 97%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/locale/unix/SDL_syslocale.c.o
+[ 97%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/filesystem/unix/SDL_sysfilesystem.c.o
+[ 97%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/storage/generic/SDL_genericstorage.c.o
+[ 97%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/storage/steam/SDL_steamstorage.c.o
+[ 97%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/filesystem/posix/SDL_sysfsops.c.o
+[ 97%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/time/unix/SDL_systime.c.o
+[ 97%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/timer/unix/SDL_systimer.c.o
+[ 97%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/dialog/SDL_dialog.c.o
+[ 97%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/dialog/unix/SDL_zenitymessagebox.c.o
+[ 97%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/process/SDL_process.c.o
+[ 97%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/process/posix/SDL_posixprocess.c.o
+[ 97%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/tray/SDL_tray_utils.c.o
+[ 97%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/audio/dummy/SDL_dummyaudio.c.o
+[ 98%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/dummy/SDL_nullevents.c.o
+[ 98%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/dummy/SDL_nullframebuffer.c.o
+[ 98%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/video/dummy/SDL_nullvideo.c.o
+[ 98%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/sensor/dummy/SDL_dummysensor.c.o
+[ 98%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/dialog/dummy/SDL_dummydialog.c.o
+[ 98%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/tray/dummy/SDL_tray.c.o
+[ 98%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/camera/dummy/SDL_camera_dummy.c.o
+[ 98%] Building C object sdl/CMakeFiles/SDL3-static.dir/src/main/generic/SDL_sysmain_callbacks.c.o
+[ 98%] Linking CXX shared library libhandy.so
+[ 98%] Linking CXX shared library libgambatte.so
+[ 98%] Built target handy
+[ 98%] Built target gambatte
+[ 99%] Linking CXX shared library libstella.so
+[ 99%] Built target stella
+[ 99%] Linking C shared library libcygne.so
+[ 99%] Linking CXX shared library libneopop.so
+[ 99%] Built target cygne
+[ 99%] Built target neopop
+[ 99%] Linking C shared library libfceumm.so
+[ 99%] Built target fceumm
+[ 99%] Linking CXX static library libmotor.a
+[ 99%] Built target motor
+[ 99%] Linking C static library libSDL3.a
+[ 99%] Built target SDL3-static
+[ 99%] Building CXX object CMakeFiles/mandos.dir/src/mandos.cpp.o
+[ 99%] Linking C shared library libgeolith.so
+[ 99%] Built target geolith
+[ 99%] Linking CXX static library libmandos.a
+[ 99%] Built target mandos
+[ 99%] Building CXX object CMakeFiles/pruebas_mandos.dir/pruebas/mandos.cpp.o
+[ 99%] Linking CXX executable pruebas_mandos
+[ 99%] Built target pruebas_mandos
+[ 99%] Built target mgba_libretro
+[ 99%] Building CXX object CMakeFiles/pruebas.dir/pruebas/pruebas.cpp.o
+[ 99%] Building CXX object CMakeFiles/arcadelia.dir/src/jni.cpp.o
+[ 99%] Building CXX object CMakeFiles/arcadelia.dir/src/jni_mandos.cpp.o
+[ 99%] Linking CXX shared library libarcadelia.so
+[ 99%] Built target arcadelia
+[100%] Linking CXX executable pruebas
+[100%] Built target pruebas
+Internal ctest changing into directory: /home/runner/work/Arcadelia/Arcadelia/build/motor
+Test project /home/runner/work/Arcadelia/Arcadelia/build/motor
+    Start 1: mandos
+1/2 Test #1: mandos ...........................   Passed    0.54 sec
+    Start 2: motor
+2/2 Test #2: motor ............................   Passed    2.60 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   3.15 sec
+Linux mínimo: GLIBC_2.34
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :app
+Checking the license for package NDK (Side by side) 27.0.12077973 in /usr/local/lib/android/sdk/licenses
+License for package NDK (Side by side) 27.0.12077973 accepted.
+Preparing "Install NDK (Side by side) 27.0.12077973 v.27.0.12077973".
+"Install NDK (Side by side) 27.0.12077973 v.27.0.12077973" ready.
+Installing NDK (Side by side) 27.0.12077973 in /usr/local/lib/android/sdk/ndk/27.0.12077973
+"Install NDK (Side by side) 27.0.12077973 v.27.0.12077973" complete.
+"Install NDK (Side by side) 27.0.12077973 v.27.0.12077973" finished.
+w: ⚠️ Default Kotlin Hierarchy Template Not Applied Correctly
+The Default Kotlin Hierarchy Template was not applied to 'project ':app'':
+Explicit .dependsOn() edges were configured for the following source sets:
+[androidMain, desktopMain, jvmComun]
+
+Consider removing dependsOn-calls or disabling the default template by adding
+    'kotlin.mpp.applyDefaultHierarchyTemplate=false'
+to your gradle.properties
+Please remove the dependsOn-calls or disable the default template.
+Learn more about hierarchy templates: https://kotl.in/hierarchy-template
+
+
+
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForCommonMain
+> Task :app:prepareComposeResourcesTaskForCommonMain
+> Task :app:generateResourceAccessorsForCommonMain
+> Task :app:convertXmlValueResourcesForDesktopMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForDesktopMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForDesktopMain NO-SOURCE
+> Task :app:generateResourceAccessorsForDesktopMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForJvmComun NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForJvmComun NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForJvmComun NO-SOURCE
+> Task :app:generateResourceAccessorsForJvmComun NO-SOURCE
+> Task :app:generateActualResourceCollectorsForDesktopMain
+> Task :app:generateComposeResClass
+> Task :app:generateExpectResourceCollectorsForCommonMain
+> Task :red:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :red:compileKotlin FROM-CACHE
+> Task :red:compileJava NO-SOURCE
+> Task :red:processResources
+> Task :red:classes
+> Task :red:jar
+> Task :app:compileKotlinDesktop FROM-CACHE
+> Task :app:compileDesktopMainJava NO-SOURCE
+> Task :app:assembleDesktopMainResources
+> Task :app:desktopProcessResources
+> Task :app:processDesktopMainResources SKIPPED
+> Task :app:desktopMainClasses
+> Task :app:desktopJar
+> Task :app:convertXmlValueResourcesForCommonTest NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForCommonTest NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForCommonTest NO-SOURCE
+> Task :app:generateResourceAccessorsForCommonTest NO-SOURCE
+> Task :app:convertXmlValueResourcesForDesktopTest NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForDesktopTest NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForDesktopTest NO-SOURCE
+> Task :app:generateResourceAccessorsForDesktopTest NO-SOURCE
+> Task :app:compileTestKotlinDesktop FROM-CACHE
+> Task :app:compileDesktopTestJava NO-SOURCE
+> Task :app:assembleDesktopTestResources
+> Task :app:desktopTestProcessResources
+> Task :app:processDesktopTestResources SKIPPED
+> Task :app:desktopTestClasses
+> Task :app:desktopTest FROM-CACHE
+> Task :app:checkRuntime FROM-CACHE
+> Task :app:createRuntimeImage
+> Task :app:prepareAppResources
+> Task :app:unpackDefaultComposeDesktopJvmApplicationResources
+
+> Task :app:createDistributable
+The distribution is written to /home/runner/work/Arcadelia/Arcadelia/app/build/compose/binaries/main/app
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798353777058.json
+
+BUILD SUCCESSFUL in 40s
+22 actionable tasks: 17 executed, 5 from cache
+bien  la app abre su sala
+bien  el QR en pantalla dice la dirección de la sala (['http://10.1.0.185:47801/?c=5861'])
+bien  el control entra (['OK', '1', '1787770023'])
+bien  guarda lo elegido en Gráficos
+bien  el control abre un juego
+bien  el control mueve el juego
+bien  la app sigue abierta
+bien  la app vuelve a abrir
+bien  abre el juego propio de Game Boy Advance
+bien  la app sigue abierta con otra consola
+FICHA propio-Super Mario Bros. (World).nes #Sun Dec 27 06:44:49 UTC 2026
+descripcion=Super Mario Bros. es un videojuego de plataformas desarrollado y publicado por Nintendo para la Nintendo Entertainment System (NES). Dirigido y producido por Shigeru Miyamoto, es la secuela del arcade Mario Bros. de 1983 y el primero de la serie Super Mario.
+editor=Nintendo
+desarrollador=Nintendo R&D4
+genero=Plataformas
+jugadores=2
+nombre=Super Mario Bros. (World)
+anio=
+tamano=6
+
+CARATULA True
+FICHA propio-Metal Slug - Super Vehicle-001.neo #Sun Dec 27 06:45:11 UTC 2026
+descripcion=Metal Slug o Metal Slug\: Super Vehicle-001 es un videojuego Matamarcianos de la consola Neo-Geo creado por Nazca y distribuido por SNK. Fue creado en 1996 para la plataforma MVS. Ambientado en 2028, los jugadores asumen el rol de los soldados de la PFSF, Marco Rossi y Tarma Roving en una guerra contra el ej\u00E9rcito rebelde liderado por Donald Morden y fastidiar su plan de crear un nuevo orden mundial.
+editor=Nazca
+desarrollador=
+genero=
+jugadores=
+nombre=Metal Slug - Super Vehicle-001
+anio=
+tamano=6
+
+CARATULA True
+Sala: http://10.1.0.185:47801/?c=4998
+Versión 0.4.0: al día
+
+0 fallos
+Openbox-Message: Unable to find a valid menu file "/var/lib/openbox/debian-menu.xml"
+bien  la app abre
+bien  descubre el joystick al conectarlo
+bien  al apretar es el jugador 1
+bien  abre un juego
+bien  Start mueve el juego
+bien  un teléfono entra como jugador 2 (['OK', '2', '1914336002'])
+bien  Start del jugador 2 también mueve el juego
+bien  Start y Select juntos abren el menú
+bien  la palanca elige y A confirma: guarda la partida
+bien  descubre un segundo joystick
+bien  toma el puesto que dejó el teléfono
+bien  nota que se desconectó
+bien  queda en pausa
+bien  la cruz baja por el menú y sale al inicio
+bien  abre Opciones con el joystick (0.298)
+bien  guarda la asignación (mando\:0300d0424c050000cc09000011810000=ARRIBA\=48 ABAJO\=50 IZQUIERDA\=51 DERECHA\=49 A\=1 B\=0 X\=3 Y\=2 L\=12 R\=11 SELECT\=8 START\=9 MENU\=4 PANTALLA\=5 anula\=472842492)
+bien  B vuelve al inicio (0.017)
+bien  la palanca baja y A abre el juego
+bien  mantener Start abre el menú
+bien  el botón asignado cierra el menú
+bien  R saca la pantalla completa
+bien  R la vuelve a poner
+bien  aparece el botón para salir de pantalla completa (28-esquina-izquierda)
+bien  aparece el botón para salir de pantalla completa (29-esquina-derecha)
+bien  el botón de la esquina saca la pantalla completa
+bien  la ventana queda restaurada, no maximizada (921x608)
+bien  la ventana queda centrada (179,96)
+bien  la ventana se arrastra desde su barra (179,96 a 119,144)
+bien  vuelve a pantalla completa
+bien  la app sigue abierta
+12,righttrigger:a5,rightx:a3,righty:a4,start:b9,x:b3,y:b2,
+Joystick: Xbox 360 Controller se desconectó
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_id returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM dmix
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_id returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM dmix:0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_id returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM dmix:0,0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+
+0 fallos
+X connection to :99 broken (explicit kill or server shutdown).
+
+> Configure project :app
+w: ⚠️ Default Kotlin Hierarchy Template Not Applied Correctly
+The Default Kotlin Hierarchy Template was not applied to 'project ':app'':
+Explicit .dependsOn() edges were configured for the following source sets:
+[androidMain, desktopMain, jvmComun]
+
+Consider removing dependsOn-calls or disabling the default template by adding
+    'kotlin.mpp.applyDefaultHierarchyTemplate=false'
+to your gradle.properties
+Please remove the dependsOn-calls or disable the default template.
+Learn more about hierarchy templates: https://kotl.in/hierarchy-template
+
+
+
+> Task :app:checkRuntime UP-TO-DATE
+> Task :app:createRuntimeImage UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForCommonMain UP-TO-DATE
+> Task :app:prepareComposeResourcesTaskForCommonMain UP-TO-DATE
+> Task :app:generateResourceAccessorsForCommonMain UP-TO-DATE
+> Task :app:convertXmlValueResourcesForDesktopMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForDesktopMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForDesktopMain NO-SOURCE
+> Task :app:generateResourceAccessorsForDesktopMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForJvmComun NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForJvmComun NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForJvmComun NO-SOURCE
+> Task :app:generateResourceAccessorsForJvmComun NO-SOURCE
+> Task :app:generateActualResourceCollectorsForDesktopMain UP-TO-DATE
+> Task :app:generateComposeResClass UP-TO-DATE
+> Task :app:generateExpectResourceCollectorsForCommonMain UP-TO-DATE
+> Task :red:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :red:compileKotlin UP-TO-DATE
+> Task :red:compileJava NO-SOURCE
+> Task :red:processResources UP-TO-DATE
+> Task :red:classes UP-TO-DATE
+> Task :red:jar UP-TO-DATE
+> Task :app:compileKotlinDesktop UP-TO-DATE
+> Task :app:compileDesktopMainJava NO-SOURCE
+> Task :app:assembleDesktopMainResources UP-TO-DATE
+> Task :app:desktopProcessResources UP-TO-DATE
+> Task :app:processDesktopMainResources SKIPPED
+> Task :app:desktopMainClasses UP-TO-DATE
+> Task :app:desktopJar UP-TO-DATE
+> Task :app:prepareAppResources UP-TO-DATE
+> Task :app:unpackDefaultComposeDesktopJvmApplicationResources UP-TO-DATE
+> Task :app:packageDeb
+The distribution is written to /home/runner/work/Arcadelia/Arcadelia/app/build/compose/binaries/main/deb/arcadelia_1.4.0-1_amd64.deb
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_8-1798354065644.json
+
+BUILD SUCCESSFUL in 44s
+18 actionable tasks: 1 executed, 17 up-to-date
+— Se actualiza, aunque la descarga se corte una vez
+bien  la copia antigua queda preparada
+bien  la versión antigua abre
+bien  encuentra la versión nueva
+bien  entra un control
+bien  avisa que la descarga se cortó
+bien  pide solo lo que falta ([('/latest/download/version.properties', None), ('/download/v0.4.0/Arcadelia-Linux.tar.gz', None), ('/download/v0.4.0/Arcadelia-Linux.tar.gz', 'bytes=32063535-')])
+bien  termina la descarga
+bien  no se reinicia sin permiso
+bien  la versión antigua se cierra
+bien  queda la versión nueva en la misma carpeta
+bien  se vuelve a abrir desde su carpeta
+bien  la versión nueva abre su sala
+bien  la app sabe que cambió de versión
+bien  borra lo que ya no sirve
+bien  las partidas siguen
+bien  no toca otros archivos de la carpeta
+bien  no sobra nada (['mis notas.txt', 'lib', 'bin'])
+bien  sigue abierta
+  carpeta de versión: []
+— La versión nueva no funciona en este equipo
+bien  se daña el motor (['/tmp/tmpk1unnsfg/rota/Arcadelia/lib/app/resources/libarcadelia.so'])
+bien  la copia antigua queda preparada
+bien  la versión antigua abre
+bien  encuentra la versión nueva
+bien  entra un control
+bien  se da cuenta y lo explica
+bien  sigue abierta la versión de antes, intacta
+0 fallos
+
+> Configure project :app
+w: ⚠️ Default Kotlin Hierarchy Template Not Applied Correctly
+The Default Kotlin Hierarchy Template was not applied to 'project ':app'':
+Explicit .dependsOn() edges were configured for the following source sets:
+[androidMain, desktopMain, jvmComun]
+
+Consider removing dependsOn-calls or disabling the default template by adding
+    'kotlin.mpp.applyDefaultHierarchyTemplate=false'
+to your gradle.properties
+Please remove the dependsOn-calls or disable the default template.
+Learn more about hierarchy templates: https://kotl.in/hierarchy-template
+
+
+
+> Task :app:checkRuntime UP-TO-DATE
+> Task :app:createRuntimeImage UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForCommonMain UP-TO-DATE
+> Task :app:prepareComposeResourcesTaskForCommonMain UP-TO-DATE
+> Task :app:generateResourceAccessorsForCommonMain UP-TO-DATE
+> Task :app:convertXmlValueResourcesForDesktopMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForDesktopMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForDesktopMain NO-SOURCE
+> Task :app:generateResourceAccessorsForDesktopMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForJvmComun NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForJvmComun NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForJvmComun NO-SOURCE
+> Task :app:generateResourceAccessorsForJvmComun NO-SOURCE
+> Task :app:generateActualResourceCollectorsForDesktopMain UP-TO-DATE
+> Task :app:generateComposeResClass UP-TO-DATE
+> Task :app:generateExpectResourceCollectorsForCommonMain UP-TO-DATE
+> Task :red:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :red:compileKotlin UP-TO-DATE
+> Task :red:compileJava NO-SOURCE
+> Task :red:processResources UP-TO-DATE
+> Task :red:classes UP-TO-DATE
+> Task :red:jar UP-TO-DATE
+> Task :app:compileKotlinDesktop UP-TO-DATE
+> Task :app:compileDesktopMainJava NO-SOURCE
+> Task :app:assembleDesktopMainResources UP-TO-DATE
+> Task :app:desktopProcessResources UP-TO-DATE
+> Task :app:processDesktopMainResources SKIPPED
+> Task :app:desktopMainClasses UP-TO-DATE
+> Task :app:desktopJar UP-TO-DATE
+> Task :app:prepareAppResources UP-TO-DATE
+> Task :app:unpackDefaultComposeDesktopJvmApplicationResources UP-TO-DATE
+> Task :app:packageDeb
+The distribution is written to /home/runner/work/Arcadelia/Arcadelia/app/build/compose/binaries/main/deb/arcadelia_1.0.9-1_amd64.deb
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_10-1798354168267.json
+
+BUILD SUCCESSFUL in 43s
+18 actionable tasks: 1 executed, 17 up-to-date
+Selecting previously unselected package arcadelia.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 270106 files and directories currently installed.)
+Preparing to unpack .../arcadelia_1.0.9-1_amd64.deb ...
+Unpacking arcadelia (1.0.9-1) ...
+Setting up arcadelia (1.0.9-1) ...
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+bien  el instalador instala (0)
+bien  queda en /opt/arcadelia
+bien  queda en el menú de aplicaciones (['/usr/local/share/applications/arcadelia-Arcadelia.desktop'])
+bien  la versión instalada abre
+bien  encuentra la versión nueva
+bien  termina la descarga
+bien  la versión antigua se cierra
+bien  el instalador deja la versión nueva (0.4.0)
+bien  se vuelve a abrir sola
+bien  la versión nueva abre su sala
+bien  las partidas siguen
+0 fallos
