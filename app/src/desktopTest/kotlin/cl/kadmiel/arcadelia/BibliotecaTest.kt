@@ -6,6 +6,7 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 
 class BibliotecaTest {
@@ -67,8 +68,30 @@ class BibliotecaTest {
     @Test
     fun unZipCualquieraNoSeGuarda() {
         val c = carpeta()
-        assertTrue(Biblioteca.agregar(c, "fotos.zip", zip("playa.jpg", "leeme.txt")).isEmpty())
-        assertTrue(Biblioteca.agregar(c, "roto.zip", "esto no es un zip".byteInputStream()).isEmpty())
+        val e = assertFailsWith<java.io.IOException> { Biblioteca.agregar(c, "fotos.zip", zip("playa.jpg", "leeme.txt")) }
+        assertTrue("playa.jpg" in e.message!!)
+        assertFailsWith<java.io.IOException> { Biblioteca.agregar(c, "roto.zip", "esto no es un zip".byteInputStream()) }
+        assertFailsWith<java.io.IOException> { Biblioteca.agregar(c, "neogeo.rom", "x".byteInputStream()) }
         assertEquals(emptyList(), c.list()!!.toList())
+    }
+
+    @Test
+    fun aceptaUnaBiosConOtrosNombresPeroLoAdvierte() {
+        val c = carpeta()
+        Biblioteca.agregar(c, "Neo Geo (1).zip", zip("neo-geo.rom", "ng-sfix.rom"))
+        assertEquals("neogeo.zip", Biblioteca.bios(c)?.name)
+        assertTrue("neo-geo.rom" in Biblioteca.dudaBios(c)!!)
+        Biblioteca.agregar(c, "neogeo.zip", zip("sm1.sm1"))
+        assertEquals(null, Biblioteca.dudaBios(c))
+    }
+
+    @Test
+    fun abreUnZipDentroDeOtro() {
+        val dentro = zip("000-lo.lo", "sfix.sfix").readBytes()
+        val fuera = ByteArrayOutputStream()
+        ZipOutputStream(fuera).use { z -> z.putNextEntry(ZipEntry("bios/neogeo.zip")); z.write(dentro); z.closeEntry() }
+        val c = carpeta()
+        Biblioteca.agregar(c, "paquete.zip", fuera.toByteArray().inputStream())
+        assertEquals(listOf("neogeo.zip"), c.list()!!.toList())
     }
 }

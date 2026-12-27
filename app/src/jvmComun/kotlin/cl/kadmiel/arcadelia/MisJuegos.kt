@@ -77,14 +77,18 @@ private fun NeoGeo(c: Consola, elegido: String?) {
             aLaVista(elegido == "licencia").fillMaxWidth(), elegido = elegido == "licencia",
         ) { x.verLicencia = !x.verLicencia }
         if (x.verLicencia) Licencia()
+        c.notaArchivo?.let { Texto(it, 14.sp, Ambar) }
         if (c.hayBios) Texto("✓ BIOS agregada", 14.sp, Cian)
         else {
             Texto(
                 "Además hace falta la BIOS de la consola (neogeo.zip). Es de SNK y Arcadelia no la trae: usa la de tu propia consola.",
                 14.sp, Crema.copy(alpha = .75f),
             )
-            BotonArcade("Agregar BIOS", aLaVista(elegido == "bios").fillMaxWidth(), elegido = elegido == "bios", alPulsar = c::agregarJuegos)
         }
+        BotonArcade(
+            if (c.hayBios) "Cambiar BIOS" else "Agregar BIOS",
+            aLaVista(elegido == "bios").fillMaxWidth(), elegido = elegido == "bios", alPulsar = c::agregarJuegos,
+        )
         Texto("Los juegos van en .zip, sin descomprimir y con su nombre original. Agrégalos con «Agregar juegos».", 12.sp, Crema.copy(alpha = .55f))
     }
 }

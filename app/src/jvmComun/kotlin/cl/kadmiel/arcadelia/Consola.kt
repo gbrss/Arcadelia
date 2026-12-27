@@ -55,6 +55,9 @@ class Consola(private val p: Plataforma) {
     /** Si ya está la BIOS de Neo Geo. */
     var hayBios by mutableStateOf(Biblioteca.bios(p.carpetaJuegos) != null)
         private set
+    /** Por qué no se aceptó el último archivo, o qué tiene de raro la BIOS. */
+    var notaArchivo by mutableStateOf(Biblioteca.dudaBios(p.carpetaJuegos))
+        private set
     val novedad = Novedad(p, alAparecer = { foco++ }, avisar = { aviso = it }, mostrar = { ajustes.verVersion() }, libre = { juego == null && control == null })
 
     private var tactil = 0
@@ -111,6 +114,7 @@ class Consola(private val p: Plataforma) {
             revisarPropios()
             val bios = puestos.count { it.name == Sistema.NEOGEO.bios }
             val juegos = puestos.size - bios
+            notaArchivo = fallo ?: Biblioteca.dudaBios(p.carpetaJuegos)
             aviso = when {
                 bios > 0 && juegos == 0 -> "BIOS de Neo Geo agregada"
                 juegos == 1 -> "Juego agregado"
@@ -248,7 +252,7 @@ class Consola(private val p: Plataforma) {
         add("agregar" to { agregarJuegos() })
         if (!complemento.instalado && complemento.disponible) add("complemento" to { complemento.descargar() })
         add("licencia" to { complemento.verLicencia = !complemento.verLicencia })
-        if (!hayBios) add("bios" to { agregarJuegos() })
+        add("bios" to { agregarJuegos() })
         // Con jugadores dentro, desde un control no se puede cerrar la sala por accidente.
         if (jugadores.isEmpty()) {
             if (!p.esPantalla) add("sala" to { alternarSala() })

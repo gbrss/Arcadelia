@@ -1,4 +1,10 @@
-## Arcadelia 0.3.2: Neo Geo
+## Arcadelia 0.3.3: la BIOS de Neo Geo
+
+Arreglo para cargar la BIOS: se aceptan más variantes de `neogeo.zip` y, si un archivo no sirve, la app explica por qué.
+
+- **BIOS:** vale un `neogeo.zip` aunque sus archivos tengan otros nombres (avisa si no los reconoce), o dentro de otro .zip. Se puede cambiar con «Cambiar BIOS».
+
+**Neo Geo (desde la 0.3.2)**
 
 Ahora puedes jugar tus juegos de Neo Geo. En «Mis juegos», descarga el complemento, agrega la BIOS de tu consola y suma tus juegos en .zip.
 
@@ -6,7 +12,6 @@ Ahora puedes jugar tus juegos de Neo Geo. En «Mis juegos», descarga el complem
 - **BIOS:** hace falta `neogeo.zip`. Arcadelia no la trae ni la descarga. Puedes usar la de tu propia consola.
 - **Juegos:** el .zip sin descomprimir y con su nombre original (por ejemplo, `mslug.zip`).
 - **Controles:** A, B, C y D de Neo Geo son B, A, Y y X. Select pone la moneda y Start comienza.
-- **De la 0.3.1:** Atari 2600, 7800 y Lynx, Neo Geo Pocket y WonderSwan.
 
 Es recién llegada y no se ha probado con juegos reales: si uno no abre, no se ve o no suena bien, avísanos.
 
