@@ -217,6 +217,15 @@ bool Nucleo::entorno(unsigned orden, void* datos) {
         case RETRO_ENVIRONMENT_GET_SAVE_DIRECTORY:
             *static_cast<const char**>(datos) = carpeta_.c_str();
             return true;
+        // Geolith parte como consola de casa: se le pide la recreativa (MVS), cuya BIOS es neogeo.zip.
+        case RETRO_ENVIRONMENT_GET_VARIABLE: {
+            auto* v = static_cast<retro_variable*>(datos);
+            if (!v->key) return false;
+            if (std::strcmp(v->key, "geolith_system_type") == 0) v->value = "mvs";
+            else if (std::strcmp(v->key, "geolith_region") == 0) v->value = "eu";
+            else return false;
+            return true;
+        }
         case RETRO_ENVIRONMENT_GET_LOG_INTERFACE:
             static_cast<retro_log_callback*>(datos)->log = registroGlobal;
             return true;

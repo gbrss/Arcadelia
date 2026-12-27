@@ -70,6 +70,21 @@ def pulsar(texto, deslizar=False):
     return p is not None
 
 
+def subir():
+    for _ in range(8):
+        adb("shell", "input", "swipe", "360", "500", "360", "1400", "150")
+    time.sleep(1)
+
+
+def ir_al_inicio():
+    """De la pantalla de una consola a la portada, y arriba del todo."""
+    subir()
+    if buscar("← Consolas", 2):
+        adb("shell", "input", "keyevent", "KEYCODE_BACK")
+        time.sleep(1.5)
+        subir()
+
+
 def viva(donde):
     comprobar(corriendo(), f"la app sigue abierta ({donde})")
 
@@ -122,6 +137,8 @@ def recorrido():
     foto("01-inicio")
     viva("inicio")
 
+    pulsar("NES", deslizar=True)
+    foto("01b-consola")
     if pulsar("Jugar aquí", deslizar=True):
         time.sleep(4)
         antes = foto("02-vertical")
@@ -201,9 +218,7 @@ def leer_pantalla(patron, intentos=8):
 
 def menu_de_opciones():
     """Se abre con un toque, sus páginas entran y el botón atrás las cierra una a una."""
-    for _ in range(4):
-        adb("shell", "input", "swipe", "360", "500", "360", "1400", "150")
-    time.sleep(1)
+    ir_al_inicio()
     comprobar(pulsar("Opciones"), "se abre el menú de opciones")
     time.sleep(1)
     foto("10b-opciones")
@@ -220,7 +235,7 @@ def menu_de_opciones():
     for _ in range(2):
         adb("shell", "input", "keyevent", "KEYCODE_BACK")
         time.sleep(1)
-    comprobar(buscar("Juegos incluidos") is not None, "atrás vuelve al inicio")
+    comprobar(buscar("Consolas") is not None, "atrás vuelve al inicio")
     viva("opciones")
     graficos()
 
@@ -237,6 +252,7 @@ def graficos():
     for _ in range(2):
         adb("shell", "input", "keyevent", "KEYCODE_BACK")
         time.sleep(1)
+    pulsar("NES", deslizar=True)
     if pulsar("Continuar", deslizar=True):
         time.sleep(4)
         im = foto("10f-juego-con-graficos")
@@ -249,6 +265,7 @@ def graficos():
 
 def sala_con_control():
     """La app abre una sala y un control entra desde fuera."""
+    ir_al_inicio()
     if not pulsar("Crear sala", deslizar=True):
         return
     for _ in range(10):
@@ -264,9 +281,11 @@ def sala_con_control():
     comprobar(c.respuesta[:2] == ["OK", "1"], f"un control entra a la sala ({c.respuesta})")
     time.sleep(2)
     antes = foto("12-jugador-dentro")
-    c.pulsar(32)  # abajo y arriba: queda marcado el primer juego
+    c.pulsar(32)  # abajo y arriba: queda marcada la primera consola
     c.pulsar(16)
     c.pulsar(256)
+    time.sleep(2)
+    c.pulsar(256)  # y dentro, el primer juego
     time.sleep(4)
     juego = foto("13-juego-con-control")
     comprobar(distinta(antes, juego), "la pantalla cambia al pulsar A")
@@ -309,6 +328,7 @@ def juegos_propios():
         adb("push", f"motor/pruebas/roms/{origen}", f"{destino}/{nombre}")
         adb("shell", "am", "force-stop", APP)
         abrir_app()
+        pulsar("Game Boy" if nombre.endswith(".gb") else "Game Boy Advance", deslizar=True)
         p = buscar(titulo, 2)
         for _ in range(8):
             if p:
@@ -354,19 +374,18 @@ def actualizacion():
     comprobar(buscar(f"Nueva versión {version}", 15) is not None, "avisa que hay una versión nueva")
     foto("16-hay-version-nueva")
     # El complemento de Neo Geo: se descarga, se comprueba y este Android lo carga.
+    pulsar("Neo Geo", deslizar=True)
     pulsar("Descargar complemento", deslizar=True)
     comprobar(leer_pantalla(r'text="[^"]*(Complemento instalado)"', 6) is not None, "descarga y carga el complemento de Neo Geo")
     foto("16b-complemento")
-    for _ in range(10):
-        adb("shell", "input", "swipe", "360", "500", "360", "1400", "150")
+    ir_al_inicio()
+    pulsar("NES", deslizar=True)
     pulsar("Jugar aquí", deslizar=True)  # deja una partida guardada
     time.sleep(3)
     adb("shell", "input", "keyevent", "KEYCODE_BACK")
     time.sleep(1.5)
     pulsar("Salir al inicio")
-    for _ in range(10):
-        adb("shell", "input", "swipe", "360", "500", "360", "1400", "150")
-    time.sleep(1)
+    ir_al_inicio()
     boton = next((p for t, p in textos().items() if t.startswith("actualizar (")), None)
     comprobar(boton is not None, "ofrece actualizar")
     if not boton:

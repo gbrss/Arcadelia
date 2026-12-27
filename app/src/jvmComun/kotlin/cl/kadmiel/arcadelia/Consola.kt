@@ -29,7 +29,10 @@ class Consola(private val p: Plataforma) {
         private set
     var elegida by mutableIntStateOf(0)
         private set
-    /** En el inicio, el 0 es el botón de opciones y después vienen los juegos. */
+    /** La consola cuyos juegos se están viendo; null en la portada. */
+    var abierta by mutableStateOf<String?>(null)
+        private set
+    /** En la portada, el 0 es el botón de opciones y después vienen las consolas. */
     var foco by mutableIntStateOf(1)
         private set
     /** Se está usando joystick, control remoto o teléfono: se marca lo elegido. */
@@ -52,13 +55,16 @@ class Consola(private val p: Plataforma) {
 
     /** Las versiones nuevas de la app. */
     val complemento = Complemento(p, avisar = { aviso = it })
+    /** Carátulas y datos de los juegos propios. */
+    val fichas = Fichas(p)
+    init { Biblioteca.normalizarBios(p.carpetaJuegos) }  // una guardada con nombres antiguos
     /** Si ya está la BIOS de Neo Geo. */
     var hayBios by mutableStateOf(Biblioteca.bios(p.carpetaJuegos) != null)
         private set
     /** Por qué no se aceptó el último archivo, o qué tiene de raro la BIOS. */
     var notaArchivo by mutableStateOf(Biblioteca.dudaBios(p.carpetaJuegos))
         private set
-    val novedad = Novedad(p, alAparecer = { foco++ }, avisar = { aviso = it }, mostrar = { ajustes.verVersion() }, libre = { juego == null && control == null })
+    val novedad = Novedad(p, alAparecer = { if (abierta == null) foco++ }, avisar = { aviso = it }, mostrar = { ajustes.verVersion() }, libre = { juego == null && control == null })
 
     private var tactil = 0
     private var teclado = 0
@@ -103,6 +109,25 @@ class Consola(private val p: Plataforma) {
         hayBios = Biblioteca.bios(p.carpetaJuegos) != null
     }
 
+    // ---- Consolas ----
+
+    /** Los juegos de una consola: primero los incluidos y después los de la persona. */
+    fun juegosDe(consola: String) = (JUEGOS + propios).filter { it.sistema.nombre == consola }
+
+    fun abrirConsola(nombre: String) {
+        abierta = nombre
+        porQuitar = null
+        foco = 1
+    }
+
+    fun cerrarConsola() {
+        val antes = abierta ?: return
+        abierta = null
+        porQuitar = null
+        foco = elementos().indexOfFirst { it.first.startsWith("consola:") && Sistema.valueOf(it.first.substringAfter(':')).nombre == antes }
+            .coerceAtLeast(0)
+    }
+
     fun agregarJuegos() {
         val hay = p.elegirJuegos { elegidos ->
             val puestos = mutableListOf<File>()
@@ -113,12 +138,14 @@ class Consola(private val p: Plataforma) {
             }
             revisarPropios()
             val bios = puestos.count { it.name == Sistema.NEOGEO.bios }
+            val donde = puestos.filter { it.name != Sistema.NEOGEO.bios }.mapNotNull { Sistema.de(it.name)?.nombre }.distinct()
+                .singleOrNull()?.let { " en $it" }.orEmpty()
             val juegos = puestos.size - bios
             notaArchivo = fallo ?: Biblioteca.dudaBios(p.carpetaJuegos)
             aviso = when {
                 bios > 0 && juegos == 0 -> "BIOS de Neo Geo agregada"
-                juegos == 1 -> "Juego agregado"
-                juegos > 1 -> "$juegos juegos agregados"
+                juegos == 1 -> "Juego agregado$donde"
+                juegos > 1 -> "$juegos juegos agregados$donde"
                 else -> fallo ?: "Ese archivo no es un juego de las consolas disponibles"
             }
         }
@@ -130,6 +157,7 @@ class Consola(private val p: Plataforma) {
         if (porQuitar != j.id) { porQuitar = j.id; return }
         porQuitar = null
         File(archivo).delete()
+        fichas.olvidar(j)
         automatica(j).delete()
         manual(j).delete()
         revisarPropios()
@@ -142,16 +170,24 @@ class Consola(private val p: Plataforma) {
     fun jugar(j: Juego, continuar: Boolean) {
         porQuitar = null
         if (j.sistema.complemento && !complemento.instalado) {
-            aviso = "Falta el complemento de ${j.sistema.nombre}: descárgalo más abajo, en «Mis juegos»"
+            aviso = "Falta el complemento de ${j.sistema.nombre}: descárgalo más abajo"
             return
         }
         if (j.sistema.bios != null && Biblioteca.bios(p.carpetaJuegos) == null) {
             aviso = "Falta la BIOS de ${j.sistema.nombre}: agrégala con «Agregar BIOS»"
             return
         }
+        // Este núcleo busca la BIOS donde se guardan las partidas, no junto al juego.
+        if (j.sistema == Sistema.NEOGEO_NEO) {
+            val copiada = runCatching {
+                p.carpeta.mkdirs()
+                Biblioteca.bios(p.carpetaJuegos)!!.copyTo(File(p.carpeta, Biblioteca.BIOS), overwrite = true)
+            }
+            if (copiada.isFailure) { aviso = "No se pudo preparar la BIOS"; return }
+        }
         val nucleo = if (j.sistema.complemento) complemento.archivo.path else null
         if (!p.motor.abrir(j.archivo ?: p.archivoDelJuego(j.id), p.carpeta.path, j.sistema, nucleo)) {
-            aviso = "No se pudo abrir el juego"
+            aviso = j.sistema.bios?.let { Biblioteca.dudaBios(p.carpetaJuegos) } ?: "No se pudo abrir el juego"
             return
         }
         if (continuar) p.motor.cargar(automatica(j).path)
@@ -206,7 +242,7 @@ class Consola(private val p: Plataforma) {
         when {
             ajustes.abierto -> ajustes.volver()
             control != null -> salirDeControl()
-            juego == null -> return false
+            juego == null -> if (abierta != null) cerrarConsola() else return false
             else -> alternarMenu()
         }
         return true
@@ -240,25 +276,34 @@ class Consola(private val p: Plataforma) {
         )
     }
 
-    /** Lo que se puede elegir en el inicio, en el orden en que se recorre con el joystick. */
+    /** Lo que se puede elegir en la pantalla a la vista, en el orden en que se recorre con el joystick. */
     fun elementos(): List<Pair<String, () -> Unit>> = buildList {
-        add("opciones" to { ajustes.abrir() })
-        if (novedad.nueva != null) add("actualizar" to { novedad.seguir() })
-        (JUEGOS + propios).forEach { j ->
-            if (hayPartida(j)) add("continuar:${j.id}" to { jugar(j, true) })
-            add("jugar:${j.id}" to { jugar(j, false) })
-            if (j.propio) add("quitar:${j.id}" to { quitar(j) })
+        val consola = abierta
+        if (consola == null) {
+            add("opciones" to { ajustes.abrir() })
+            if (novedad.nueva != null) add("actualizar" to { novedad.seguir() })
+            Sistema.consolas.forEach { s -> add("consola:${s.name}" to { abrirConsola(s.nombre) }) }
+            add("agregar" to { agregarJuegos() })
+            // Con jugadores dentro, desde un control no se puede cerrar la sala por accidente.
+            if (jugadores.isEmpty()) {
+                if (!p.esPantalla) add("sala" to { alternarSala() })
+                if (p.puedeSerControl) add("control" to { entrarComoControl() })
+            }
+            if (novedad.disponible) add("buscar" to { novedad.buscarOMostrar() })
+        } else {
+            add("volver" to { cerrarConsola() })
+            juegosDe(consola).forEach { j ->
+                if (hayPartida(j)) add("continuar:${j.id}" to { jugar(j, true) })
+                add("jugar:${j.id}" to { jugar(j, false) })
+                if (j.propio) add("quitar:${j.id}" to { quitar(j) })
+            }
+            add("agregar" to { agregarJuegos() })
+            if (consola == Sistema.NEOGEO.nombre) {
+                if (!complemento.instalado && complemento.disponible) add("complemento" to { complemento.descargar() })
+                add("licencia" to { complemento.verLicencia = !complemento.verLicencia })
+                add("bios" to { agregarJuegos() })
+            }
         }
-        add("agregar" to { agregarJuegos() })
-        if (!complemento.instalado && complemento.disponible) add("complemento" to { complemento.descargar() })
-        add("licencia" to { complemento.verLicencia = !complemento.verLicencia })
-        add("bios" to { agregarJuegos() })
-        // Con jugadores dentro, desde un control no se puede cerrar la sala por accidente.
-        if (jugadores.isEmpty()) {
-            if (!p.esPantalla) add("sala" to { alternarSala() })
-            if (p.puedeSerControl) add("control" to { entrarComoControl() })
-        }
-        if (novedad.disponible) add("buscar" to { novedad.buscarOMostrar() })
     }
 
     // ---- Botones ----
@@ -376,17 +421,22 @@ class Consola(private val p: Plataforma) {
             val aqui = foco.coerceIn(0, e.lastIndex)
             if (mueve) foco = recorrer(filas(e.map { it.first }), e.map { true }, aqui, nuevos)
             else if (aceptar) e[aqui].second()
+            else if (nuevos and Boton.B != 0) cerrarConsola()
         }
     }
 
     /** Las fichas de los juegos van lado a lado (pantalla ancha) o una bajo la otra. */
     var juegosEnFila = false
+    /** En cuántas columnas se ven las tarjetas de las consolas. */
+    var columnasConsolas = 2
     /** En cuántas columnas se ve el menú de pausa. */
     var columnasMenu = 1
 
     private fun filas(claves: List<String>): List<Int> {
+        var consola = 0
         val vistas = claves.map { k ->
             when {
+                k.startsWith("consola:") -> "consolas ${consola++ / columnasConsolas}"
                 ':' !in k -> k
                 juegosEnFila && JUEGOS.any { it.id == k.substringAfter(':') } -> "juegos"
                 else -> k.substringAfter(':')  // «Continuar» y «Desde cero» están juntos

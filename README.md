@@ -95,19 +95,33 @@ Ya funcionan NES, Game Boy, Game Boy Color, Game Boy Advance, PC Engine, Atari 2
 2. En Android, confirma la instalación. La primera vez hay que permitir instalar desde Arcadelia.
 3. En Windows y Linux, elige **Reiniciar y actualizar**. Si la versión nueva no abre en tu equipo, sigues con la que tenías.
 
+## 🖼️ Carátulas y datos
+
+Cada consola tiene su tarjeta y, dentro, sus juegos con carátula, año, género, jugadores, autor y descripción.
+
+- Los datos vienen de [libretro-database](https://github.com/libretro/libretro-database) (CC BY-SA 4.0) y las descripciones de [Wikipedia en español](https://es.wikipedia.org) (CC BY-SA 4.0).
+- Las carátulas se descargan del [servidor de miniaturas de libretro](https://thumbnails.libretro.com). Pertenecen a sus editores, por eso no vienen en Arcadelia.
+- Para buscarlos se envía el nombre del juego a esos sitios. Todo queda guardado en tu equipo, y algunos juegos no tendrán carátula o descripción.
+
 ## 🕹️ Neo Geo
 
-Neo Geo funciona con dos cosas que no vienen dentro de Arcadelia:
+Los juegos de Neo Geo se juegan de dos formas, según su archivo:
 
-1. **El complemento [FinalBurn Neo](https://github.com/libretro/FBNeo).** Se descarga desde la app, en «Mis juegos». No es software libre: su [licencia](app/src/commonMain/composeResources/files/FBNeo-licencia.txt) permite usarlo y compartirlo sin costo, pero prohíbe venderlo o ganar dinero con él.
-2. **La BIOS de la consola, `neogeo.zip`.** Es de SNK y tiene derechos de autor: Arcadelia no la incluye, no la descarga ni enlaza copias. Se agrega con «Agregar BIOS».
+| Archivo | Núcleo | ¿Viene incluido? |
+| --- | --- | --- |
+| `.neo` | [Geolith](https://github.com/libretro/geolith-libretro), software libre (BSD-3) | Sí |
+| `.zip` (conjunto de ROM) | [FinalBurn Neo](https://github.com/libretro/FBNeo) | No: se descarga desde la tarjeta de Neo Geo |
 
-**Cómo conseguirla de forma legítima**
+FinalBurn Neo no es software libre: su [licencia](app/src/commonMain/composeResources/files/FBNeo-licencia.txt) permite usarlo y compartirlo sin costo, pero prohíbe venderlo o ganar dinero con él.
+
+En los dos casos hace falta la **BIOS** de la consola, que es de SNK y Arcadelia no trae. Agrégala en un .zip **con cualquier nombre**; las que usan los nombres antiguos (`ng-lo.rom`, `neo-geo.rom`, `ng-sfix.rom`, `ng-sm1.rom`) se convierten solas. Los juegos .neo usan la recreativa europea, así que necesitan `sp-s2.sp1`, `000-lo.lo`, `sfix.sfix` y `sm1.sm1`. **Select** pone una ficha y **Start** comienza.
+
+Dónde conseguir la BIOS:
 
 - **Desde tu propia consola o placa (MVS o AES):** se leen sus chips de BIOS con un programador de memorias y se juntan en un `neogeo.zip`, con los nombres que usa FinalBurn Neo.
 - **Desde una edición oficial para PC:** algunas ediciones de clásicos de Neo Geo publicadas por SNK y vendidas sin DRM han traído los juegos en .zip junto con `neogeo.zip`. No todas lo hacen ni en todas sus versiones, así que confírmalo antes de comprar.
 
-Los juegos van en .zip, sin descomprimir y con su nombre original, porque así se reconocen. Si FinalBurn Neo muestra una pantalla de archivos faltantes, el .zip o la BIOS son de otra versión del conjunto de ROM.
+Los juegos en .zip van sin descomprimir y con su nombre original, porque así se reconocen. Si FinalBurn Neo muestra una pantalla de archivos faltantes, el .zip o la BIOS son de otra versión del conjunto de ROM.
 
 ## 🌐 En línea
 
@@ -171,4 +185,4 @@ Los juegos incluidos se compilan desde su código fuente con `herramientas/juego
 
 Los certificados raíz vienen de [certifi](https://github.com/certifi/python-certifi) (MPL-2.0).
 
-Incluye los núcleos [FCEUmm](https://github.com/libretro/libretro-fceumm) (GPL-2.0 o posterior), [Gambatte](https://github.com/libretro/gambatte-libretro) (GPL-2.0), [mGBA](https://github.com/libretro/mgba) (MPL-2.0) [Beetle PCE Fast](https://github.com/libretro/beetle-pce-fast-libretro), [Stella 2014](https://github.com/libretro/stella2014-libretro), [ProSystem](https://github.com/libretro/prosystem-libretro), [Beetle NeoPop](https://github.com/libretro/beetle-ngp-libretro) y [Beetle Cygne](https://github.com/libretro/beetle-wswan-libretro) (GPL-2.0) y [Handy](https://github.com/libretro/libretro-handy) (zlib); como complemento aparte, [FinalBurn Neo](https://github.com/libretro/FBNeo/tree/463c546b4d200d5c6b56139b1dd04a1cfea9ed4e) (licencia no comercial), compilado sin cambios con `herramientas/complementos.sh`; [miniaudio](https://miniaud.io), [SDL](https://libsdl.org) (zlib) y los juegos [Thwaite](https://github.com/pinobatch/thwaite-nes) y [Concentration Room](https://github.com/pinobatch/croom-nes) de Damian Yerrick (GPL-3.0).
+Incluye los núcleos [FCEUmm](https://github.com/libretro/libretro-fceumm) (GPL-2.0 o posterior), [Gambatte](https://github.com/libretro/gambatte-libretro) (GPL-2.0), [mGBA](https://github.com/libretro/mgba) (MPL-2.0) [Beetle PCE Fast](https://github.com/libretro/beetle-pce-fast-libretro), [Stella 2014](https://github.com/libretro/stella2014-libretro), [ProSystem](https://github.com/libretro/prosystem-libretro), [Beetle NeoPop](https://github.com/libretro/beetle-ngp-libretro) y [Beetle Cygne](https://github.com/libretro/beetle-wswan-libretro) (GPL-2.0), [Geolith](https://github.com/libretro/geolith-libretro) (BSD-3) y [Handy](https://github.com/libretro/libretro-handy) (zlib); como complemento aparte, [FinalBurn Neo](https://github.com/libretro/FBNeo/tree/463c546b4d200d5c6b56139b1dd04a1cfea9ed4e) (licencia no comercial), compilado sin cambios con `herramientas/complementos.sh`; [miniaudio](https://miniaud.io), [SDL](https://libsdl.org) (zlib) y los juegos [Thwaite](https://github.com/pinobatch/thwaite-nes) y [Concentration Room](https://github.com/pinobatch/croom-nes) de Damian Yerrick (GPL-3.0).

@@ -216,6 +216,41 @@ target_include_directories(cygne PRIVATE ${R} ${R}/mednafen ${R}/mednafen/includ
 target_compile_definitions(cygne PRIVATE __LIBRETRO__ INLINE=inline WANT_16BPP FRONTEND_SUPPORTS_RGB565 MEDNAFEN_VERSION_NUMERIC=926 LSB_FIRST)
 preparar_nucleo(cygne)
 
+# Geolith (Neo Geo, juegos en .neo). La misma lista de archivos que su Makefile.
+set(R ${CMAKE_CURRENT_LIST_DIR}/../terceros/geolith)
+set(GEOLITH_SRC
+    libretro/libretro.c deps/libretro-common/compat/compat_posix_string.c
+    deps/libretro-common/compat/compat_strl.c deps/libretro-common/compat/fopen_utf8.c
+    deps/libretro-common/encodings/encoding_utf.c deps/libretro-common/file/file_path.c
+    deps/libretro-common/file/file_path_io.c deps/libretro-common/streams/file_stream.c
+    deps/libretro-common/streams/file_stream_transforms.c deps/libretro-common/string/stdstring.c
+    deps/libretro-common/time/rtime.c deps/libretro-common/vfs/vfs_implementation.c
+    deps/libretro-common/formats/libchdr/libchdr_bitstream.c
+    deps/libretro-common/formats/libchdr/libchdr_cdrom.c deps/libretro-common/formats/libchdr/libchdr_chd.c
+    deps/libretro-common/formats/libchdr/libchdr_flac.c
+    deps/libretro-common/formats/libchdr/libchdr_flac_codec.c
+    deps/libretro-common/formats/libchdr/libchdr_huffman.c deps/libretro-common/formats/libchdr/libchdr_lzma.c
+    deps/libretro-common/formats/libchdr/libchdr_zlib.c deps/libretro-common/formats/libchdr/libchdr_zstd.c
+    deps/lzma/src/Alloc.c deps/lzma/src/CpuArch.c deps/lzma/src/LzFind.c deps/lzma/src/LzmaDec.c
+    deps/lzma/src/LzmaEnc.c deps/miniz/miniz.c deps/speex/resample.c deps/zstd/lib/common/entropy_common.c
+    deps/zstd/lib/common/error_private.c deps/zstd/lib/common/fse_decompress.c
+    deps/zstd/lib/common/zstd_common.c deps/zstd/lib/common/xxhash.c deps/zstd/lib/decompress/huf_decompress.c
+    deps/zstd/lib/decompress/zstd_ddict.c deps/zstd/lib/decompress/zstd_decompress.c
+    deps/zstd/lib/decompress/zstd_decompress_block.c src/geo.c src/geo_cd.c src/geo_chd.c src/geo_cue.c
+    src/geo_disc.c src/geo_lc8951.c src/geo_lspc.c src/geo_m68k.c src/geo_memcard.c src/geo_mixer.c
+    src/geo_neo.c src/geo_rtc.c src/geo_serial.c src/geo_vfs.c src/geo_ymfm.c src/geo_z80.c src/m68k/m68kcpu.c
+    src/m68k/m68kops.c src/ymfm/ymfm_adpcm.c src/ymfm/ymfm_opn.c src/ymfm/ymfm_ssg.c src/z80/z80.c)
+list(TRANSFORM GEOLITH_SRC PREPEND ${R}/)
+add_library(geolith SHARED ${GEOLITH_SRC})
+target_include_directories(geolith PRIVATE ${CMAKE_CURRENT_LIST_DIR}/compat/geolith ${R}/deps
+    ${R}/deps/libretro-common/include ${R}/deps/miniz ${R}/deps/lzma/include ${R}/deps/zstd/lib ${R}/src ${R}/libretro)
+target_compile_definitions(geolith PRIVATE __LIBRETRO__ HAVE_ZLIB HAVE_7ZIP HAVE_DR_FLAC HAVE_FLAC HAVE_ZSTD
+    ZSTD_DISABLE_ASM HAVE_CHDR Z7_ST _7ZIP_ST)
+preparar_nucleo(geolith)
+if(WIN32)
+    target_compile_definitions(geolith PRIVATE _SH_DENYWR=0x20)
+endif()
+
 # mGBA (Game Boy Advance), con su propia receta reducida al núcleo libretro.
 function(agregar_mgba)
     set(LIBMGBA_ONLY OFF)

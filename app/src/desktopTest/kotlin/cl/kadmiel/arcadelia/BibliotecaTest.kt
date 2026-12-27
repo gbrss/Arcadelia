@@ -75,14 +75,32 @@ class BibliotecaTest {
         assertEquals(emptyList(), c.list()!!.toList())
     }
 
+    private fun dentro(f: File) = java.util.zip.ZipFile(f).use { z -> z.entries().asSequence().map { it.name }.toList() }
+
     @Test
-    fun aceptaUnaBiosConOtrosNombresPeroLoAdvierte() {
+    fun convierteUnaBiosConLosNombresAntiguosSinImportarComoSeLlame() {
         val c = carpeta()
-        Biblioteca.agregar(c, "Neo Geo (1).zip", zip("neo-geo.rom", "ng-sfix.rom"))
-        assertEquals("neogeo.zip", Biblioteca.bios(c)?.name)
-        assertTrue("neo-geo.rom" in Biblioteca.dudaBios(c)!!)
-        Biblioteca.agregar(c, "neogeo.zip", zip("sm1.sm1"))
+        Biblioteca.agregar(c, "NeoGeo_Bios.zip", zip("ng-lo.rom", "neo-geo.rom", "ng-sfix.rom", "ng-sm1.rom"))
+        assertEquals(listOf("000-lo.lo", "sp-s2.sp1", "sfix.sfix", "sm1.sm1"), dentro(Biblioteca.bios(c)!!))
         assertEquals(null, Biblioteca.dudaBios(c))
+        assertEquals(listOf("neogeo.zip"), c.list()!!.toList())
+    }
+
+    @Test
+    fun diceQueLeFaltaALaBios() {
+        val c = carpeta()
+        Biblioteca.agregar(c, "bios.zip", zip("carpeta/SFIX.SFIX", "sp-u2.sp1"))
+        assertEquals(listOf("sfix.sfix", "sp-u2.sp1", "sp-s2.sp1"), dentro(Biblioteca.bios(c)!!))
+        assertEquals("A tu BIOS le faltan archivos: 000-lo.lo, sm1.sm1", Biblioteca.dudaBios(c))
+    }
+
+    @Test
+    fun losJuegosNeoVanALaMismaConsola() {
+        val c = carpeta()
+        val juego = Biblioteca.agregar(c, "Metal Slug - Super Vehicle-001.zip", zip("Metal Slug - Super Vehicle-001.neo"))
+        assertEquals(Sistema.NEOGEO_NEO, Biblioteca.juego(juego.single()).sistema)
+        assertEquals("Neo Geo", Sistema.NEOGEO_NEO.nombre)
+        assertEquals(1, Sistema.consolas.count { it.nombre == "Neo Geo" })
     }
 
     @Test

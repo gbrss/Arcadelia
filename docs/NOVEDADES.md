@@ -1,19 +1,13 @@
-## Arcadelia 0.3.3: la BIOS de Neo Geo
+## Arcadelia 0.4.0: consolas en tarjetas, carátulas y Neo Geo .neo
 
-Arreglo para cargar la BIOS: se aceptan más variantes de `neogeo.zip` y, si un archivo no sirve, la app explica por qué.
+El inicio muestra cada consola en su tarjeta, tus juegos salen con carátula y datos, y ya se juegan los Neo Geo en .neo.
 
-- **BIOS:** vale un `neogeo.zip` aunque sus archivos tengan otros nombres (avisa si no los reconoce), o dentro de otro .zip. Se puede cambiar con «Cambiar BIOS».
+- **Consolas:** toca una tarjeta para ver sus juegos. Con «← Consolas», atrás o el botón B vuelves.
+- **Carátulas y datos:** año, género, jugadores, autor y descripción, cuando existan. Se buscan por internet y quedan guardados en tu equipo. Algunos juegos no tendrán carátula o datos.
+- **Neo Geo .neo:** se juegan con Geolith, software libre que viene incluido. Los .zip siguen usando el complemento FinalBurn Neo.
+- **BIOS:** ya no importa el nombre del .zip, y las que usan los nombres antiguos (`ng-lo.rom`, `neo-geo.rom`…) se convierten solas.
 
-**Neo Geo (desde la 0.3.2)**
-
-Ahora puedes jugar tus juegos de Neo Geo. En «Mis juegos», descarga el complemento, agrega la BIOS de tu consola y suma tus juegos en .zip.
-
-- **Complemento:** es FinalBurn Neo, que no es software libre (prohíbe venderlo o ganar dinero con él). Por eso se descarga aparte, con su licencia a la vista.
-- **BIOS:** hace falta `neogeo.zip`. Arcadelia no la trae ni la descarga. Puedes usar la de tu propia consola.
-- **Juegos:** el .zip sin descomprimir y con su nombre original (por ejemplo, `mslug.zip`).
-- **Controles:** A, B, C y D de Neo Geo son B, A, Y y X. Select pone la moneda y Start comienza.
-
-Es recién llegada y no se ha probado con juegos reales: si uno no abre, no se ve o no suena bien, avísanos.
+En la recreativa de Neo Geo, Select pone una ficha y Start comienza. Geolith es nuevo en Arcadelia y no se ha probado con juegos reales: si uno no abre o se ve mal, avísanos.
 
 **Instalar**
 

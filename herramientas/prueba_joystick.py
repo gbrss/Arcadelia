@@ -180,7 +180,8 @@ try:
     comprobar(esperar(lambda: " conectado" in texto()), "descubre el joystick al conectarlo")
     time.sleep(1)
     foto("02-conectado")
-    pulsar(uno, "sur", espera=0.7)  # abajo: confirma
+    pulsar(uno, "sur", espera=1.5)  # abajo: confirma la consola NES
+    pulsar(uno, "sur", espera=0.7)  # y dentro, el primer juego
     comprobar(esperar(lambda: "es el jugador 1" in texto(), 5), "al apretar es el jugador 1")
     time.sleep(3)
     juego = foto("03-juego")
@@ -232,6 +233,7 @@ try:
     # Opciones: probar el joystick y asignar sus botones.
     def preferencias():
         return open(os.path.join(carpeta, "preferencias"), encoding="utf8", errors="replace").read()
+    pulsar(dos, "este", espera=1.5)  # de los juegos de NES vuelve a las consolas
     inicio = foto("13-inicio")
     pulsar(dos, "arriba", espera=0.5)
     pulsar(dos, "sur")
@@ -268,7 +270,8 @@ try:
     de_vuelta = cambio(inicio, foto("21-de-vuelta"))
     comprobar(de_vuelta < 0.12, f"B vuelve al inicio ({de_vuelta:.3f})")
     palanca(dos, 0.0, 1.0)  # la cruz quedó asignada a mano y la palanca igual mueve
-    pulsar(dos, "este", espera=3)  # ahora es A: continúa la partida
+    pulsar(dos, "este", espera=2)  # ahora es A: entra a NES
+    pulsar(dos, "este", espera=3)  # y continúa la partida
     juego = foto("22-juega-con-lo-asignado")
     comprobar(distinta(inicio, juego) and distinta(opciones, juego), "la palanca baja y A abre el juego")
     mantener(dos, "start", 1.4)

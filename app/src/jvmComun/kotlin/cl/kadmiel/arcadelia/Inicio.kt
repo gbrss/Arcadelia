@@ -37,6 +37,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -54,9 +55,16 @@ fun Inicio(c: Consola, p: Plataforma) {
     BoxWithConstraints(Modifier.fillMaxSize().background(Noche)) {
         // En una TV o un computador la sala va al costado, siempre a la vista.
         val ancha = maxWidth >= 760.dp && maxWidth > maxHeight
-        SideEffect { c.juegosEnFila = ancha }
+        // Cuántas tarjetas de consola caben a lo ancho.
+        val util = minOf(maxWidth - if (ancha && c.sala != null) 330.dp else 0.dp, if (ancha) 780.dp else 560.dp) - 36.dp
+        val columnas = (util / 160.dp).toInt().coerceIn(2, 4)
+        SideEffect { c.juegosEnFila = ancha; c.columnasConsolas = columnas }
         Row(Modifier.fillMaxSize()) {
-            Lista(c, p, ancha, Modifier.weight(1f).fillMaxHeight())
+            key(c.abierta) {
+                val consola = c.abierta
+                if (consola == null) Lista(c, p, ancha, columnas, Modifier.weight(1f).fillMaxHeight())
+                else PantallaConsola(c, p, consola, ancha, Modifier.weight(1f).fillMaxHeight())
+            }
             if (ancha && c.sala != null) Column(
                 Modifier.width(330.dp).fillMaxHeight().verticalScroll(rememberScrollState()).padding(16.dp),
             ) { SalaPanel(c) }
@@ -65,7 +73,7 @@ fun Inicio(c: Consola, p: Plataforma) {
 }
 
 @Composable
-private fun Lista(c: Consola, p: Plataforma, ancha: Boolean, modifier: Modifier) {
+private fun Lista(c: Consola, p: Plataforma, ancha: Boolean, columnas: Int, modifier: Modifier) {
     // Mientras el inicio está a la vista, se fija de vez en cuando si hay una versión nueva.
     LaunchedEffect(Unit) { while (true) { c.novedad.revisar(); delay(30 * 60_000L) } }
     LaunchedEffect(Unit) { c.revisarPropios() }
@@ -89,12 +97,9 @@ private fun Lista(c: Consola, p: Plataforma, ancha: Boolean, modifier: Modifier)
         ) {
             NovedadTarjeta(c.novedad, p, elegido == "actualizar")
             if (!ancha && c.sala != null) SalaPanel(c)
-            Texto("Juegos incluidos", 20.sp, titulo = true)
-            // En una pantalla ancha los juegos van lado a lado.
-            if (ancha) Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                JUEGOS.forEach { Box(Modifier.weight(1f)) { Ficha(it, c.hayPartida(it), elegido, c::jugar) } }
-            } else JUEGOS.forEach { Ficha(it, c.hayPartida(it), elegido, c::jugar) }
-            MisJuegos(c, p, elegido)
+            Texto("Consolas", 20.sp, titulo = true)
+            Consolas(c, columnas, elegido)
+            AgregarJuegos(c, p, elegido == "agregar")
             if (!p.esPantalla) Tarjeta {
                 Texto("Jugar en grupo", 18.sp, titulo = true)
                 Texto("Abre una sala en este equipo y que otros teléfonos sean los controles.", 14.sp, Crema.copy(alpha = .7f))
@@ -110,7 +115,7 @@ private fun Lista(c: Consola, p: Plataforma, ancha: Boolean, modifier: Modifier)
             }
             PieVersion(c.novedad, p.version, elegido == "buscar")
             Texto(
-                "Juegos incluidos de Damian Yerrick · Núcleos libres FCEUmm, Gambatte, mGBA, Stella, ProSystem, Handy y Beetle\nArcadelia es software libre (GPL-3.0) · Kadmiel Software",
+                "Juegos incluidos de Damian Yerrick · Núcleos libres FCEUmm, Gambatte, mGBA, Stella, ProSystem, Handy, Beetle y Geolith\nArcadelia es software libre (GPL-3.0) · Kadmiel Software",
                 12.sp, Crema.copy(alpha = .45f), centrado = true, modifier = Modifier.fillMaxWidth(),
             )
             Spacer(Modifier.height(12.dp))
@@ -131,7 +136,7 @@ internal fun Tarjeta(modifier: Modifier = Modifier, contenido: @Composable Colum
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun Ficha(juego: Juego, hayPartida: Boolean, elegido: String?, jugar: (Juego, Boolean) -> Unit) {
+internal fun Ficha(juego: Juego, hayPartida: Boolean, elegido: String?, jugar: (Juego, Boolean) -> Unit) {
     // Al recorrer con un joystick, la lista se desplaza hasta lo elegido.
     val vista = remember { BringIntoViewRequester() }
     val aqui = elegido?.substringAfter(':') == juego.id

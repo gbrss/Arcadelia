@@ -102,7 +102,7 @@ def abrir(raiz):
     c = Control("127.0.0.1", int(sala.group(1)), sala.group(2))
     comprobar(c.respuesta[:2] == ["OK", "1"], "entra un control")
     time.sleep(2)
-    c.pulsar(16)  # arriba, desde el primer juego: la tarjeta de actualización
+    c.pulsar(16)  # arriba, desde la primera consola: la tarjeta de actualización
     time.sleep(1)
     return p, c, texto
 
@@ -133,8 +133,8 @@ def se_actualiza(tmp):
     p, c, texto = abrir(raiz)
     foto("actualizar-1-aviso")
     # Desde el botón del pie, que es donde se busca: tiene que aparecer cómo instalarla.
-    # Juegos, «Agregar juegos», lo de Neo Geo (complemento, licencia y BIOS) y el pie.
-    for b in (32, 32, 32, 32, 32, 32, 256):
+    # A la izquierda de la tarjeta están las opciones y, dando la vuelta, el botón del pie.
+    for b in (64, 64, 256):
         c.pulsar(b)
         time.sleep(1)
     foto("actualizar-1a-pantalla")
@@ -206,6 +206,8 @@ def version_rota(tmp):
     foto("actualizar-6-version-rota")
     comprobar(p.poll() is None and leer(os.path.join(raiz, CFG)) == antes, "sigue abierta la versión de antes, intacta")
     c.pulsar(32)
+    c.pulsar(256)
+    time.sleep(2)
     c.pulsar(256)
     time.sleep(3)
     foto("actualizar-7-se-puede-jugar")

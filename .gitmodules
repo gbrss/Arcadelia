@@ -43,3 +43,7 @@
 	path = terceros/wswan
 	url = https://github.com/libretro/beetle-wswan-libretro
 	shallow = true
+[submodule "terceros/geolith"]
+	path = terceros/geolith
+	url = https://github.com/libretro/geolith-libretro
+	shallow = true

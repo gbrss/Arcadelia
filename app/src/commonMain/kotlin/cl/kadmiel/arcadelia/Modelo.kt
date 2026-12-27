@@ -42,24 +42,30 @@ enum class Sistema(
     val complemento: Boolean = false,
     /** El archivo de BIOS que hace falta, que pone la persona. */
     val bios: String? = null,
+    /** Cómo se llama esta consola en la base de datos abierta de libretro. */
+    val base: String,
 ) {
-    NES("NES", "fceumm", listOf("nes"), 1.22f, 256, 224, recorte = 8),
-    GB("Game Boy", "gambatte", listOf("gb"), 160f / 144, 160, 144),
-    GBC("Game Boy Color", "gambatte", listOf("gbc"), 160f / 144, 160, 144),
-    GBA("Game Boy Advance", "mgba", listOf("gba"), 1.5f, 240, 160, extras = Boton.DE_ARRIBA),
-    PCE("PC Engine", "pcefast", listOf("pce"), 4f / 3, 256, 224),
-    A2600("Atari 2600", "stella", listOf("a26"), 4f / 3, 160, 210),
-    A7800("Atari 7800", "prosystem", listOf("a78"), 4f / 3, 320, 223),
-    LYNX("Atari Lynx", "handy", listOf("lnx"), 160f / 102, 160, 102, extras = Boton.DE_ARRIBA),
-    NGP("Neo Geo Pocket", "neopop", listOf("ngp", "ngc"), 160f / 152, 160, 152),
-    WS("WonderSwan", "cygne", listOf("ws", "wsc"), 224f / 144, 224, 144, extras = Boton.DE_ARRIBA),
-    NEOGEO("Neo Geo", "fbneo", listOf("zip"), 4f / 3, 320, 224, extras = Boton.DIAMANTE, complemento = true, bios = "neogeo.zip"),
+    NES("NES", "fceumm", listOf("nes"), 1.22f, 256, 224, recorte = 8, base = "Nintendo - Nintendo Entertainment System"),
+    GB("Game Boy", "gambatte", listOf("gb"), 160f / 144, 160, 144, base = "Nintendo - Game Boy"),
+    GBC("Game Boy Color", "gambatte", listOf("gbc"), 160f / 144, 160, 144, base = "Nintendo - Game Boy Color"),
+    GBA("Game Boy Advance", "mgba", listOf("gba"), 1.5f, 240, 160, extras = Boton.DE_ARRIBA, base = "Nintendo - Game Boy Advance"),
+    PCE("PC Engine", "pcefast", listOf("pce"), 4f / 3, 256, 224, base = "NEC - PC Engine - TurboGrafx 16"),
+    A2600("Atari 2600", "stella", listOf("a26"), 4f / 3, 160, 210, base = "Atari - 2600"),
+    A7800("Atari 7800", "prosystem", listOf("a78"), 4f / 3, 320, 223, base = "Atari - 7800"),
+    LYNX("Atari Lynx", "handy", listOf("lnx"), 160f / 102, 160, 102, extras = Boton.DE_ARRIBA, base = "Atari - Lynx"),
+    NGP("Neo Geo Pocket", "neopop", listOf("ngp", "ngc"), 160f / 152, 160, 152, base = "SNK - Neo Geo Pocket"),
+    WS("WonderSwan", "cygne", listOf("ws", "wsc"), 224f / 144, 224, 144, extras = Boton.DE_ARRIBA, base = "Bandai - WonderSwan"),
+    NEOGEO("Neo Geo", "fbneo", listOf("zip"), 4f / 3, 320, 224, extras = Boton.DIAMANTE, complemento = true, bios = "neogeo.zip", base = "SNK - Neo Geo"),
+    /** Los juegos en un solo archivo .neo, que abre un núcleo libre que sí viene dentro. */
+    NEOGEO_NEO("Neo Geo", "geolith", listOf("neo"), 4f / 3, 320, 224, extras = Boton.DIAMANTE, bios = "neogeo.zip", base = "SNK - Neo Geo"),
     ;
     companion object {
         fun de(archivo: String): Sistema? {
             val e = archivo.substringAfterLast('.', "").lowercase()
             return entries.firstOrNull { e in it.extensiones }
         }
+        /** Las consolas como las ve la persona: Neo Geo una sola vez, aunque tenga dos núcleos. */
+        val consolas get() = entries.distinctBy { it.nombre }
         val TODAS_LAS_EXTENSIONES get() = entries.flatMap { it.extensiones }
     }
 }

@@ -64,7 +64,9 @@ try:
     for b in (1, 1, 32):  # atrás, atrás y de vuelta al primer juego
         c.pulsar(b)
         time.sleep(0.8)
-    c.pulsar(256)  # A: abre el primer juego
+    c.pulsar(256)  # A: entra a NES
+    time.sleep(2)
+    c.pulsar(256)  # y abre el primer juego
     time.sleep(4)
     juego = foto("03-juego")
     comprobar(distinta(inicio, juego), "el control abre un juego")
@@ -92,8 +94,11 @@ try:
     time.sleep(8)
     con_propio = foto("06-con-juego-propio")
     c = Control("127.0.0.1", int(sala.group(2)), sala.group(3), "Robot")
-    c.pulsar(32)  # de los incluidos, abajo está el juego propio
-    time.sleep(1)
+    for _ in range(3):  # la cuarta consola es Game Boy Advance
+        c.pulsar(128)
+        time.sleep(0.8)
+    c.pulsar(256)
+    time.sleep(2)
     foto("07-juego-propio-elegido")
     c.pulsar(256)
     time.sleep(4)
