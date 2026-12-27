@@ -425,6 +425,7 @@ def actualizacion():
     comprobar(puesta is not None and puesta.group(1) == version, f"queda la versión {version}")
     viva("ya actualizada")
     foto("31-actualizada")
+    pulsar("NES", deslizar=True)
     comprobar(buscar("Continuar", 3) is not None or leer_pantalla(r'text="(Continuar)"', 3) is not None, "la partida sigue ahí")
     comprobar(buscar(f"Nueva versión {version}", 1) is None, "ya no ofrece actualizar")
     dijo = re.findall(r"Versión \S+: .*", adb("logcat", "-d", "-s", "System.out").decode("utf8", "replace"))
