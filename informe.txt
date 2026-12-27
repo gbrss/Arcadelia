@@ -1,0 +1,120 @@
+foco: 
+bien  se instala
+foto 01-inicio
+bien  la app sigue abierta (inicio)
+bien  aparece «NES»
+foto 01b-consola
+bien  aparece «Jugar aquí»
+foto 02-vertical
+bien  la app sigue abierta (juego en vertical)
+bien  se ve el juego
+foto 03-tras-start
+bien  el botón táctil cambia el juego
+foto 04-joystick
+foto 05-menu
+bien  aparece «Guardar partida»
+foto 06-guardada
+bien  aparece «Cargar partida»
+bien  la app sigue abierta (guardar y cargar)
+foto 07-horizontal
+bien  la app sigue abierta (al girar)
+foto 08-al-volver
+bien  la app sigue abierta (al volver de otra app)
+bien  al volver queda en pausa
+bien  aparece «Salir al inicio»
+bien  ofrece continuar
+foto 09-inicio-con-partida
+bien  aparece «Continuar»
+foto 10-continuada
+bien  la app sigue abierta (al continuar)
+bien  aparece «Salir al inicio»
+bien  aparece «Opciones»
+bien  se abre el menú de opciones
+foto 10b-opciones
+bien  aparece «Ayuda para conectar teléfonos»
+bien  entra a la ayuda
+foto 10c-ayuda
+bien  muestra los consejos
+bien  aparece «Controles»
+foto 10d-controles
+bien  muestra los controles
+bien  atrás vuelve al inicio
+bien  la app sigue abierta (opciones)
+bien  aparece «Opciones»
+bien  aparece «Gráficos»
+bien  aparece «Calidad»
+bien  aparece «Calidad»
+bien  aparece «Calidad»
+bien  aparece «Efecto de pantalla»
+bien  aparece «Efecto de pantalla»
+bien  guarda lo elegido en Gráficos
+foto 10e-graficos
+bien  aparece «NES»
+bien  aparece «Continuar»
+foto 10f-juego-con-graficos
+bien  el juego se ve en máxima definición
+bien  la app sigue abierta (con gráficos)
+bien  aparece «Salir al inicio»
+bien  aparece «Crear sala»
+bien  la sala muestra su código
+foto 11-sala
+bien  un control entra a la sala (['OK', '1', '2069533530'])
+foto 12-jugador-dentro
+foto 13-juego-con-control
+bien  la pantalla cambia al pulsar A
+bien  el control de la sala abre el primer juego
+foto 14-menu-desde-el-control
+bien  el control abre el menú
+bien  aparece «Salir al inicio»
+bien  la app sigue abierta (sala)
+foto 15-como-control
+bien  la app se conecta como control
+bien  el botón A llega a la sala
+bien  al soltar llega el cero
+bien  la app sigue abierta (como control)
+bien  aparece «Game Boy»
+bien  el juego copiado aparece (cara.gb)
+foto 15b-mis-juegos-cara
+bien  aparece «Jugar»
+foto 15c-juego-cara
+bien  se ve el juego de GB
+bien  la app sigue abierta (cara.gb)
+bien  aparece «Salir al inicio»
+bien  aparece «Game Boy Advance»
+bien  el juego copiado aparece (hola.gba)
+foto 15b-mis-juegos-hola
+bien  aparece «Jugar»
+foto 15c-juego-hola
+bien  se ve el juego de GBA
+bien  la app sigue abierta (hola.gba)
+bien  aparece «Salir al inicio»
+bien  aparece «Neo Geo»
+foto 15d-ficha
+ficha: con datos
+bien  se instala la versión antigua
+bien  avisa que hay una versión nueva
+foto 16-hay-version-nueva
+bien  aparece «Neo Geo»
+bien  aparece «Descargar complemento»
+bien  descarga y carga el complemento de Neo Geo
+foto 16b-complemento
+bien  aparece «NES»
+bien  aparece «Jugar aquí»
+bien  aparece «Salir al inicio»
+bien  ofrece actualizar
+foto 17-settings
+foto 18-allow
+foto 19-update
+foto 20-open
+pasos en Android: ['settings', 'allow from this source', 'update', 'open']; pedidos: [('/latest/download/version.properties', None), ('/latest/download/complementos.properties', None), ('/download/v0.4.0/fbneo-Android-x86_64.so', None), ('/download/v0.4.0/Arcadelia-Android.apk', None)]
+bien  Android instala la actualización
+bien  queda la versión 0.4.0
+bien  la app sigue abierta (ya actualizada)
+foto 31-actualizada
+bien  aparece «NES»
+bien  la partida sigue ahí
+bien  ya no ofrece actualizar
+la app dijo: Versión 0.4.0: al día | Versión 0.0.9: hay una nueva, 0.4.0 | Versión 0.4.0: al día
+bien  la app busca versiones en GitHub
+bien  sin caídas en el registro
+0 fallos
