@@ -1,0 +1,250 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :app
+Checking the license for package NDK (Side by side) 27.0.12077973 in /usr/local/lib/android/sdk/licenses
+License for package NDK (Side by side) 27.0.12077973 accepted.
+Preparing "Install NDK (Side by side) 27.0.12077973 v.27.0.12077973".
+"Install NDK (Side by side) 27.0.12077973 v.27.0.12077973" ready.
+Installing NDK (Side by side) 27.0.12077973 in /usr/local/lib/android/sdk/ndk/27.0.12077973
+"Install NDK (Side by side) 27.0.12077973 v.27.0.12077973" complete.
+"Install NDK (Side by side) 27.0.12077973 v.27.0.12077973" finished.
+w: ⚠️ Default Kotlin Hierarchy Template Not Applied Correctly
+The Default Kotlin Hierarchy Template was not applied to 'project ':app'':
+Explicit .dependsOn() edges were configured for the following source sets:
+[androidMain, desktopMain, jvmComun]
+
+Consider removing dependsOn-calls or disabling the default template by adding
+    'kotlin.mpp.applyDefaultHierarchyTemplate=false'
+to your gradle.properties
+Please remove the dependsOn-calls or disable the default template.
+Learn more about hierarchy templates: https://kotl.in/hierarchy-template
+
+
+
+> Task :red:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :red:compileKotlin FROM-CACHE
+> Task :red:compileJava NO-SOURCE
+> Task :red:processResources
+> Task :red:classes
+> Task :red:jar
+> Task :red:compileTestKotlin FROM-CACHE
+> Task :red:compileTestJava NO-SOURCE
+> Task :red:processTestResources NO-SOURCE
+> Task :red:testClasses UP-TO-DATE
+> Task :red:test FROM-CACHE
+> Task :app:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForAndroidPrueba NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForAndroidPrueba NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForAndroidPrueba NO-SOURCE
+> Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForCommonMain
+> Task :app:prepareComposeResourcesTaskForCommonMain
+> Task :app:convertXmlValueResourcesForJvmComun NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForJvmComun NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForJvmComun NO-SOURCE
+> Task :app:copyPruebaComposeResourcesToAndroidAssets
+> Task :app:generateResourceAccessorsForAndroidMain NO-SOURCE
+> Task :app:generateResourceAccessorsForAndroidPrueba NO-SOURCE
+> Task :app:generateResourceAccessorsForCommonMain
+> Task :app:generateResourceAccessorsForJvmComun NO-SOURCE
+> Task :app:buildKotlinToolingMetadata
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateActualResourceCollectorsForAndroidMain
+> Task :app:generateComposeResClass
+> Task :app:generateExpectResourceCollectorsForCommonMain
+> Task :app:preBuild UP-TO-DATE
+> Task :app:prePruebaBuild UP-TO-DATE
+> Task :app:generatePruebaResValues FROM-CACHE
+> Task :app:checkPruebaAarMetadata
+> Task :app:mapPruebaSourceSetPaths
+> Task :app:generatePruebaResources FROM-CACHE
+> Task :app:mergePruebaResources FROM-CACHE
+> Task :app:packagePruebaResources FROM-CACHE
+> Task :app:parsePruebaLocalResources FROM-CACHE
+> Task :app:createPruebaCompatibleScreenManifests
+> Task :app:extractDeepLinksPrueba FROM-CACHE
+> Task :app:processPruebaMainManifest FROM-CACHE
+> Task :app:processPruebaManifest FROM-CACHE
+> Task :app:processPruebaManifestForPackage FROM-CACHE
+> Task :app:processPruebaResources FROM-CACHE
+> Task :app:compilePruebaKotlinAndroid FROM-CACHE
+> Task :app:javaPreCompilePrueba FROM-CACHE
+> Task :app:compilePruebaJavaWithJavac NO-SOURCE
+> Task :app:extractProguardFiles
+> Task :app:generatePruebaLintReportModel
+> Task :app:prePruebaUnitTestBuild UP-TO-DATE
+> Task :app:bundlePruebaClassesToCompileJar
+> Task :app:lintAnalyzePrueba FROM-CACHE
+> Task :app:generatePruebaUnitTestLintModel
+> Task :app:lintAnalyzePruebaUnitTest FROM-CACHE
+
+> Task :app:configureCMakeRelWithDebInfo[arm64-v8a]
+Checking the license for package CMake 3.22.1 in /usr/local/lib/android/sdk/licenses
+License for package CMake 3.22.1 accepted.
+Preparing "Install CMake 3.22.1 v.3.22.1".
+"Install CMake 3.22.1 v.3.22.1" ready.
+Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
+"Install CMake 3.22.1 v.3.22.1" complete.
+"Install CMake 3.22.1 v.3.22.1" finished.
+
+> Task :app:lintReportPrueba
+> Task :app:lintPrueba
+> Task :app:buildCMakeRelWithDebInfo[arm64-v8a]
+> Task :app:configureCMakeRelWithDebInfo[armeabi-v7a]
+> Task :app:buildCMakeRelWithDebInfo[armeabi-v7a]
+> Task :app:configureCMakeRelWithDebInfo[x86_64]
+> Task :app:buildCMakeRelWithDebInfo[x86_64]
+> Task :app:mergePruebaJniLibFolders
+> Task :app:mergePruebaArtProfile
+> Task :app:checkPruebaDuplicateClasses
+> Task :app:mergePruebaNativeLibs
+> Task :app:expandPruebaL8ArtProfileWildcards FROM-CACHE
+> Task :app:dexBuilderPrueba FROM-CACHE
+> Task :app:desugarPruebaFileDependencies FROM-CACHE
+> Task :app:mergePruebaStartupProfile
+> Task :app:stripPruebaDebugSymbols
+> Task :app:mergeExtDexPrueba FROM-CACHE
+> Task :app:extractPruebaNativeSymbolTables FROM-CACHE
+> Task :app:mergeDexPrueba FROM-CACHE
+> Task :app:l8DexDesugarLibPrueba FROM-CACHE
+> Task :app:mergePruebaGlobalSynthetics FROM-CACHE
+> Task :app:compilePruebaArtProfile FROM-CACHE
+> Task :app:mergePruebaShaders
+> Task :app:compilePruebaShaders NO-SOURCE
+> Task :app:generatePruebaAssets UP-TO-DATE
+> Task :app:pruebaAssetsCopyForAGP NO-SOURCE
+> Task :app:mergePruebaAssets
+> Task :app:compressPruebaAssets FROM-CACHE
+> Task :app:extractPruebaVersionControlInfo
+> Task :app:generatePruebaLintVitalReportModel
+> Task :app:lintVitalAnalyzePrueba FROM-CACHE
+> Task :app:lintVitalReportPrueba SKIPPED
+> Task :app:lintVitalPrueba SKIPPED
+> Task :app:processPruebaJavaRes
+> Task :app:optimizePruebaResources FROM-CACHE
+> Task :app:collectPruebaDependencies
+> Task :app:sdkPruebaDependencyData
+> Task :app:validateSigningPrueba
+> Task :app:writePruebaAppMetadata
+> Task :app:writePruebaSigningConfigVersions
+> Task :app:mergePruebaJavaResource
+> Task :app:mergePruebaNativeDebugMetadata
+> Task :app:packagePrueba
+> Task :app:createPruebaApkListingFileRedirect
+> Task :app:assemblePrueba
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798353482648.json
+
+BUILD SUCCESSFUL in 3m 58s
+74 actionable tasks: 45 executed, 29 from cache
+
+> Configure project :app
+w: ⚠️ Default Kotlin Hierarchy Template Not Applied Correctly
+The Default Kotlin Hierarchy Template was not applied to 'project ':app'':
+Explicit .dependsOn() edges were configured for the following source sets:
+[androidMain, desktopMain, jvmComun]
+
+Consider removing dependsOn-calls or disabling the default template by adding
+    'kotlin.mpp.applyDefaultHierarchyTemplate=false'
+to your gradle.properties
+Please remove the dependsOn-calls or disable the default template.
+Learn more about hierarchy templates: https://kotl.in/hierarchy-template
+
+
+
+> Task :red:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :red:compileKotlin UP-TO-DATE
+> Task :red:compileJava NO-SOURCE
+> Task :red:processResources UP-TO-DATE
+> Task :red:classes UP-TO-DATE
+> Task :red:jar UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :app:prePruebaBuild UP-TO-DATE
+> Task :app:configureCMakeRelWithDebInfo[arm64-v8a]
+> Task :app:buildCMakeRelWithDebInfo[arm64-v8a]
+> Task :app:configureCMakeRelWithDebInfo[armeabi-v7a]
+> Task :app:buildCMakeRelWithDebInfo[armeabi-v7a]
+> Task :app:configureCMakeRelWithDebInfo[x86_64]
+> Task :app:buildCMakeRelWithDebInfo[x86_64]
+> Task :app:mergePruebaJniLibFolders UP-TO-DATE
+> Task :app:mergePruebaNativeLibs UP-TO-DATE
+> Task :app:stripPruebaDebugSymbols UP-TO-DATE
+> Task :app:extractPruebaNativeSymbolTables UP-TO-DATE
+> Task :app:mergePruebaNativeDebugMetadata UP-TO-DATE
+> Task :app:mergePruebaArtProfile UP-TO-DATE
+> Task :app:expandPruebaL8ArtProfileWildcards UP-TO-DATE
+> Task :app:checkPruebaDuplicateClasses UP-TO-DATE
+> Task :app:buildKotlinToolingMetadata UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :app:generateResourceAccessorsForAndroidMain NO-SOURCE
+> Task :app:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForCommonMain UP-TO-DATE
+> Task :app:prepareComposeResourcesTaskForCommonMain UP-TO-DATE
+> Task :app:generateResourceAccessorsForCommonMain UP-TO-DATE
+> Task :app:convertXmlValueResourcesForJvmComun NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForJvmComun NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForJvmComun NO-SOURCE
+> Task :app:generateResourceAccessorsForJvmComun NO-SOURCE
+> Task :app:generateActualResourceCollectorsForAndroidMain UP-TO-DATE
+> Task :app:generateComposeResClass UP-TO-DATE
+> Task :app:generateExpectResourceCollectorsForCommonMain UP-TO-DATE
+> Task :app:convertXmlValueResourcesForAndroidPrueba NO-SOURCE
+> Task :app:copyNonXmlValueResourcesForAndroidPrueba NO-SOURCE
+> Task :app:prepareComposeResourcesTaskForAndroidPrueba NO-SOURCE
+> Task :app:generateResourceAccessorsForAndroidPrueba NO-SOURCE
+> Task :app:checkPruebaAarMetadata UP-TO-DATE
+> Task :app:generatePruebaResValues UP-TO-DATE
+> Task :app:mapPruebaSourceSetPaths UP-TO-DATE
+> Task :app:generatePruebaResources UP-TO-DATE
+> Task :app:mergePruebaResources UP-TO-DATE
+> Task :app:packagePruebaResources UP-TO-DATE
+> Task :app:parsePruebaLocalResources UP-TO-DATE
+> Task :app:createPruebaCompatibleScreenManifests
+> Task :app:extractDeepLinksPrueba FROM-CACHE
+> Task :app:processPruebaMainManifest FROM-CACHE
+> Task :app:processPruebaManifest FROM-CACHE
+> Task :app:processPruebaManifestForPackage FROM-CACHE
+> Task :app:processPruebaResources FROM-CACHE
+> Task :app:compilePruebaKotlinAndroid UP-TO-DATE
+> Task :app:javaPreCompilePrueba UP-TO-DATE
+> Task :app:compilePruebaJavaWithJavac NO-SOURCE
+> Task :app:dexBuilderPrueba UP-TO-DATE
+> Task :app:desugarPruebaFileDependencies UP-TO-DATE
+> Task :app:mergePruebaStartupProfile UP-TO-DATE
+> Task :app:mergeExtDexPrueba UP-TO-DATE
+> Task :app:mergeDexPrueba UP-TO-DATE
+> Task :app:l8DexDesugarLibPrueba UP-TO-DATE
+> Task :app:mergePruebaGlobalSynthetics UP-TO-DATE
+> Task :app:compilePruebaArtProfile UP-TO-DATE
+> Task :app:mergePruebaShaders UP-TO-DATE
+> Task :app:compilePruebaShaders NO-SOURCE
+> Task :app:copyPruebaComposeResourcesToAndroidAssets UP-TO-DATE
+> Task :app:generatePruebaAssets UP-TO-DATE
+> Task :app:pruebaAssetsCopyForAGP NO-SOURCE
+> Task :app:mergePruebaAssets UP-TO-DATE
+> Task :app:compressPruebaAssets UP-TO-DATE
+> Task :app:extractPruebaVersionControlInfo UP-TO-DATE
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :app:generatePruebaLintVitalReportModel
+> Task :app:lintVitalAnalyzePrueba FROM-CACHE
+> Task :app:processPruebaJavaRes UP-TO-DATE
+> Task :app:mergePruebaJavaResource UP-TO-DATE
+> Task :app:optimizePruebaResources FROM-CACHE
+> Task :app:collectPruebaDependencies UP-TO-DATE
+> Task :app:sdkPruebaDependencyData UP-TO-DATE
+> Task :app:validateSigningPrueba UP-TO-DATE
+> Task :app:writePruebaAppMetadata UP-TO-DATE
+> Task :app:writePruebaSigningConfigVersions UP-TO-DATE
+> Task :app:lintVitalReportPrueba
+> Task :app:lintVitalPrueba
+> Task :app:packagePrueba
+> Task :app:createPruebaApkListingFileRedirect
+> Task :app:assemblePrueba
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798353715399.json
+
+BUILD SUCCESSFUL in 3s
+67 actionable tasks: 12 executed, 7 from cache, 48 up-to-date
