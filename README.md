@@ -100,7 +100,7 @@ Ya funcionan NES, Game Boy, Game Boy Color, Game Boy Advance, PC Engine, Atari 2
 Cada consola tiene su tarjeta y, dentro, sus juegos con carátula, año, género, jugadores, autor y descripción.
 
 - Los datos vienen de [libretro-database](https://github.com/libretro/libretro-database) (CC BY-SA 4.0) y las descripciones de [Wikipedia en español](https://es.wikipedia.org) (CC BY-SA 4.0).
-- Las carátulas se descargan del [servidor de miniaturas de libretro](https://thumbnails.libretro.com). Pertenecen a sus editores, por eso no vienen en Arcadelia.
+- Las carátulas se descargan de las [miniaturas de libretro](https://github.com/libretro-thumbnails). Pertenecen a sus editores, por eso no vienen en Arcadelia.
 - Para buscarlos se envía el nombre del juego a esos sitios. Todo queda guardado en tu equipo, y algunos juegos no tendrán carátula o descripción.
 
 ## 🕹️ Neo Geo

@@ -7,7 +7,6 @@ import java.io.FileNotFoundException
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
-import java.net.URLDecoder
 import java.net.URLEncoder
 import java.util.Properties
 import java.util.concurrent.Executors
@@ -36,7 +35,7 @@ data class Datos(
 /**
  * Las fichas de los juegos que agrega la persona. Los datos salen de libretro-database
  * (CC BY-SA 4.0), las descripciones de Wikipedia en español (CC BY-SA 4.0) y las carátulas
- * del servidor de miniaturas de libretro. Todo se guarda en el equipo para no pedirlo de nuevo.
+ * de las miniaturas de libretro en GitHub. Todo se guarda en el equipo para no pedirlo de nuevo.
  */
 class Fichas(private val p: Plataforma) {
     private val carpeta = File(p.carpeta.parentFile, "fichas")
@@ -150,23 +149,44 @@ class Fichas(private val p: Plataforma) {
 
     // ---- Carátulas ----
 
+    /** Las miniaturas de libretro, desde sus repositorios: un repositorio por consola. */
     private fun caratula(base: String, nombre: String, titulo: String): ByteArray? {
-        val raiz = "$MINIATURAS/${codificar(base)}/Named_Boxarts/"
-        if (nombre.isNotEmpty()) bajar(raiz + codificar(nombre.map { if (it in "&*/:`<>?\\|") '_' else it }.joinToString("") + ".png"))
+        val repo = base.replace(' ', '_')
+        if (nombre.isNotEmpty()) imagenDe(repo, nombre.map { if (it in "&*/:`<>?\\|") '_' else it }.joinToString("") + ".png")
             ?.let { return it }
-        val lista = File(carpeta, "bases/caratulas-$base.html")
-        if (!lista.isFile) {
-            val bytes = bajar(raiz) ?: return null
-            lista.parentFile.mkdirs()
-            lista.writeBytes(bytes)
-        }
         val buscado = normalizar(titulo)
-        println("Ficha: buscando «$buscado» en ${lista.length()} bytes de carátulas de $base")
-        val elegido = Regex("""href="([^"]+\.png)"""").findAll(lista.readText()).map { it.groupValues[1] }
-            .map { it to URLDecoder.decode(it.replace("+", "%2B"), "UTF-8").removeSuffix(".png") }
+        val elegido = listaDeCaratulas(base, repo).map { it to it.removeSuffix(".png") }
             .filter { normalizar(it.second) == buscado }
             .minByOrNull { preferencia(it.second) } ?: return null
-        return bajar(raiz + elegido.first)
+        return imagenDe(repo, elegido.first)
+    }
+
+    private fun imagenDe(repo: String, archivo: String): ByteArray? {
+        val carpetaRemota = "$MINIATURAS/$repo/master/Named_Boxarts/"
+        val bytes = bajar(carpetaRemota + codificar(archivo)) ?: return null
+        if (esPng(bytes)) return bytes
+        // Un nombre alternativo es un enlace: trae solo el nombre del archivo verdadero.
+        val destino = bytes.decodeToString().trim()
+        if (bytes.size > 300 || !destino.endsWith(".png") || '/' in destino) return null
+        return bajar(carpetaRemota + codificar(destino))?.takeIf { esPng(it) }
+    }
+
+    private fun esPng(b: ByteArray) = b.size > 8 && b[1] == 'P'.code.toByte() && b[2] == 'N'.code.toByte() && b[3] == 'G'.code.toByte()
+
+    /** Los nombres de las carátulas de una consola. Si no se puede leer, se intenta otro día. */
+    private fun listaDeCaratulas(base: String, repo: String): List<String> {
+        val local = File(carpeta, "bases/caratulas-$base.txt")
+        if (local.isFile) return local.readLines()
+        val api = "https://api.github.com/repos/libretro-thumbnails/$repo/git/trees"
+        fun arbol(ref: String) = bajar("$api/$ref")?.decodeToString() ?: throw IOException("no hay lista de carátulas")
+        val sha = Regex(""""path"\s*:\s*"Named_Boxarts"[^}]*?"sha"\s*:\s*"([0-9a-f]+)"""").find(arbol("master"))
+            ?.groupValues?.get(1) ?: return emptyList()
+        val json = arbol(sha)
+        val nombres = Regex(""""path"\s*:\s*"((?:[^"\\]|\\.)*\.png)"""").findAll(json)
+            .map { texto("{\"n\":\"${it.groupValues[1]}\"}", "n") }.toList()
+        local.parentFile.mkdirs()
+        local.writeText(nombres.joinToString("\n"))
+        return nombres
     }
 
     // ---- Descripción ----
@@ -174,7 +194,7 @@ class Fichas(private val p: Plataforma) {
     private fun descripcion(titulo: String): String {
         val buscado = normalizar(titulo)
         // Muchos comparten nombre con una película o una palabra común.
-        for (pagina in listOf(titulo, "$titulo (videojuego)")) {
+        for (pagina in listOf(titulo, titulo.replace(" - ", ": "), "$titulo (videojuego)").distinct()) {
             val json = bajar("$WIKIPEDIA/${codificar(pagina.replace(' ', '_'))}")?.decodeToString() ?: continue
             val extracto = texto(json, "extract")
             if (normalizar(texto(json, "title")) == buscado && "videojuego" in extracto.lowercase()) return resumir(extracto)
@@ -192,7 +212,6 @@ class Fichas(private val p: Plataforma) {
         c.readTimeout = 20_000
         c.setRequestProperty("User-Agent", "Arcadelia (https://kadmiel.cl/Arcadelia)")
         try {
-            if (c.responseCode != 200) println("Ficha: $direccion respondió ${c.responseCode}")
             if (c.responseCode == 404) return null
             if (c.responseCode != 200) throw IOException("respondió ${c.responseCode}")
             val salida = ByteArrayOutputStream()
@@ -215,7 +234,7 @@ class Fichas(private val p: Plataforma) {
 
     companion object {
         private const val BASE = "https://raw.githubusercontent.com/libretro/libretro-database/master"
-        private const val MINIATURAS = "https://thumbnails.libretro.com"
+        private const val MINIATURAS = "https://raw.githubusercontent.com/libretro-thumbnails"
         private const val WIKIPEDIA = "https://es.wikipedia.org/api/rest_v1/page/summary"
         private val CAMPOS = listOf("developer", "publisher", "releaseyear", "genre", "maxusers")
         private val GENEROS = mapOf(
