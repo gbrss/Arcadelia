@@ -54,6 +54,11 @@ private fun colores(s: Sistema) = when (s) {
     Sistema.GBC -> Color(0xFFB45CFF) to Color(0xFF2B1E6B)
     Sistema.GBA -> Color(0xFF4C7DFF) to Color(0xFF17255C)
     Sistema.PCE -> Color(0xFFFF9F43) to Color(0xFF6B2A12)
+    Sistema.A2600 -> Color(0xFFD98E32) to Color(0xFF4A2408)
+    Sistema.A7800 -> Color(0xFFC0475F) to Color(0xFF3A1030)
+    Sistema.LYNX -> Color(0xFFE8B931) to Color(0xFF4D3A05)
+    Sistema.NGP -> Color(0xFF2EC4B6) to Color(0xFF0B3D46)
+    Sistema.WS -> Color(0xFF8FA3C8) to Color(0xFF27324F)
 }
 
 @OptIn(ExperimentalFoundationApi::class)

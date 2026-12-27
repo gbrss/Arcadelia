@@ -23,3 +23,23 @@
 	path = terceros/pcefast
 	url = https://github.com/libretro/beetle-pce-fast-libretro
 	shallow = true
+[submodule "terceros/stella2014"]
+	path = terceros/stella2014
+	url = https://github.com/libretro/stella2014-libretro
+	shallow = true
+[submodule "terceros/prosystem"]
+	path = terceros/prosystem
+	url = https://github.com/libretro/prosystem-libretro
+	shallow = true
+[submodule "terceros/handy"]
+	path = terceros/handy
+	url = https://github.com/libretro/libretro-handy
+	shallow = true
+[submodule "terceros/ngp"]
+	path = terceros/ngp
+	url = https://github.com/libretro/beetle-ngp-libretro
+	shallow = true
+[submodule "terceros/wswan"]
+	path = terceros/wswan
+	url = https://github.com/libretro/beetle-wswan-libretro
+	shallow = true

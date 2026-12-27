@@ -59,6 +59,7 @@ private:
     int formato_ = 0;
     double fps_ = 60.0, hz_ = 48000.0;
     uint16_t botones_[PUERTOS] = {};
+    bool unBoton_ = false;  // Atari 2600: un solo botón, así que A también dispara
     Imagen imagen_;
     std::vector<int16_t> audio_;
     std::vector<uint8_t> datosJuego_;

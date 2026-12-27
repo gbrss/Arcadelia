@@ -84,7 +84,7 @@ jobs:
             cmake --build build/motor --parallel
             ctest --test-dir build/motor --output-on-failure; } 2>&1 | tee compilacion-pc.txt
           mkdir -p app/nativo/common
-          for b in arcadelia fceumm gambatte mgba pcefast; do cp "build/motor/lib$b.${{ matrix.ext }}" app/nativo/common/; done
+          for b in arcadelia fceumm gambatte mgba pcefast stella prosystem handy neopop cygne; do cp "build/motor/lib$b.${{ matrix.ext }}" app/nativo/common/; done
           if [ "$RUNNER_OS" = Linux ]; then
             pide=$(objdump -T app/nativo/common/*.so | grep -oE "GLIBC_[0-9.]+" | sort -Vu | tail -1)
             echo "Linux mínimo: $pide"

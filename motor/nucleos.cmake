@@ -106,6 +106,116 @@ target_compile_definitions(pcefast PRIVATE __LIBRETRO__ INLINE=inline WANT_PCE_F
     STDC_HEADERS NEED_TREMOR)
 preparar_nucleo(pcefast)
 
+# Stella 2014 (Atari 2600).
+set(R ${CMAKE_CURRENT_LIST_DIR}/../terceros/stella2014)
+add_library(stella SHARED
+    ${R}/stella/src/common/Base.cxx ${R}/stella/src/common/Sound.cxx ${R}/stella/src/emucore/AtariVox.cxx
+    ${R}/stella/src/emucore/Booster.cxx ${R}/stella/src/emucore/Cart.cxx ${R}/stella/src/emucore/CartARM.cxx
+    ${R}/stella/src/emucore/Cart0840.cxx ${R}/stella/src/emucore/Cart0FA0.cxx ${R}/stella/src/emucore/Cart03E0.cxx
+    ${R}/stella/src/emucore/CartWD.cxx ${R}/stella/src/emucore/Cart2K.cxx ${R}/stella/src/emucore/Cart3E.cxx
+    ${R}/stella/src/emucore/Cart3EX.cxx ${R}/stella/src/emucore/Cart3EPlus.cxx ${R}/stella/src/emucore/Cart3F.cxx
+    ${R}/stella/src/emucore/Cart4A50.cxx ${R}/stella/src/emucore/Cart4K.cxx ${R}/stella/src/emucore/Cart4KSC.cxx
+    ${R}/stella/src/emucore/CartAR.cxx ${R}/stella/src/emucore/CartBF.cxx ${R}/stella/src/emucore/CartBFSC.cxx
+    ${R}/stella/src/emucore/CartBUS.cxx ${R}/stella/src/emucore/CartCDF.cxx ${R}/stella/src/emucore/CartCM.cxx
+    ${R}/stella/src/emucore/CartCTY.cxx ${R}/stella/src/emucore/CartCV.cxx ${R}/stella/src/emucore/CartDF.cxx
+    ${R}/stella/src/emucore/CartDFSC.cxx ${R}/stella/src/emucore/CartDPC.cxx ${R}/stella/src/emucore/CartDPCPlus.cxx
+    ${R}/stella/src/emucore/CartE0.cxx ${R}/stella/src/emucore/CartE7.cxx ${R}/stella/src/emucore/CartEF.cxx
+    ${R}/stella/src/emucore/CartEnhanced.cxx ${R}/stella/src/emucore/CartEFSC.cxx ${R}/stella/src/emucore/CartF0.cxx
+    ${R}/stella/src/emucore/CartF4.cxx ${R}/stella/src/emucore/CartF4SC.cxx ${R}/stella/src/emucore/CartF6.cxx
+    ${R}/stella/src/emucore/CartF6SC.cxx ${R}/stella/src/emucore/CartF8.cxx ${R}/stella/src/emucore/CartF8SC.cxx
+    ${R}/stella/src/emucore/CartFA.cxx ${R}/stella/src/emucore/CartFA2.cxx ${R}/stella/src/emucore/CartFC.cxx
+    ${R}/stella/src/emucore/CartFE.cxx ${R}/stella/src/emucore/CartGL.cxx ${R}/stella/src/emucore/CartMC.cxx
+    ${R}/stella/src/emucore/CartMDM.cxx ${R}/stella/src/emucore/CartMVC.cxx ${R}/stella/src/emucore/CartSB.cxx
+    ${R}/stella/src/emucore/CartTVBoy.cxx ${R}/stella/src/emucore/CartUA.cxx ${R}/stella/src/emucore/CartX07.cxx
+    ${R}/stella/src/emucore/CompuMate.cxx ${R}/stella/src/emucore/Console.cxx ${R}/stella/src/emucore/Control.cxx
+    ${R}/stella/src/emucore/Driving.cxx ${R}/stella/src/emucore/Genesis.cxx ${R}/stella/src/emucore/Joystick.cxx
+    ${R}/stella/src/emucore/Keyboard.cxx ${R}/stella/src/emucore/KidVid.cxx ${R}/stella/src/emucore/M6502.cxx
+    ${R}/stella/src/emucore/M6532.cxx ${R}/stella/src/emucore/MD5.cxx ${R}/stella/src/emucore/MindLink.cxx
+    ${R}/stella/src/emucore/MT24LC256.cxx ${R}/stella/src/emucore/NullDev.cxx ${R}/stella/src/emucore/Paddles.cxx
+    ${R}/stella/src/emucore/QuadTari.cxx ${R}/stella/src/emucore/Props.cxx ${R}/stella/src/emucore/PropsSet.cxx
+    ${R}/stella/src/emucore/Random.cxx ${R}/stella/src/emucore/SaveKey.cxx ${R}/stella/src/emucore/Serializer.cxx
+    ${R}/stella/src/emucore/Settings.cxx ${R}/stella/src/emucore/StateManager.cxx ${R}/stella/src/emucore/Switches.cxx
+    ${R}/stella/src/emucore/System.cxx ${R}/stella/src/emucore/TIA.cxx ${R}/stella/src/emucore/TIASnd.cxx
+    ${R}/stella/src/emucore/TIATables.cxx ${R}/stella/src/emucore/TrackBall.cxx ${R}/libretro.cxx
+    ${R}/stella/src/emucore/Thumbulator.c ${R}/libretro-common/compat/compat_posix_string.c
+    ${R}/libretro-common/compat/compat_strcasestr.c ${R}/libretro-common/compat/compat_snprintf.c
+    ${R}/libretro-common/compat/compat_strl.c ${R}/libretro-common/compat/fopen_utf8.c
+    ${R}/libretro-common/encodings/encoding_utf.c ${R}/libretro-common/file/file_path.c
+    ${R}/libretro-common/file/file_path_io.c ${R}/libretro-common/time/rtime.c
+    ${R}/libretro-common/streams/file_stream.c ${R}/libretro-common/streams/file_stream_transforms.c
+    ${R}/libretro-common/string/stdstring.c ${R}/libretro-common/vfs/vfs_implementation.c)
+target_include_directories(stella PRIVATE ${R} ${R}/stella/src ${R}/stella/stubs ${R}/stella/src/emucore ${R}/stella/src/common ${R}/stella/src/gui ${R}/libretro-common/include)
+target_compile_definitions(stella PRIVATE __LIBRETRO__ INLINE=inline FRONTEND_SUPPORTS_RGB565)
+preparar_nucleo(stella)
+
+# ProSystem (Atari 7800).
+set(R ${CMAKE_CURRENT_LIST_DIR}/../terceros/prosystem)
+add_library(prosystem SHARED
+    ${R}/core/libretro.c ${R}/core/Bios.c ${R}/core/BupChip.c ${R}/core/Cartridge.c ${R}/core/Database.c
+    ${R}/core/Hash.c ${R}/core/Maria.c ${R}/core/Memory.c ${R}/core/Palette.c ${R}/core/Pokey.c
+    ${R}/core/ProSystem.c ${R}/core/Region.c ${R}/core/Riot.c ${R}/core/Sally.c ${R}/core/Tia.c
+    ${R}/bupboop/coretone/channel.c ${R}/bupboop/coretone/coretone.c ${R}/bupboop/coretone/music.c
+    ${R}/bupboop/coretone/sample.c ${R}/libretro-common/compat/compat_posix_string.c
+    ${R}/libretro-common/compat/compat_strcasestr.c ${R}/libretro-common/compat/compat_snprintf.c
+    ${R}/libretro-common/compat/compat_strl.c ${R}/libretro-common/compat/fopen_utf8.c
+    ${R}/libretro-common/encodings/encoding_utf.c ${R}/libretro-common/file/file_path.c
+    ${R}/libretro-common/file/file_path_io.c ${R}/libretro-common/streams/file_stream.c
+    ${R}/libretro-common/streams/file_stream_transforms.c ${R}/libretro-common/string/stdstring.c
+    ${R}/libretro-common/time/rtime.c ${R}/libretro-common/vfs/vfs_implementation.c)
+target_include_directories(prosystem PRIVATE ${R}/core ${R}/libretro-common/include ${R}/bupboop/coretone)
+target_compile_definitions(prosystem PRIVATE __LIBRETRO__ INLINE=inline FRONTEND_SUPPORTS_RGB565)
+preparar_nucleo(prosystem)
+
+# Handy (Atari Lynx). Trae su propio reemplazo de la BIOS.
+set(R ${CMAKE_CURRENT_LIST_DIR}/../terceros/handy)
+add_library(handy SHARED
+    ${R}/lynx/lynxdec.cpp ${R}/lynx/cart.cpp ${R}/lynx/memmap.cpp ${R}/lynx/mikie.cpp ${R}/lynx/ram.cpp
+    ${R}/lynx/rom.cpp ${R}/lynx/susie.cpp ${R}/lynx/system.cpp ${R}/lynx/eeprom.cpp ${R}/libretro/libretro.cpp
+    ${R}/blip/Blip_Buffer.cpp ${R}/blip/Stereo_Buffer.cpp ${R}/libretro-common/compat/compat_posix_string.c
+    ${R}/libretro-common/compat/compat_snprintf.c ${R}/libretro-common/compat/compat_strcasestr.c
+    ${R}/libretro-common/compat/compat_strl.c ${R}/libretro-common/compat/fopen_utf8.c
+    ${R}/libretro-common/encodings/encoding_utf.c ${R}/libretro-common/file/file_path.c
+    ${R}/libretro-common/file/file_path_io.c ${R}/libretro-common/streams/file_stream.c
+    ${R}/libretro-common/streams/file_stream_transforms.c ${R}/libretro-common/string/stdstring.c
+    ${R}/libretro-common/time/rtime.c ${R}/libretro-common/vfs/vfs_implementation.c)
+target_include_directories(handy PRIVATE ${R} ${R}/lynx ${R}/libretro ${R}/libretro-common/include)
+target_compile_definitions(handy PRIVATE __LIBRETRO__ INLINE=inline HAVE_STRINGS_H HAVE_STDINT_H WANT_CRC32 FRONTEND_SUPPORTS_RGB565)
+preparar_nucleo(handy)
+
+# Beetle NeoPop (Neo Geo Pocket y Pocket Color).
+set(R ${CMAKE_CURRENT_LIST_DIR}/../terceros/ngp)
+add_library(neopop SHARED
+    ${R}/mednafen/ngp/sound.cpp ${R}/mednafen/ngp/T6W28_Apu.cpp ${R}/mednafen/sound/Blip_Buffer.cpp
+    ${R}/mednafen/mempatcher.cpp ${R}/mednafen/sound/Stereo_Buffer.cpp ${R}/mednafen/ngp/biosHLE.c
+    ${R}/mednafen/ngp/bios.c ${R}/mednafen/ngp/flash.c ${R}/mednafen/ngp/dma.c ${R}/mednafen/ngp/gfx.c
+    ${R}/mednafen/ngp/interrupt.c ${R}/mednafen/ngp/mem.c ${R}/mednafen/ngp/rom.c ${R}/mednafen/ngp/system.c
+    ${R}/mednafen/ngp/TLCS-900h/TLCS900h_interpret.c ${R}/mednafen/ngp/TLCS-900h/TLCS900h_interpret_dst.c
+    ${R}/mednafen/ngp/TLCS-900h/TLCS900h_interpret_reg.c
+    ${R}/mednafen/ngp/TLCS-900h/TLCS900h_interpret_single.c
+    ${R}/mednafen/ngp/TLCS-900h/TLCS900h_interpret_src.c ${R}/mednafen/ngp/TLCS-900h/TLCS900h_registers.c
+    ${R}/mednafen/hw_cpu/z80-fuse/z80_ops.c ${R}/mednafen/hw_cpu/z80-fuse/z80.c ${R}/mednafen/ngp/rtc.c
+    ${R}/mednafen/ngp/Z80_interface.c ${R}/mednafen/state.c ${R}/libretro.c
+    ${R}/libretro-common/streams/file_stream.c ${R}/libretro-common/compat/fopen_utf8.c
+    ${R}/libretro-common/compat/compat_strl.c ${R}/libretro-common/compat/compat_snprintf.c
+    ${R}/libretro-common/encodings/encoding_utf.c ${R}/libretro-common/vfs/vfs_implementation.c
+    ${R}/libretro-common/file/file_path.c ${R}/libretro-common/time/rtime.c
+    ${R}/libretro-common/string/stdstring.c ${R}/libretro-common/compat/compat_posix_string.c
+    ${R}/mednafen/settings.c)
+target_include_directories(neopop PRIVATE ${R} ${R}/mednafen ${R}/mednafen/include ${R}/mednafen/intl ${R}/mednafen/hw_sound ${R}/mednafen/hw_cpu ${R}/mednafen/hw_misc ${R}/libretro-common/include)
+target_compile_definitions(neopop PRIVATE __LIBRETRO__ INLINE=inline WANT_NGP_EMU WANT_16BPP FRONTEND_SUPPORTS_RGB565 MEDNAFEN_VERSION_NUMERIC=926 LSB_FIRST LOAD_FROM_MEMORY)
+preparar_nucleo(neopop)
+
+# Beetle Cygne (WonderSwan y WonderSwan Color).
+set(R ${CMAKE_CURRENT_LIST_DIR}/../terceros/wswan)
+add_library(cygne SHARED
+    ${R}/mednafen/wswan/sound.c ${R}/mednafen/wswan/interrupt.c ${R}/mednafen/wswan/comm.c
+    ${R}/mednafen/wswan/rtc.c ${R}/mednafen/wswan/gfx.c ${R}/mednafen/wswan/wswan-memory.c
+    ${R}/mednafen/wswan/v30mz.c ${R}/mednafen/wswan/eeprom.c ${R}/mednafen/sound/Blip_Buffer.c
+    ${R}/mednafen/state.c ${R}/mednafen/settings.c ${R}/libretro.c)
+target_include_directories(cygne PRIVATE ${R} ${R}/mednafen ${R}/mednafen/include ${R}/libretro-common/include)
+target_compile_definitions(cygne PRIVATE __LIBRETRO__ INLINE=inline WANT_16BPP FRONTEND_SUPPORTS_RGB565 MEDNAFEN_VERSION_NUMERIC=926 LSB_FIRST)
+preparar_nucleo(cygne)
+
 # mGBA (Game Boy Advance), con su propia receta reducida al núcleo libretro.
 function(agregar_mgba)
     set(LIBMGBA_ONLY OFF)

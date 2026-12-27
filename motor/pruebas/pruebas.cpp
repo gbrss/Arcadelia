@@ -120,6 +120,18 @@ int main(int argc, char** argv) {
         // PC Engine no tiene un juego libre de prueba: uno en blanco basta para ver que el núcleo abre.
         const std::string vacio = tmp + "/vacio.pce";
         COMPROBAR(escribirArchivo(vacio, std::vector<uint8_t>(32768, 0xea)));
+        // Para las de Atari, SNK y Bandai, igual: un cartucho en blanco con lo mínimo para arrancar.
+        auto cartucho = [&](const char* nombre, std::vector<uint8_t> datos) {
+            const std::string ruta = tmp + "/" + nombre;
+            COMPROBAR(escribirArchivo(ruta, datos));
+            return ruta;
+        };
+        std::vector<uint8_t> a26(4096, 0xea), a78(32768, 0xea), lnx(64 + 65536, 0), ngp(65536, 0), ws(65536, 0x90);
+        a26[0] = 0x4c; a26[1] = 0x00; a26[2] = 0xf0; a26[0xffd] = 0xf0; a26[0xffc] = 0x00;
+        a78[0x7ffc] = 0x00; a78[0x7ffd] = 0x80;
+        std::memcpy(lnx.data(), "LYNX", 4); lnx[5] = 1; lnx[8] = 1;
+        std::memcpy(ngp.data(), " LICENSED BY SNK CORPORATION", 28); ngp[0x1c] = 0x40; ngp[0x1e] = 0x20; ngp[0x40] = 0x1a;
+        ws[0xfff0] = 0xea; ws[0xfff3] = 0x00; ws[0xfff4] = 0xf0;
         struct Consola { const char* nucleo; std::string juego; int ancho, alto, colores; };
         const Consola consolas[] = {
             {"gambatte", pruebasRoms + "/dmg-acid2.gb", 160, 144, 3},
@@ -127,6 +139,11 @@ int main(int argc, char** argv) {
             {"mgba", pruebasRoms + "/hello.gba", 240, 160, 2},
             {"mgba", pruebasRoms + "/stripes.gba", 240, 160, 2},
             {"pcefast", vacio, 0, 0, 0},
+            {"stella", cartucho("vacio.a26", a26), 0, 0, 0},
+            {"prosystem", cartucho("vacio.a78", a78), 0, 0, 0},
+            {"handy", cartucho("vacio.lnx", lnx), 160, 102, 0},
+            {"neopop", cartucho("vacio.ngp", ngp), 160, 152, 0},
+            {"cygne", cartucho("vacio.ws", ws), 224, 144, 0},
         };
         for (const auto& c : consolas) {
             std::printf("%s con %s\n", c.nucleo, std::filesystem::u8path(c.juego).filename().u8string().c_str());
@@ -141,7 +158,7 @@ int main(int argc, char** argv) {
             COMPROBAR(i.ancho > 0 && i.rgba.size() == size_t(i.ancho) * i.alto * 4);
             COMPROBAR(colores(i) >= size_t(c.colores));
             COMPROBAR(!n.audio().empty());
-            if (!fotos.empty() && c.ancho) foto(i, fotos + "/" + std::filesystem::u8path(c.juego).filename().u8string() + ".ppm");
+            if (!fotos.empty() && c.colores) foto(i, fotos + "/" + std::filesystem::u8path(c.juego).filename().u8string() + ".ppm");
             const auto estado = n.estado();
             COMPROBAR(!estado.empty());
             avanzar(n, 5);

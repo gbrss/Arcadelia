@@ -110,7 +110,7 @@ private fun Lista(c: Consola, p: Plataforma, ancha: Boolean, modifier: Modifier)
             }
             PieVersion(c.novedad, p.version, elegido == "buscar")
             Texto(
-                "Juegos incluidos de Damian Yerrick · Núcleos FCEUmm, Gambatte, mGBA y Beetle PCE\nArcadelia es software libre (GPL-3.0) · Kadmiel Software",
+                "Juegos incluidos de Damian Yerrick · Núcleos libres FCEUmm, Gambatte, mGBA, Stella, ProSystem, Handy y Beetle\nArcadelia es software libre (GPL-3.0) · Kadmiel Software",
                 12.sp, Crema.copy(alpha = .45f), centrado = true, modifier = Modifier.fillMaxWidth(),
             )
             Spacer(Modifier.height(12.dp))

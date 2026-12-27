@@ -59,12 +59,12 @@ Es la misma app en todas partes. En un TV o PC se abre como pantalla. En un tel�
 | 🌍 **Control web** | Para invitados y iPhone, sin instalar nada |
 | ⚡ **Baja latencia** | La app envía los botones por UDP y muestra el retraso medido |
 | 🔎 **Catálogo libre** (pronto) | Busca juegos de distribución libre y descárgalos con un toque |
-| 📂 **Tus juegos** (pronto) | Cárgalos desde el teléfono, un USB o una carpeta. La app reconoce la consola |
+| 📂 **Tus juegos** | Cárgalos con «Agregar juegos» o cópialos a su carpeta, sueltos o en .zip. La app reconoce la consola |
 | 👥 **Comunidad** (pronto) | Perfil, amigos conectados, salas públicas o privadas y chat |
 | 🔄 **Se actualiza sola** | Avisa en el inicio, descarga, comprueba el archivo y se instala. Tus partidas se conservan |
 | 🔒 **Sin cuenta en casa** | La cuenta de Google solo se pide para la comunidad y las salas en línea |
 
-Las primeras consolas serán NES, SNES, Mega Drive, Game Boy y Game Boy Advance.
+Ya funcionan NES, Game Boy, Game Boy Color, Game Boy Advance, PC Engine, Atari 2600, 7800 y Lynx, Neo Geo Pocket y WonderSwan. Vienen en camino Super Nintendo, Mega Drive, Master System, Game Gear, PlayStation, Nintendo 64 y GameCube.
 
 ## 🚀 Cómo se usa
 
@@ -157,4 +157,4 @@ Los juegos incluidos se compilan desde su código fuente con `herramientas/juego
 
 Los certificados raíz vienen de [certifi](https://github.com/certifi/python-certifi) (MPL-2.0).
 
-Incluye los núcleos [FCEUmm](https://github.com/libretro/libretro-fceumm) (GPL-2.0 o posterior), [Gambatte](https://github.com/libretro/gambatte-libretro) (GPL-2.0), [mGBA](https://github.com/libretro/mgba) (MPL-2.0) y [Beetle PCE Fast](https://github.com/libretro/beetle-pce-fast-libretro) (GPL-2.0); [miniaudio](https://miniaud.io), [SDL](https://libsdl.org) (zlib) y los juegos [Thwaite](https://github.com/pinobatch/thwaite-nes) y [Concentration Room](https://github.com/pinobatch/croom-nes) de Damian Yerrick (GPL-3.0).
+Incluye los núcleos [FCEUmm](https://github.com/libretro/libretro-fceumm) (GPL-2.0 o posterior), [Gambatte](https://github.com/libretro/gambatte-libretro) (GPL-2.0), [mGBA](https://github.com/libretro/mgba) (MPL-2.0) [Beetle PCE Fast](https://github.com/libretro/beetle-pce-fast-libretro), [Stella 2014](https://github.com/libretro/stella2014-libretro), [ProSystem](https://github.com/libretro/prosystem-libretro), [Beetle NeoPop](https://github.com/libretro/beetle-ngp-libretro) y [Beetle Cygne](https://github.com/libretro/beetle-wswan-libretro) (GPL-2.0) y [Handy](https://github.com/libretro/libretro-handy) (zlib); [miniaudio](https://miniaud.io), [SDL](https://libsdl.org) (zlib) y los juegos [Thwaite](https://github.com/pinobatch/thwaite-nes) y [Concentration Room](https://github.com/pinobatch/croom-nes) de Damian Yerrick (GPL-3.0).

@@ -44,6 +44,11 @@ enum class Sistema(
     GBC("Game Boy Color", "gambatte", listOf("gbc"), 160f / 144, 160, 144),
     GBA("Game Boy Advance", "mgba", listOf("gba"), 1.5f, 240, 160, extras = Boton.DE_ARRIBA),
     PCE("PC Engine", "pcefast", listOf("pce"), 4f / 3, 256, 224),
+    A2600("Atari 2600", "stella", listOf("a26"), 4f / 3, 160, 210),
+    A7800("Atari 7800", "prosystem", listOf("a78"), 4f / 3, 320, 223),
+    LYNX("Atari Lynx", "handy", listOf("lnx"), 160f / 102, 160, 102, extras = Boton.DE_ARRIBA),
+    NGP("Neo Geo Pocket", "neopop", listOf("ngp", "ngc"), 160f / 152, 160, 152),
+    WS("WonderSwan", "cygne", listOf("ws", "wsc"), 224f / 144, 224, 144, extras = Boton.DE_ARRIBA),
     ;
     companion object {
         fun de(archivo: String): Sistema? {

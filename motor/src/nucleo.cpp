@@ -128,6 +128,7 @@ bool Nucleo::abrir(const std::string& biblioteca, const std::string& juego, cons
     // Algunos núcleos abren el archivo ellos; a los demás hay que darles el contenido.
     retro_system_info sistema{};
     f_->get_system_info(&sistema);
+    unBoton_ = sistema.library_name && std::strncmp(sistema.library_name, "Stella", 6) == 0;
     if (!sistema.need_fullpath) {
         datosJuego_ = leerJuego(juego);
         if (datosJuego_.empty()) { error_ = "No se pudo leer el juego"; cerrar(); return false; }
@@ -164,6 +165,7 @@ void Nucleo::cerrar() {
 void Nucleo::cuadro(const uint16_t (&botones)[PUERTOS]) {
     if (!abierto_) return;
     std::memcpy(botones_, botones, sizeof(botones_));
+    if (unBoton_) for (auto& b : botones_) b |= (b >> RETRO_DEVICE_ID_JOYPAD_A) & 1;  // B es el bit 0
     f_->run();
 }
 

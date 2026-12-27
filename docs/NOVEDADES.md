@@ -1,12 +1,12 @@
-## Arcadelia 0.3.0: más consolas y tus propios juegos
+## Arcadelia 0.3.1: Atari, Neo Geo Pocket y WonderSwan
 
-Ahora también juegas Game Boy, Game Boy Color, Game Boy Advance y PC Engine, y puedes agregar tus propios juegos.
+Cinco consolas más para tus juegos: Atari 2600, Atari 7800, Atari Lynx, Neo Geo Pocket y WonderSwan.
 
-- **Tus juegos:** toca «Agregar juegos» en el inicio. Sirven sueltos o en .zip.
-- **Controles:** aparecen L y R en las consolas que los tienen, en la pantalla, en el teléfono usado como control, en el joystick y en el teclado (Q y W).
-- **Imagen:** cada consola se ve con su proporción.
+- **Archivos:** .a26, .a78, .lnx, .ngp, .ngc, .ws y .wsc, sueltos o en .zip.
+- **Controles:** en Atari 2600 disparan tanto A como B. Lynx y WonderSwan usan además L y R.
+- **De la 0.3.0:** Game Boy, Game Boy Color, Game Boy Advance, PC Engine y «Mis juegos».
 
-Las consolas nuevas son recién llegadas: si un juego no se ve o no suena bien, avísanos. Usa solo juegos que tengas derecho a usar.
+Son recién llegadas y se probaron poco con juegos reales: si uno no se ve o no suena bien, avísanos. Usa solo juegos que tengas derecho a usar.
 
 **Instalar**
 
