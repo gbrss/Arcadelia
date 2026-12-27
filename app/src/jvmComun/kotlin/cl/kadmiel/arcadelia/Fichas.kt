@@ -161,6 +161,7 @@ class Fichas(private val p: Plataforma) {
             lista.writeBytes(bytes)
         }
         val buscado = normalizar(titulo)
+        println("Ficha: buscando «$buscado» en ${lista.length()} bytes de carátulas de $base")
         val elegido = Regex("""href="([^"]+\.png)"""").findAll(lista.readText()).map { it.groupValues[1] }
             .map { it to URLDecoder.decode(it.replace("+", "%2B"), "UTF-8").removeSuffix(".png") }
             .filter { normalizar(it.second) == buscado }
@@ -191,6 +192,7 @@ class Fichas(private val p: Plataforma) {
         c.readTimeout = 20_000
         c.setRequestProperty("User-Agent", "Arcadelia (https://kadmiel.cl/Arcadelia)")
         try {
+            if (c.responseCode != 200) println("Ficha: $direccion respondió ${c.responseCode}")
             if (c.responseCode == 404) return null
             if (c.responseCode != 200) throw IOException("respondió ${c.responseCode}")
             val salida = ByteArrayOutputStream()
